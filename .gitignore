@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+
+# Dữ liệu lớn: chỉ commit file mẫu nhỏ; raw/processed đầy đủ chia sẻ qua Drive nếu > 50MB
+data/raw/*.csv
+data/processed/*.csv
+!data/raw/sample_*.csv
+!data/processed/sample_*.csv
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Mô hình trung gian (trước/sau tuning) có thể lớn; backend/model/best_model.joblib vẫn được commit
+models/*.joblib
+
+# Tài liệu nội bộ nhóm (chia sẻ qua Google Docs) và ghi chú làm việc, không đưa lên repo
+docs-nhom/
+plans/
