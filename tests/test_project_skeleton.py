@@ -9,7 +9,7 @@ CRAWLERS = [
     "data.collection.crawl_muaban",
     "data.collection.crawl_otocomvn",
     "data.collection.crawl_carpla",
-    "data.collection.crawl_tinbanxe",
+    "data.collection.crawl_chotot",
 ]
 MODULES = CRAWLERS + [
     "data.collection.common",

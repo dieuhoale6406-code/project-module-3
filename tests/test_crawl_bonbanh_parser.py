@@ -47,3 +47,9 @@ def test_parse_description_domestic_assembly():
     d = parse_description("*Xe lắp ráp trong nước, màu đen, máy xăng 1.2 L, số tự động, 5 chỗ , đã đi 60,000 km ...")
     assert d["origin"] == "Lắp ráp trong nước"
     assert d["engine_l"] == 1.2
+
+
+def test_missing_engine_or_odometer_does_not_drop_fuel_or_abort_page():
+    d = parse_description("máy xăng, đã đi ... km")
+    assert d["fuel"] == "xăng" and d["engine_l"] is None and d["km"] is None
+    assert parse_description("máy dầu 2,2 L")["engine_l"] == 2.2

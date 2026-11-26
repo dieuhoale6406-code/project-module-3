@@ -1,8 +1,8 @@
 """Crawler bảng giá xe MỚI (dữ liệu bổ trợ) trên oto.com.vn/bang-gia-xe-o-to.
 
 Không phải tin rao bán nên không dùng COMMON_FIELDS. Đầu ra là bảng tra cứu
-(brand, model, version, new_price_vnd) để merge_sources.py ghép vào và tạo đặc trưng
-tỉ lệ mất giá = price_vnd / new_price_vnd.
+(brand, model, version, new_price_vnd) để merge_sources.py ghép giá tham chiếu.
+Tỉ lệ price_vnd / new_price_vnd chỉ dùng ở bước EDA vì chứa giá rao cần dự đoán.
 
 Chạy (từ thư mục gốc dự án):
     python -m data.collection.crawl_new_price --out data/raw/new_price.csv

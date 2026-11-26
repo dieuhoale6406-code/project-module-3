@@ -1,4 +1,7 @@
-"""Crawler tin ô tô cũ trên Tinbanxe.
+"""Sườn Tinbanxe lưu lại từ phương án nguồn dữ liệu ban đầu.
+
+Nguồn thứ năm trong phân công hiện tại là Chợ Tốt Xe. Chạy
+`python -m data.collection.crawl_chotot` để thu tin từ nguồn này.
 
 Ghi chú nguồn:
     Kiểm tra lại dạng URL phân trang. Mô tả ngắn giống Bonbanh -> tham khảo

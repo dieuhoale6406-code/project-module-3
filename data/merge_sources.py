@@ -12,6 +12,7 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
+from data.collection.crawl_bonbanh import LEGACY_FIELDS, listing_parts
 
 RAW_DIR = Path("data/raw")
 OUT_PATH = Path("data/processed/cars_merged.csv")
@@ -22,7 +23,15 @@ def load_raw(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
     files = sorted(raw_dir.glob("*_raw.csv"))
     if not files:
         raise FileNotFoundError(f"Không có file *_raw.csv trong {raw_dir}")
-    return pd.concat([pd.read_csv(f) for f in files], ignore_index=True)
+    frames = []
+    for path in files:
+        frame = pd.read_csv(path, dtype={"listing_id": "string"})
+        if list(frame.columns) == LEGACY_FIELDS:
+            frame["source"] = "bonbanh"
+            parts = frame["url"].fillna("").map(listing_parts)
+            frame["model"] = parts.map(lambda value: value[1] if value else None)
+        frames.append(frame)
+    return pd.concat(frames, ignore_index=True)
 
 
 def normalize_values(df: pd.DataFrame) -> pd.DataFrame:
@@ -73,7 +82,7 @@ def build_merged(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
     df = filter_invalid(df)
     df = drop_duplicates(df)
     df = fill_model_specs(df)
-    df = add_new_price(df)
+    df = add_new_price(df, raw_dir / "new_price.csv")
     return make_group_id(df)
 
 

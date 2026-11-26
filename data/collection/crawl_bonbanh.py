@@ -10,22 +10,25 @@ Chạy (từ thư mục gốc dự án):
 from __future__ import annotations
 
 import argparse
-import csv
-import random
 import re
-import time
-from datetime import date
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
-import requests
 from bs4 import BeautifulSoup
+from data.collection.common import append_rows, polite_get
 
 BASE_URL = "https://bonbanh.com/oto-cu-da-qua-su-dung/page,{page}"
-HEADERS = {"User-Agent": "Mozilla/5.0 (student ML project; polite crawler)"}
-FIELDS = [
+LEGACY_FIELDS = [
     "listing_id", "url", "title", "brand", "year", "price_vnd", "city",
     "origin", "color", "fuel", "engine_l", "transmission", "seats", "km", "crawled_at",
 ]
+
+
+def listing_parts(url: str) -> tuple[str, str, str] | None:
+    """Tách hãng, dòng và mã tin từ đường dẫn xe-<hãng>-<dòng>-…-<năm>-<mã>."""
+    slug = urlsplit(url).path.strip("/")
+    match = re.fullmatch(r"xe-([^-]+)-([^-]+)-(?:.*-)?\d{4}-(\d+)", slug)
+    return match.groups() if match else None
 
 
 def parse_description(text: str) -> dict:
@@ -35,16 +38,16 @@ def parse_description(text: str) -> dict:
     t = text.strip().lstrip("*")
     origin = re.search(r"Xe (nhập khẩu|lắp ráp trong nước)", t, re.I)
     color = re.search(r"màu ([^,]+)", t)
-    engine = re.search(r"máy (\w+)\s+([\d.]+)\s*L", t)
+    engine = re.search(r"máy (\w+)(?:\s+(\d+(?:[.,]\d+)?)\s*L\b)?", t, re.I)
     electric = re.search(r"xe điện", t, re.I)
     gearbox = re.search(r"(số tự động|số tay|số hỗn hợp)", t, re.I)
     seats = re.search(r"(\d+)\s*chỗ", t)
-    km = re.search(r"đã đi\s+([\d,.]+)\s*km", t, re.I)
+    km = re.search(r"đã đi\s+(\d+(?:[,.]\d{3})*)\s*km", t, re.I)
     return {
         "origin": origin.group(1)[0].upper() + origin.group(1)[1:] if origin else None,
         "color": color.group(1).strip() if color else None,
         "fuel": engine.group(1) if engine else ("điện" if electric else None),
-        "engine_l": float(engine.group(2)) if engine else None,
+        "engine_l": float(engine.group(2).replace(",", ".")) if engine and engine.group(2) else None,
         "transmission": gearbox.group(1)[0].upper() + gearbox.group(1)[1:] if gearbox else None,
         "seats": int(seats.group(1)) if seats else None,
         "km": int(re.sub(r"[,.]", "", km.group(1))) if km else None,
@@ -63,14 +66,21 @@ def parse_listing_page(html: str) -> list[dict]:
         desc = li.select_one("[itemprop=description]")
         if not (a and name and price):
             continue
-        href = a["href"]  # dạng: xe-<brand>-<model...>-<year>-<id>
-        title, _, year = name.get_text(strip=True).rpartition(" - ")
+        href = a.get("href", "")
+        parts = listing_parts(href)
+        if not parts:
+            continue
+        brand, model, listing_id = parts
+        label = name.get_text(strip=True)
+        title, _, year = label.rpartition(" - ")
         desc_text = desc.get_text(" ", strip=True).split("...")[0] if desc else ""
         rows.append({
-            "listing_id": href.rsplit("-", 1)[-1],
-            "url": "https://bonbanh.com/" + href,
-            "title": title.strip(),
-            "brand": href.split("-")[1],
+            "source": "bonbanh",
+            "listing_id": listing_id,
+            "url": urljoin("https://bonbanh.com/", href),
+            "title": title.strip() or label,
+            "brand": brand,
+            "model": model,
             "year": int(year) if year.isdigit() else None,
             "price_vnd": int(price["content"]) if price.get("content", "").isdigit() else None,
             "city": city.get_text(strip=True) if city else None,
@@ -81,30 +91,18 @@ def parse_listing_page(html: str) -> list[dict]:
 
 def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0)) -> int:
     """Cào `pages` trang, ghi nối (append) vào CSV, bỏ trùng theo listing_id."""
-    out.parent.mkdir(parents=True, exist_ok=True)
-    seen: set[str] = set()
-    if out.exists():
-        with out.open(encoding="utf-8") as f:
-            seen = {r["listing_id"] for r in csv.DictReader(f)}
-    new_file = not out.exists()
+    if pages < 1:
+        raise ValueError("--pages phải là số nguyên dương")
     total = 0
-    with out.open("a", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=FIELDS)
-        if new_file:
-            writer.writeheader()
-        for page in range(1, pages + 1):
-            resp = requests.get(BASE_URL.format(page=page), headers=HEADERS, timeout=30)
-            if resp.status_code != 200:
-                print(f"page {page}: HTTP {resp.status_code}, dừng.")
-                break
-            rows = [r for r in parse_listing_page(resp.text) if r["listing_id"] not in seen]
-            for r in rows:
-                r["crawled_at"] = date.today().isoformat()
-                writer.writerow(r)
-                seen.add(r["listing_id"])
-            total += len(rows)
-            print(f"page {page}: +{len(rows)} (tổng mới {total})")
-            time.sleep(random.uniform(*delay))  # lịch sự với server
+    for page in range(1, pages + 1):
+        resp = polite_get(BASE_URL.format(page=page), delay=delay)
+        resp.raise_for_status()
+        rows = parse_listing_page(resp.text)
+        if not rows:
+            break
+        added = append_rows(out, rows, legacy_fields=LEGACY_FIELDS)
+        total += added
+        print(f"page {page}: +{added} (tổng mới {total})")
     return total
 
 

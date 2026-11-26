@@ -32,30 +32,39 @@ def polite_get(url: str, delay: tuple[float, float] = (1.5, 3.0), **kwargs) -> r
     return resp
 
 
-def append_rows(out: Path, rows: list[dict]) -> int:
-    """Ghi nối các dòng vào CSV theo COMMON_FIELDS, bỏ tin đã có (theo listing_id).
+def append_rows(out: Path, rows: list[dict], *, legacy_fields: list[str] | None = None) -> int:
+    """Ghi nối CSV, bỏ bản trùng theo nguồn và mã tin.
 
-    Cột không có trong dict sẽ để trống; cột thừa bị bỏ qua.
+    Tệp mới dùng COMMON_FIELDS. Crawler có thể khai báo tiêu đề CSV đơn nguồn
+    của phiên bản cũ để tiếp tục ghi đúng thứ tự cột khi chạy lại.
     Trả về số dòng mới thực sự được ghi.
     """
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    seen: set[str] = set()
+    seen: set[tuple[str, str]] = set()
+    fields = COMMON_FIELDS
+    new_file = True
     if out.exists():
-        with out.open(encoding="utf-8") as f:
-            seen = {r["listing_id"] for r in csv.DictReader(f)}
-    new_file = not out.exists()
+        with out.open(encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            if reader.fieldnames is not None:
+                fields = reader.fieldnames
+                if fields != COMMON_FIELDS and fields != legacy_fields:
+                    raise ValueError(f"Tiêu đề CSV không tương thích: {out}")
+                seen = {(r.get("source", ""), r["listing_id"]) for r in reader}
+                new_file = False
     written = 0
     with out.open("a", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=COMMON_FIELDS, extrasaction="ignore")
+        writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         if new_file:
             writer.writeheader()
         for r in rows:
-            lid = str(r.get("listing_id", ""))
-            if not lid or lid in seen:
+            lid = str(r["listing_id"]).strip() if r.get("listing_id") is not None else ""
+            key = (r.get("source", "") if "source" in fields else "", lid)
+            if not lid or key in seen:
                 continue
-            writer.writerow({"crawled_at": date.today().isoformat(), **r})
-            seen.add(lid)
+            writer.writerow({"crawled_at": date.today().isoformat(), **r, "listing_id": lid})
+            seen.add(key)
             written += 1
     return written
 
@@ -65,12 +74,12 @@ def crawl_pages(source_module, pages: int, out: Path) -> int:
 
     source_module cần có: SOURCE, START_URL (chứa {page}), parse_listing_page(html).
     """
+    if pages < 1:
+        raise ValueError("--pages phải là số nguyên dương")
     total = 0
     for page in range(1, pages + 1):
         resp = polite_get(source_module.START_URL.format(page=page))
-        if resp.status_code != 200:
-            print(f"page {page}: HTTP {resp.status_code}, dừng.")
-            break
+        resp.raise_for_status()
         rows = [{"source": source_module.SOURCE, **r}
                 for r in source_module.parse_listing_page(resp.text)]
         added = append_rows(out, rows)
