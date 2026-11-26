@@ -1,5 +1,12 @@
 """Streamlit UI: nhập thông tin xe -> gọi Backend /predict -> hiển thị giá dự đoán.
 
+API_URL trỏ tới FastAPI khi giao diện và mô hình chạy trên hai máy khác nhau.
+Form gom các thay đổi của cùng một xe thành một lần gửi dự đoán.
+Payload dùng cùng tên trường và đơn vị với CarInput ở backend/schemas.py.
+Với xe điện, gửi null ở trường dung tích động cơ đốt trong.
+prediction có đơn vị VND; phép chia chỉ phục vụ hiển thị theo triệu đồng.
+Phần giải thích xuất hiện khi API trả về đóng góp cho chiếc xe vừa nhập.
+
 Chạy:  streamlit run frontend/app.py   (Backend phải chạy trước ở cổng 8000)
 """
 import os

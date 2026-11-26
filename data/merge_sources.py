@@ -43,8 +43,7 @@ def drop_duplicates(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def fill_model_specs(df: pd.DataFrame) -> pd.DataFrame:
-    """Điền seats/body_type/engine_l còn trống bằng giá trị phổ biến nhất của cùng
-    (brand, model) từ các nguồn khác. Không dùng giá nên không rò rỉ."""
+    """Bổ sung thông số từ bảng tra độc lập khi xác định được đúng phiên bản xe."""
     raise NotImplementedError
 
 
@@ -61,6 +60,14 @@ def make_group_id(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def build_merged(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
+    """Giữ source và listing_id để đối chiếu các bản ghi với từng tệp thô.
+
+    Thống nhất đơn vị và nhãn giữa các nguồn trước khi áp dụng quy tắc lọc.
+    Mã tin chỉ duy nhất trong từng trang nên khóa bỏ trùng gồm cả source.
+    Nếu phải suy thông số bằng thống kê từ tin rao, hãy fit trong từng fold ở src/.
+    Giá mới là dữ liệu tham chiếu; một tin phải vẫn tương ứng với một dòng sau khi ghép.
+    Giữ các bản đăng nghi cùng một xe ở cùng phía khi chia train và test.
+    """
     df = load_raw(raw_dir)
     df = normalize_values(df)
     df = filter_invalid(df)

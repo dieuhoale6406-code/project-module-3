@@ -24,6 +24,14 @@ RANDOM_STATE = 42
 
 
 def main() -> None:
+    """Khi triển khai, đọc tên thuật toán thắng và bộ tham số đã chọn ở notebook 04.
+
+    Dùng đúng tập xe đã giữ lại ở notebook 02 để đối chiếu kết quả cuối.
+    Tách price_vnd làm nhãn và group_id làm khóa chia tập trước khi tạo X.
+    Đóng gói cả bước tạo đặc trưng và tiền xử lý để API nhận thông số xe thô.
+    Nếu học trên log giá, tính sai số sau khi đổi dự đoán về VND.
+    Lưu pipeline và bộ metric từ cùng một lần huấn luyện để báo cáo khớp bản demo.
+    """
     raise NotImplementedError("TODO: làm sau khi notebook 04 chốt mô hình và best_params.json")
 
 

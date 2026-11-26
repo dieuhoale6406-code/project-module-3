@@ -1,5 +1,11 @@
 """FastAPI backend: GET /health, POST /predict.
 
+Mỗi tiến trình API nạp pipeline một lần khi khởi động.
+Sau khi thay best_model.joblib, khởi động lại tiến trình để dùng phiên bản mới.
+model_loaded giúp giao diện phân biệt API đang chạy và mô hình đã sẵn sàng.
+Tên trường từ CarInput trở thành tên cột đầu vào của pipeline đã lưu.
+Một request tương ứng với một hàng xe, nên lấy dự đoán đầu tiên theo VND.
+
 Chạy (từ thư mục gốc dự án):  uvicorn backend.main:app --reload --port 8000
 """
 from pathlib import Path
