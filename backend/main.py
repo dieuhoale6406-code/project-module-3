@@ -37,7 +37,9 @@ def health():
 def predict(item: CarInput):
     if MODEL is None:
         raise HTTPException(status_code=503, detail="Model chưa được nạp (thiếu best_model.joblib)")
-    X = pd.DataFrame([item.model_dump()])
+    fields = item.model_dump()
+    X = pd.DataFrame([{name: float("nan") if value is None else value
+                       for name, value in fields.items()}])
     y = float(MODEL.predict(X)[0])
     # TODO(nhóm): thay bằng SHAP local explanation (05_Explainability) -> top 5 feature.
     return PredictionOutput(prediction=y, confidence=None, top_features=[])
