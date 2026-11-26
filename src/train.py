@@ -2,8 +2,8 @@
 
 Các bước:
     1. Đọc data/processed/cars_merged.csv
-    2. Tách test 20% bằng GroupShuffleSplit(groups=group_id, random_state=42)
-       (PHẢI cùng cách tách với notebook 02 để tập test giống nhau)
+    2. Dùng src.splitting.split_by_car trên cùng bảng đã gộp như notebook 02
+       để giữ riêng các nhóm xe đánh giá cuối.
     3. Dựng Pipeline [add_features -> build_preprocessor -> mô hình tốt nhất],
        bọc TransformedTargetRegressor(log1p/expm1), set tham số từ results/best_params.json
     4. Fit trên toàn bộ train, đánh giá test ĐÚNG 1 LẦN (MAPE, MAE, RMSE, R²)
