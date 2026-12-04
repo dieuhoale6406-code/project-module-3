@@ -8,6 +8,7 @@ Một request tương ứng với một hàng xe, nên lấy dự đoán đầu 
 
 Chạy (từ thư mục gốc dự án):  uvicorn backend.main:app --reload --port 8000
 """
+import logging
 from pathlib import Path
 
 import joblib
@@ -15,6 +16,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 
 from backend.schemas import CarInput, PredictionOutput
+from src.explain import explain_one
 
 MODEL_PATH = Path(__file__).parent / "model" / "best_model.joblib"
 
@@ -41,5 +43,9 @@ def predict(item: CarInput):
     X = pd.DataFrame([{name: float("nan") if value is None else value
                        for name, value in fields.items()}])
     y = float(MODEL.predict(X)[0])
-    # TODO(nhóm): thay bằng SHAP local explanation (05_Explainability) -> top 5 feature.
-    return PredictionOutput(prediction=y, confidence=None, top_features=[])
+    try:
+        top_features = explain_one(MODEL, X)
+    except Exception:  # giải thích lỗi thì vẫn trả giá dự đoán
+        logging.exception("Không tính được SHAP")
+        top_features = []
+    return PredictionOutput(prediction=y, confidence=None, top_features=top_features)
