@@ -40,7 +40,7 @@ project-module-3/
 ├── data/
 │   ├── collection/
 │   │   ├── common.py          # lược đồ cột chung, request lịch sự, ghi CSV
-│   │   ├── crawl_bonbanh.py   # crawler mẫu (đã chạy được)
+│   │   ├── crawl_bonbanh.py   # crawler mẫu: trang danh sách + trang chi tiết
 │   │   ├── crawl_muaban.py, crawl_otocomvn.py, crawl_carpla.py, crawl_chotot.py
 │   │   └── crawl_new_price.py # bảng giá xe mới (dữ liệu bổ trợ)
 │   ├── merge_sources.py       # gộp + làm sạch các file raw
@@ -111,7 +111,7 @@ pip install -r requirements.txt
 Hai crawler đã có phần triển khai. Chạy từ thư mục gốc của repo:
 
 ```bash
-python -m data.collection.crawl_bonbanh  --pages 200 --out data/raw/bonbanh_raw.csv
+python -m data.collection.crawl_bonbanh  --pages 60 --out data/raw/bonbanh_raw.csv   # ~1.000 dòng, ~45 phút; thêm --no-detail để chạy nhanh
 python -m data.collection.crawl_chotot --pages 100 --out data/raw/chotot_raw.csv
 ```
 

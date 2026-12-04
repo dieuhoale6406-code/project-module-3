@@ -1,29 +1,59 @@
 """Crawler tin rao bán ô tô cũ trên bonbanh.com (robots.txt: Allow: /).
 
-Chỉ cào trang DANH SÁCH (mỗi trang ~20 xe), vì ở đó đã có đủ: hãng, dòng xe, năm,
-giá, tỉnh/thành, xuất xứ, màu, nhiên liệu, dung tích, hộp số, số chỗ, số km.
-KHÔNG lưu tên/số điện thoại người bán (dữ liệu cá nhân).
+Hai bước cho mỗi trang danh sách (~20 xe):
+  1. Trang DANH SÁCH: hãng, dòng, năm, giá, tỉnh/thành và mô tả ngắn (xuất xứ, màu,
+     nhiên liệu, dung tích, hộp số, số chỗ, số km). Mô tả ngắn hay bị cắt nên có thể thiếu.
+  2. Trang CHI TIẾT của từng xe: bảng thông số đầy đủ, thêm kiểu dáng, dẫn động,
+     màu nội thất, số cửa và lấp các ô bước 1 còn trống. Lỗi trang chi tiết thì vẫn
+     giữ dòng từ bước 1.
+KHÔNG lưu tên/số điện thoại/địa chỉ người bán, không lưu đoạn mô tả tự do.
 
 Chạy (từ thư mục gốc dự án):
-    python -m data.collection.crawl_bonbanh --pages 300 --out data/raw/bonbanh_raw.csv
+    python -m data.collection.crawl_bonbanh --pages 60
+    python -m data.collection.crawl_bonbanh --pages 5 --no-detail   # nhanh, ít cột hơn
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import re
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
+import requests
 from bs4 import BeautifulSoup
+
 from data.collection.common import append_rows, polite_get
 
+SOURCE = "bonbanh"
 BASE_URL = "https://bonbanh.com/oto-cu-da-qua-su-dung/page,{page}"
+START_URL = BASE_URL  # giao diện chung với các crawler khác
 LEGACY_FIELDS = [
     "listing_id", "url", "title", "brand", "year", "price_vnd", "city",
     "origin", "color", "fuel", "engine_l", "transmission", "seats", "km", "crawled_at",
 ]
 
+# Nhãn trong bảng thông số trang chi tiết -> tên cột. "Tình trạng" bỏ qua vì
+# trang danh sách đã lọc sẵn xe đã qua sử dụng.
+DETAIL_LABELS = {
+    "Năm sản xuất": "year",
+    "Số Km đã đi": "km",
+    "Xuất xứ": "origin",
+    "Kiểu dáng": "body_type",
+    "Hộp số": "transmission",
+    "Động cơ": "engine",  # tách thành fuel + engine_l
+    "Màu ngoại thất": "color",
+    "Màu nội thất": "interior_color",
+    "Số chỗ ngồi": "seats",
+    "Số cửa": "doors",
+    "Dẫn động": "drivetrain",
+}
+INT_FIELDS = {"year", "km", "seats", "doors"}
+LOWER_FIELDS = {"color", "interior_color"}  # cùng kiểu viết thường như mô tả ngắn
+BLANK_VALUES = {"", "-", "--", "không rõ", "đang cập nhật"}
 
+
+# ---------------------------------------------------------------- trang danh sách
 def listing_parts(url: str) -> tuple[str, str, str] | None:
     """Tách hãng, dòng và mã tin từ đường dẫn xe-<hãng>-<dòng>-…-<năm>-<mã>."""
     slug = urlsplit(url).path.strip("/")
@@ -75,7 +105,7 @@ def parse_listing_page(html: str) -> list[dict]:
         title, _, year = label.rpartition(" - ")
         desc_text = desc.get_text(" ", strip=True).split("...")[0] if desc else ""
         rows.append({
-            "source": "bonbanh",
+            "source": SOURCE,
             "listing_id": listing_id,
             "url": urljoin("https://bonbanh.com/", href),
             "title": title.strip() or label,
@@ -89,18 +119,91 @@ def parse_listing_page(html: str) -> list[dict]:
     return rows
 
 
-def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0)) -> int:
-    """Cào `pages` trang, ghi nối (append) vào CSV, bỏ trùng theo listing_id."""
+# ---------------------------------------------------------------- trang chi tiết
+def _parse_engine(value: str) -> dict:
+    """'Dầu  2.0 L' -> {'fuel': 'dầu', 'engine_l': 2.0}; 'Điện' -> {'fuel': 'điện'}."""
+    out: dict = {}
+    fuel = re.match(r"\s*([^\d]+?)\s*(?:\d|$)", value)
+    if fuel and fuel.group(1).strip():
+        out["fuel"] = fuel.group(1).strip().lower()
+    size = re.search(r"(\d+(?:[.,]\d+)?)\s*L\b", value, re.I)
+    if size:
+        out["engine_l"] = float(size.group(1).replace(",", "."))
+    return out
+
+
+def parse_detail_page(html: str) -> dict:
+    """Đọc bảng thông số ở trang chi tiết. Chỉ trả về các ô có giá trị (không có None)."""
+    soup = BeautifulSoup(html, "lxml")
+    details: dict = {}
+    for row in soup.select("#mail_parent"):
+        label_node, value_node = row.select_one("label"), row.select_one(".inp")
+        if not (label_node and value_node):
+            continue
+        key = DETAIL_LABELS.get(label_node.get_text(" ", strip=True).rstrip(":").strip())
+        value = " ".join(value_node.get_text(" ", strip=True).split())
+        if not key or value.lower() in BLANK_VALUES:
+            continue
+        if key == "engine":
+            details.update(_parse_engine(value))
+        elif key in INT_FIELDS:
+            digits = re.sub(r"\D", "", value)
+            if digits:
+                details[key] = int(digits)
+        elif key == "drivetrain":
+            details[key] = value.split(" - ")[0].strip()  # '4WD - Dẫn động 4 bánh' -> '4WD'
+        elif key in LOWER_FIELDS:
+            details[key] = value.lower()
+        else:
+            details[key] = value
+    return details
+
+
+def merge_detail(row: dict, detail: dict) -> dict:
+    """Ghép kết quả trang chi tiết vào dòng từ trang danh sách.
+
+    Bảng thông số có cấu trúc nên đáng tin hơn mô tả ngắn: giá trị chi tiết thắng;
+    ô chi tiết không có thì giữ nguyên giá trị cũ.
+    """
+    return {**row, **{k: v for k, v in detail.items() if v is not None}}
+
+
+# ---------------------------------------------------------------- vòng crawl
+def _existing_ids(out: Path) -> set[str]:
+    """Mã tin đã có trong CSV, để chạy lại không phải tải trang chi tiết lần nữa."""
+    if not Path(out).exists():
+        return set()
+    with Path(out).open(encoding="utf-8-sig", newline="") as f:
+        return {r["listing_id"] for r in csv.DictReader(f) if r.get("listing_id")}
+
+
+def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0), detail: bool = True) -> int:
+    """Cào `pages` trang danh sách (+ trang chi tiết nếu detail=True).
+
+    Ghi nối CSV sau mỗi trang (dừng giữa chừng không mất dữ liệu), bỏ trùng theo listing_id.
+    Trả về số dòng mới đã ghi.
+    """
     if pages < 1:
         raise ValueError("--pages phải là số nguyên dương")
+    known = _existing_ids(out)
     total = 0
     for page in range(1, pages + 1):
         resp = polite_get(BASE_URL.format(page=page), delay=delay)
         resp.raise_for_status()
         rows = parse_listing_page(resp.text)
-        if not rows:
+        if not rows:  # hết dữ liệu
             break
-        added = append_rows(out, rows, legacy_fields=LEGACY_FIELDS)
+        new_rows = [r for r in rows if r["listing_id"] not in known]
+        if detail:
+            for i, row in enumerate(new_rows):
+                try:
+                    d = polite_get(row["url"], delay=delay)
+                    d.raise_for_status()
+                    new_rows[i] = merge_detail(row, parse_detail_page(d.text))
+                except requests.RequestException as exc:
+                    print(f"  bỏ qua trang chi tiết {row['listing_id']}: {exc}")
+        added = append_rows(out, new_rows, legacy_fields=LEGACY_FIELDS)
+        known.update(r["listing_id"] for r in new_rows)
         total += added
         print(f"page {page}: +{added} (tổng mới {total})")
     return total
@@ -110,5 +213,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pages", type=int, default=5)
     ap.add_argument("--out", type=Path, default=Path("data/raw/bonbanh_raw.csv"))
+    ap.add_argument("--no-detail", action="store_true", help="Chỉ cào trang danh sách (nhanh hơn ~20 lần)")
     args = ap.parse_args()
-    crawl(args.pages, args.out)
+    crawl(args.pages, args.out, detail=not args.no_detail)

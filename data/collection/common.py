@@ -21,7 +21,10 @@ REQUIRED_FIELDS = [
     "price_vnd", "km", "fuel", "transmission",
 ]
 # Cột tùy chọn: nguồn không có thì để trống (NaN), KHÔNG tự đoán.
-OPTIONAL_FIELDS = ["city", "origin", "body_type", "seats", "engine_l", "color"]
+OPTIONAL_FIELDS = [
+    "city", "origin", "body_type", "seats", "engine_l", "color",
+    "drivetrain", "interior_color", "doors",
+]
 COMMON_FIELDS = REQUIRED_FIELDS + OPTIONAL_FIELDS + ["crawled_at"]
 
 
@@ -35,8 +38,10 @@ def polite_get(url: str, delay: tuple[float, float] = (1.5, 3.0), **kwargs) -> r
 def append_rows(out: Path, rows: list[dict], *, legacy_fields: list[str] | None = None) -> int:
     """Ghi nối CSV, bỏ bản trùng theo nguồn và mã tin.
 
-    Tệp mới dùng COMMON_FIELDS. Crawler có thể khai báo tiêu đề CSV đơn nguồn
-    của phiên bản cũ để tiếp tục ghi đúng thứ tự cột khi chạy lại.
+    Tệp mới dùng COMMON_FIELDS. Tệp cũ được ghi tiếp theo đúng tiêu đề của nó nếu
+    tiêu đề đó có đủ REQUIRED_FIELDS và nằm trong COMMON_FIELDS (lược đồ phiên bản
+    trước, cột mới bị bỏ qua)
+    hoặc là tiêu đề đơn nguồn cũ mà crawler khai báo qua legacy_fields.
     Trả về số dòng mới thực sự được ghi.
     """
     out = Path(out)
@@ -49,7 +54,8 @@ def append_rows(out: Path, rows: list[dict], *, legacy_fields: list[str] | None 
             reader = csv.DictReader(f)
             if reader.fieldnames is not None:
                 fields = reader.fieldnames
-                if fields != COMMON_FIELDS and fields != legacy_fields:
+                old_schema = set(REQUIRED_FIELDS) <= set(fields) <= set(COMMON_FIELDS)
+                if not old_schema and fields != legacy_fields:
                     raise ValueError(f"Tiêu đề CSV không tương thích: {out}")
                 seen = {(r.get("source", ""), r["listing_id"]) for r in reader}
                 new_file = False
