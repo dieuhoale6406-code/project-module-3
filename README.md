@@ -10,7 +10,7 @@ Project cuối Module 3 (DUT AI): Data Science & Machine Learning cơ bản.
 
 **Dữ liệu:** nhóm tự thu thập từ 5 nguồn tin rao bán xe cũ tại Việt Nam (mục tiêu ≥ 1.000 dòng sau làm sạch). Giá niêm yết xe mới có thể dùng làm đầu vào nếu tra được theo phiên bản và thời điểm. Tỷ lệ giá rao / giá xe mới dùng cho EDA vì công thức chứa biến mục tiêu.
 
-**Hệ thống:** crawler → gộp và làm sạch → EDA → Pipeline tiền xử lý + mô hình (so sánh baseline và ≥ 3 thuật toán bằng GroupKFold, tuning) → giải thích bằng SHAP → API FastAPI → giao diện Streamlit.
+**Hệ thống:** crawler → gộp và làm sạch → EDA → Pipeline tiền xử lý + mô hình (so sánh baseline với Ridge, KNN, Random Forest, Gradient Boosting bằng GroupKFold, tuning) → giải thích bằng SHAP → API FastAPI → giao diện Streamlit.
 
 Tài liệu hiện hành của nhóm gồm [Google Doc](https://docs.google.com/document/d/1JrJCGz0Vc0IRAeZJh9wCr1WNIojhvUxF4q1pKZg2Pog/edit) và bản tổng hợp trong `docs-nhom/`:
 
@@ -44,17 +44,20 @@ project-module-3/
 │   │   ├── crawl_muaban.py, crawl_otocomvn.py, crawl_carpla.py, crawl_chotot.py
 │   │   └── crawl_new_price.py # bảng giá xe mới (dữ liệu bổ trợ)
 │   ├── merge_sources.py       # gộp + làm sạch các file raw
-│   ├── raw/                   # <nguồn>_raw.csv, new_price.csv (không commit)
+│   ├── raw/                   # <nguồn>_raw.csv, new_price.csv (commit lên git)
 │   └── processed/             # cars_merged.csv
 ├── src/                       # code dùng chung cho notebook, train.py và backend
 │   ├── features.py            # add_features(): car_age, km_per_year, ...
 │   ├── preprocessing.py       # build_preprocessor(): ColumnTransformer
 │   ├── splitting.py           # chia train/test theo group_id của xe
+│   ├── evaluate.py            # evaluate(): GroupKFold + metric dùng chung cho mọi mô hình
 │   ├── train.py               # huấn luyện mô hình cuối, lưu best_model.joblib
 │   └── explain.py             # explain_one(): top đặc trưng bằng SHAP
 ├── notebooks/                 # 01_EDA … 05_Explainability (gọi hàm từ src/)
+│   └── models/                # 04_<mô hình>.ipynb: mỗi người một notebook mô hình
 ├── models/                    # *_default.joblib, *_tuned.joblib (trước/sau tuning)
-├── results/                   # cv_results.csv, best_params.json, before_after.csv, test_metrics.json
+├── results/                   # cv_results.csv (bảng tổng), best_params.json, before_after.csv, test_metrics.json
+│   └── cv/                    # <mô hình>.csv: kết quả CV của từng mô hình
 ├── backend/                   # FastAPI: main.py, schemas.py, model/best_model.joblib
 ├── frontend/                  # Streamlit: app.py
 ├── tests/                     # test parser, test API, test sườn dự án
@@ -84,7 +87,8 @@ flowchart TD
 | 3 | `notebooks/01_EDA.ipynb` | `cars_merged.csv` | Biểu đồ, insight; không thay đổi dữ liệu | Hình trong notebook |
 | 4 | `src/features.py`, `src/preprocessing.py` | (thư viện) | Định nghĩa hàm tạo đặc trưng và bộ tiền xử lý dùng chung | — |
 | 5 | `notebooks/02`, `03` | `cars_merged.csv` + `src/` | Tách test 20%, thử tiền xử lý và đặc trưng, so sánh CV | Kết luận chọn đặc trưng |
-| 6 | `notebooks/04_Modeling.ipynb` | `cars_merged.csv` + `src/` | Baseline + ≥ 3 mô hình với GroupKFold; tuning mô hình tốt nhất | `results/cv_results.csv`, `models/*.joblib`, `results/best_params.json`, `results/before_after.csv` |
+| 6a | `notebooks/models/04_<mô hình>.ipynb` | `cars_merged.csv` + `src/` | Mỗi người dựng Pipeline cho mô hình của mình, chấm điểm bằng `src/evaluate.py`, tuning | `results/cv/<mô hình>.csv`, `models/<mô hình>_{default,tuned}.joblib` |
+| 6b | `notebooks/04_Modeling.ipynb` | `results/cv/*.csv` | Gộp kết quả, so sánh các mô hình, chọn mô hình tốt nhất | `results/cv_results.csv`, `results/best_params.json`, `results/before_after.csv` |
 | 7 | `src/train.py` | `cars_merged.csv`, `best_params.json` | Huấn luyện lại trên toàn bộ train, đánh giá test đúng 1 lần | `backend/model/best_model.joblib`, `results/test_metrics.json` |
 | 8 | `notebooks/05_Explainability.ipynb` | `best_model.joblib` | SHAP toàn cục/cục bộ, phân tích sai số | Hình cho báo cáo |
 | 9 | `backend/main.py` | `best_model.joblib`, `test_metrics.json` | Nạp mô hình khi khởi động; `/predict` kiểm tra input bằng `schemas.py`, dự đoán, tính khoảng giá, gọi `src/explain.py` lấy top đặc trưng | JSON trả về |
@@ -140,15 +144,38 @@ uvicorn backend.main:app --reload --port 8000
 streamlit run frontend/app.py
 ```
 
+## Phần mô hình: mỗi người một mô hình
+
+Theo mục 3.4 của tài liệu đề tài, mỗi thành viên phụ trách một mô hình để ai cũng học phần modeling:
+
+| # | Mô hình | Người làm | Tham số chính cần tune | Notebook | Kết quả |
+|---|---|---|---|---|---|
+| 1 | Baseline: DummyRegressor (trung vị) + LinearRegression; kèm `src/evaluate.py` | Diệu Hòa | (không tune) | `04_baseline.ipynb` | `results/cv/baseline.csv` |
+| 2 | Ridge Regression | Xuân Vũ | `alpha` | `04_ridge.ipynb` | `results/cv/ridge.csv` |
+| 3 | K-Nearest Neighbors | Trường Vũ | `n_neighbors`, `weights` | `04_knn.ipynb` | `results/cv/knn.csv` |
+| 4 | Random Forest | Tuấn Đạt | `n_estimators`, `max_depth`, `min_samples_leaf` | `04_random_forest.ipynb` | `results/cv/random_forest.csv` |
+| 5 | Gradient Boosting (LightGBM / XGBoost) | Thúc Toàn | `learning_rate`, `num_leaves`/`max_depth`, `n_estimators`, `subsample` | `04_gradient_boosting.ipynb` | `results/cv/gradient_boosting.csv` |
+| 6 | SVR, kernel RBF (tuỳ chọn) | Diệu Hòa | `C`, `epsilon`, `gamma` | `04_svr.ipynb` | `results/cv/svr.csv` |
+
+Notebook nằm trong `notebooks/models/`; mô hình lưu ở `models/<mô hình>_default.joblib` và `models/<mô hình>_tuned.joblib`.
+
+Quy tắc để không conflict:
+
+- Mỗi người chỉ sửa notebook và file kết quả của mô hình mình.
+- File dùng chung có một chủ: `src/preprocessing.py` (Xuân Vũ), `src/evaluate.py` và `notebooks/04_Modeling.ipynb` (Diệu Hòa). Muốn sửa thì mở PR cho chủ file duyệt.
+- Mọi mô hình dùng `make_pipeline(build_preprocessor(), <mô hình>)` và chấm điểm bằng `evaluate()`: cùng GroupKFold 5 fold, cùng MAPE/MAE/RMSE/R².
+- Tuning dùng cùng GroupKFold; chỉ dùng tập train, không chạm tập test.
+- Sau khi 5 mô hình xong, Tuấn Đạt chọn mô hình tốt nhất và đánh giá test đúng 1 lần.
+
 ## Phân công thành viên
 
 | Thành viên | Thu thập dữ liệu | Pipeline / ứng dụng | Phần báo cáo |
 |---|---|---|---|
-| Trường Vũ (Leader) | Muaban | Điều phối, báo cáo mentor; Backend FastAPI, Streamlit, kiểm thử demo | Introduction, ghép bài |
-| Diệu Hòa | Bonbanh | Gộp dữ liệu, quản lý GitHub; Modeling, review leakage | Experiments & Results |
-| Xuân Vũ | Oto.com.vn | Data dictionary; Preprocessing, Feature Engineering | Methodology, Conclusion & Limitations |
-| Tuấn Đạt | Carpla | EDA; Tuning | Related Work, Abstract |
-| Thúc Toàn | Chợ Tốt Xe (API), bảng giá xe mới | Explainability (SHAP), phân tích sai số; top features trong API | Experiments: mục giải thích mô hình & sai số |
+| Trường Vũ (Leader) | Muaban | Điều phối, báo cáo mentor; Mô hình 3 (KNN); Backend FastAPI, Streamlit | Introduction, ghép bài |
+| Diệu Hòa | Bonbanh | Gộp dữ liệu, quản lý GitHub; `src/evaluate.py`, Mô hình 1 (Baseline), Mô hình 6 (SVR, tuỳ chọn); review leakage | Experiments & Results, Conclusion & Limitations |
+| Xuân Vũ | Oto.com.vn | Data dictionary; Preprocessing, Feature Engineering; Mô hình 2 (Ridge) | Methodology |
+| Tuấn Đạt | Carpla | EDA; Mô hình 4 (Random Forest); chọn mô hình tốt nhất + đánh giá test; kiểm thử demo | Related Work, Abstract |
+| Thúc Toàn | Chợ Tốt Xe (API), bảng giá xe mới | Mô hình 5 (Gradient Boosting); Explainability (SHAP), phân tích sai số; top features trong API | Experiments: mục giải thích mô hình & sai số |
 
 Chi tiết từng việc, thời hạn và trạng thái: xem [Google Sheet phân công của nhóm](https://docs.google.com/spreadsheets/d/1KOt-GQL7wwbte9N_7E7QbzDsAaenU6Obq3YaT94N2VY/edit).
 
@@ -160,14 +187,14 @@ Chi tiết từng việc, thời hạn và trạng thái: xem [Google Sheet phâ
 | 09/12 – 13/12 | Gộp dữ liệu, data dictionary |
 | 14/12 – 19/12 | EDA và 3 insight |
 | 18/12 – 26/12 | Tiền xử lý và Feature Engineering trong Pipeline |
-| 24/12 – 31/12 | Baseline, ≥ 3 mô hình, GroupKFold, chốt mô hình tốt nhất |
-| 31/12 – 09/01 | Tuning, SHAP, phân tích sai số; nối mô hình thật vào API và giao diện |
+| 24/12 – 31/12 | Mỗi người một mô hình (Baseline, Ridge, KNN, Random Forest, Gradient Boosting) với GroupKFold và tuning |
+| 31/12 – 09/01 | Chọn mô hình tốt nhất, đánh giá test; SHAP, phân tích sai số; nối mô hình thật vào API và giao diện |
 | 02/01 – 11/01 | Báo cáo NCKH 6 phần |
 | 08/01 – 12/01 | Slide, tổng duyệt demo (≤ 10 giây/lần dự đoán), luyện Q&A |
 | 13/01 | Báo cáo kết quả |
 
 ## Quy ước Git
 
-- Mỗi người làm trên nhánh riêng: `crawl/<nguồn>`, `feat/<mảng>`.
+- Mỗi người làm trên nhánh riêng: `crawl/<nguồn>`, `feat/<mảng>`, `model/<mô hình>`.
 - Tạo Pull Request; được review rồi mới gộp vào `main`.
-- Không commit dữ liệu lớn hơn 50 MB và file `.env`.
+- Commit dữ liệu CSV trong `data/raw/`, `data/processed/` cùng PR (không dùng Drive). Không commit file lớn hơn 50 MB và file `.env`.
