@@ -111,7 +111,7 @@ pip install -r requirements.txt
 Hai crawler đã có phần triển khai. Chạy từ thư mục gốc của repo:
 
 ```bash
-python -m data.collection.crawl_bonbanh  --pages 60 --out data/raw/bonbanh_raw.csv   # ~1.000 dòng, ~45 phút; thêm --no-detail để chạy nhanh
+python -m data.collection.crawl_bonbanh  --pages 300 --target 1000   # ~1 giờ; chạy lại sẽ bỏ qua tin đã có; --no-detail để chạy nhanh
 python -m data.collection.crawl_chotot --pages 100 --out data/raw/chotot_raw.csv
 ```
 
