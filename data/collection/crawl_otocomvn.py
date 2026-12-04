@@ -87,6 +87,14 @@ def _title_parts(title: str, tinrao: str) -> tuple[int | None, str | None, str |
     return year, brand, model
 
 
+def extract_engine_l(title: str) -> float | None:
+    """Tách dung tích lít từ phần tên xe trong tiêu đề, không đọc phần mô tả tin."""
+    vehicle_name = re.sub(r"^\s*\d{4}\s*[-–]\s*", "", title.strip())
+    vehicle_name = re.split(r"\s+-\s+", vehicle_name, maxsplit=1)[0]
+    match = re.search(r"(?<!\d)(\d{1,2}[.,]\d{1,2})\s*(?:l(?:itre|iter)?\b)?", vehicle_name, re.I)
+    return float(match.group(1).replace(",", ".")) if match else None
+
+
 def parse_listing_page(html: str) -> list[dict]:
     """Trích các trường có trên thẻ tin rao; chi tiết sẽ bổ sung thuộc tính xe."""
     soup = BeautifulSoup(html, "html.parser")
@@ -114,6 +122,7 @@ def parse_listing_page(html: str) -> list[dict]:
             "brand": brand,
             "model": model,
             "year": year,
+            "engine_l": extract_engine_l(title),
             "price_vnd": _price_vnd(price_node.get_text(" ", strip=True) if price_node else None),
             "km": km,
             "fuel": fuel,
@@ -179,10 +188,22 @@ def _get(url: str):
 
 
 def crawl(target: int, out: Path, max_pages: int = 200) -> int:
-    """Thu thập tối đa target dòng hợp lệ, lưu nối và bỏ trùng theo listing_id."""
+    """Đảm bảo CSV có target dòng hợp lệ; bỏ các mã tin đã có khi tiếp tục crawl."""
     if target < 1 or max_pages < 1:
         raise ValueError("target và max_pages phải là số nguyên dương")
-    total = 0
+    out = Path(out)
+    existing: set[str] = set()
+    existing_count = 0
+    if out.exists():
+        import csv
+        with out.open(encoding="utf-8-sig", newline="") as file:
+            reader = csv.DictReader(file)
+            existing = {str(row.get("listing_id", "")).strip() for row in reader if row.get("listing_id")}
+            existing_count = len(existing)
+    total = existing_count
+    if total >= target:
+        LOG.info("CSV đã có %d dòng; đạt mục tiêu %d, không cần tải thêm", total, target)
+        return 0
     seen_urls: set[str] = set()
     for page in range(1, max_pages + 1):
         page_url = BASE_URL if page == 1 else START_URL.format(page=page)
@@ -193,6 +214,8 @@ def crawl(target: int, out: Path, max_pages: int = 200) -> int:
             break
 
         for row in listing_rows:
+            if row["listing_id"] in existing:
+                continue
             url = row["url"]
             if not url or url in seen_urls:
                 continue
@@ -212,7 +235,9 @@ def crawl(target: int, out: Path, max_pages: int = 200) -> int:
             added = append_rows(out, [row])
             total += added
             if added:
-                LOG.info("Đã ghi %d/%d tin hợp lệ", total, target)
+                existing.add(row["listing_id"])
+            if added:
+                LOG.info("Đã có %d/%d tin hợp lệ trong CSV", total, target)
             if total >= target:
                 return total
         if len(listing_rows) < 2:

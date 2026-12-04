@@ -7,11 +7,8 @@ venv/
 .pytest_cache/
 .env
 
-# Dữ liệu lớn: chỉ commit file mẫu nhỏ; raw/processed đầy đủ chia sẻ qua Drive nếu > 50MB
-data/raw/*.csv
-data/processed/*.csv
-!data/raw/sample_*.csv
-!data/processed/sample_*.csv
+# Dữ liệu: commit cả data/raw và data/processed (CSV vài MB) để cả nhóm cùng dùng, không chia sẻ qua Drive.
+# GitHub chặn file > 100MB: nếu một CSV vượt 50MB thì báo người quản lý repo trước khi commit.
 
 # IDE / OS
 .vscode/
