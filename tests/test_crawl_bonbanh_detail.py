@@ -106,3 +106,40 @@ def test_rerun_skips_detail_requests_for_listings_already_saved(tmp_path, monkey
     monkeypatch.setattr(crawl_bonbanh, "polite_get", lambda url, **kw: calls.append(url) or fake(url))
     assert crawl_bonbanh.crawl(pages=1, out=out, delay=(0, 0)) == 0
     assert calls == [crawl_bonbanh.BASE_URL.format(page=1)]
+
+
+def test_listing_timeout_is_retried_then_crawl_continues(tmp_path, monkeypatch):
+    fake, failures = _fake_get(False), {"left": 1}
+
+    def flaky(url, **kw):
+        if "page,1" in url and failures["left"]:
+            failures["left"] -= 1
+            raise requests.ReadTimeout("chậm")
+        return fake(url)
+
+    monkeypatch.setattr(crawl_bonbanh, "polite_get", flaky)
+    monkeypatch.setattr(crawl_bonbanh.time, "sleep", lambda s: None)
+    assert crawl_bonbanh.crawl(pages=2, out=tmp_path / "x.csv", delay=(0, 0)) == 3
+
+
+def test_listing_that_keeps_failing_stops_gracefully_and_keeps_saved_rows(tmp_path, monkeypatch):
+    fake = _fake_get(False)
+
+    def down_after_page_1(url, **kw):
+        if "page,2" in url:
+            raise requests.ConnectionError("mất mạng")
+        return fake(url)
+
+    monkeypatch.setattr(crawl_bonbanh, "polite_get", down_after_page_1)
+    monkeypatch.setattr(crawl_bonbanh.time, "sleep", lambda s: None)
+    out = tmp_path / "x.csv"
+    assert crawl_bonbanh.crawl(pages=5, out=out, delay=(0, 0)) == 3
+    assert out.exists()
+
+
+def test_crawl_stops_once_target_rows_reached(tmp_path, monkeypatch):
+    calls = []
+    fake = _fake_get(False)
+    monkeypatch.setattr(crawl_bonbanh, "polite_get", lambda url, **kw: calls.append(url) or fake(url))
+    assert crawl_bonbanh.crawl(pages=50, out=tmp_path / "x.csv", delay=(0, 0), target=2) == 3
+    assert [u for u in calls if "page," in u] == [crawl_bonbanh.BASE_URL.format(page=1)]

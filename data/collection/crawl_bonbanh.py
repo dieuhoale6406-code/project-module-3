@@ -9,7 +9,7 @@ Hai bước cho mỗi trang danh sách (~20 xe):
 KHÔNG lưu tên/số điện thoại/địa chỉ người bán, không lưu đoạn mô tả tự do.
 
 Chạy (từ thư mục gốc dự án):
-    python -m data.collection.crawl_bonbanh --pages 60
+    python -m data.collection.crawl_bonbanh --pages 300 --target 1000
     python -m data.collection.crawl_bonbanh --pages 5 --no-detail   # nhanh, ít cột hơn
 """
 from __future__ import annotations
@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import csv
 import re
+import time
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
@@ -177,10 +178,30 @@ def _existing_ids(out: Path) -> set[str]:
         return {r["listing_id"] for r in csv.DictReader(f) if r.get("listing_id")}
 
 
-def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0), detail: bool = True) -> int:
-    """Cào `pages` trang danh sách (+ trang chi tiết nếu detail=True).
+def _get_listing(url: str, delay: tuple[float, float], attempts: int = 3):
+    """Tải trang danh sách, thử lại khi timeout/mất kết nối (nghỉ 5s, 10s). Hết lượt thì trả None.
+
+    Lỗi HTTP (403/429/5xx: bị chặn hoặc server lỗi) KHÔNG thử lại mà ném lỗi để người chạy biết.
+    """
+    for attempt in range(attempts):
+        try:
+            resp = polite_get(url, delay=delay)
+            resp.raise_for_status()
+            return resp
+        except (requests.Timeout, requests.ConnectionError) as exc:
+            print(f"  lỗi tải {url} (lần {attempt + 1}/{attempts}): {exc}")
+            if attempt < attempts - 1:
+                time.sleep(5 * (attempt + 1))
+    return None
+
+
+def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0), detail: bool = True,
+          target: int | None = None) -> int:
+    """Cào tối đa `pages` trang danh sách (+ trang chi tiết nếu detail=True).
 
     Ghi nối CSV sau mỗi trang (dừng giữa chừng không mất dữ liệu), bỏ trùng theo listing_id.
+    Dừng sớm khi đã ghi mới đủ `target` dòng. Thứ tự tin trên bonbanh trôi liên tục
+    (tin được đẩy lên đầu), nên có trang toàn tin đã lấy (+0): bình thường, chạy tiếp.
     Trả về số dòng mới đã ghi.
     """
     if pages < 1:
@@ -188,8 +209,10 @@ def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0), detail
     known = _existing_ids(out)
     total = 0
     for page in range(1, pages + 1):
-        resp = polite_get(BASE_URL.format(page=page), delay=delay)
-        resp.raise_for_status()
+        resp = _get_listing(BASE_URL.format(page=page), delay)
+        if resp is None:
+            print(f"dừng ở trang {page}: không tải được sau nhiều lần thử; dữ liệu đã ghi vẫn giữ.")
+            break
         rows = parse_listing_page(resp.text)
         if not rows:  # hết dữ liệu
             break
@@ -206,13 +229,16 @@ def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0), detail
         known.update(r["listing_id"] for r in new_rows)
         total += added
         print(f"page {page}: +{added} (tổng mới {total})")
+        if target and total >= target:
+            break
     return total
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--pages", type=int, default=5)
+    ap.add_argument("--pages", type=int, default=5, help="Số trang danh sách tối đa")
+    ap.add_argument("--target", type=int, default=None, help="Dừng khi đã ghi mới đủ số dòng này")
     ap.add_argument("--out", type=Path, default=Path("data/raw/bonbanh_raw.csv"))
     ap.add_argument("--no-detail", action="store_true", help="Chỉ cào trang danh sách (nhanh hơn ~20 lần)")
     args = ap.parse_args()
-    crawl(args.pages, args.out, detail=not args.no_detail)
+    crawl(args.pages, args.out, detail=not args.no_detail, target=args.target)
