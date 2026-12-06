@@ -1,12 +1,14 @@
 """Crawler tin ô tô cũ trên Carpla.
 
 Ghi chú nguồn:
-    Dữ liệu nằm trong JSON nhúng (thẻ <script id="__NEXT_DATA__">): json.loads rồi đi tới
-    danh sách xe, không cần parse HTML. Tìm API phân trang bằng DevTools > Network.
-    Không cào URL có ?brand= (robots.txt chặn). Không có dung tích: để trống.
-
-KHÔNG lưu tên/số điện thoại/địa chỉ người bán.
-Viết test parser trước (lưu 1 trang HTML mẫu vào tests/fixtures/carpla_listing_sample.html).
+    - robots.txt: Allow: / (cho phép cào các trang chi tiết /xe/<slug>; tránh URL lọc *?brand=*).
+    - Nguồn vào: https://carpla.vn (~4.184 URL, đời xe 2005–2026).
+      Dùng bộ lọc 2 tầng trên slug để loại ~1.330 xe mới (2025–2026), xe tải/xe khách (>9 chỗ)
+      và ưu tiên ~2.850 URL xe cũ (2005–2024).
+    - Cấu trúc trang chi tiết: Next.js App Router nhúng sẵn JSON gốc từ database vào thẻ
+      <script>self.__next_f.push(...)</script> dưới khóa "car" (không cần Playwright).
+    - Bảo mật: Tuyệt đối không lưu tên đại lý/người bán, SĐT (phoneNumber) hay địa chỉ chi tiết
+      (fullAddress); chỉ lấy tên tỉnh/thành phố (province.label).
 
 Chạy (từ thư mục gốc dự án):
     python -m data.collection.crawl_carpla --pages 50 --out data/raw/carpla_raw.csv
@@ -14,12 +16,22 @@ Chạy (từ thư mục gốc dự án):
 from __future__ import annotations
 
 import argparse
+import csv
+import json
+import logging
+import random
+import re
+import time
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from data.collection.common import crawl_pages
+import requests
+from bs4 import BeautifulSoup 
+
+from data.collection.common import REQUIRED_FIELDS, append_rows, polite_get
 
 SOURCE = "carpla"
-START_URL = "https://carpla.vn/mua-xe/xe-cu?page={page}"
+START_URL = "https://carpla.vn"
 
 
 def parse_listing_page(html: str) -> list[dict]:
