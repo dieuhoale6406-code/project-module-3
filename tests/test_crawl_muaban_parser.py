@@ -141,7 +141,7 @@ def test_crawl_stops_retrying_http_500_after_max_retries(tmp_path, monkeypatch):
     out_csv = tmp_path / "muaban_http500.csv"
     added = crawl_muaban.crawl(pages=1, out=out_csv, delay=(0.0, 0.0))
     assert added == 3
-    assert len(sleeps) == 5
+    assert len(sleeps) == 4
 
 
 def test_crawl_raises_on_missing_schema_when_empty(tmp_path, monkeypatch):
@@ -155,3 +155,53 @@ def test_crawl_raises_on_missing_schema_when_empty(tmp_path, monkeypatch):
     monkeypatch.setattr(crawl_muaban, "polite_get", fake_polite_get)
     with pytest.raises(ValueError, match="__NEXT_DATA__"):
         crawl_muaban.crawl(pages=1, out=tmp_path / "blocked.csv", delay=(0.0, 0.0))
+
+
+def test_parse_detail_page_extracts_origin():
+    import json
+
+    html = f'<script id="__NEXT_DATA__" type="application/json">{json.dumps({"props": {"pageProps": {"classified": {"parameters": [{"label": "Xuất xứ", "value": "Trong nước"}]}}}})}</script>'
+    assert parse_detail_page(html) == {"origin": "Trong nước"}
+
+
+def test_crawl_stops_retrying_connection_error_after_max_retries(tmp_path, monkeypatch):
+    import requests
+    from types import SimpleNamespace
+    from data.collection import crawl_muaban
+
+    listing_html = LISTING_FIXTURE.read_text(encoding="utf-8")
+    detail_html = DETAIL_FIXTURE.read_text(encoding="utf-8")
+    sleeps: list[float] = []
+
+    def fake_polite_get(url, delay=(1.5, 3.0)):
+        if "o-to?page=" in url:
+            return SimpleNamespace(status_code=200, text=listing_html)
+        if "71386305" in url:
+            raise requests.ConnectionError("persistent network error")
+        return SimpleNamespace(status_code=200, text=detail_html)
+
+    monkeypatch.setattr(crawl_muaban, "polite_get", fake_polite_get)
+    monkeypatch.setattr(crawl_muaban.time, "sleep", lambda s: sleeps.append(s))
+
+    out_csv = tmp_path / "muaban_conn_err.csv"
+    added = crawl_muaban.crawl(pages=1, out=out_csv, delay=(0.0, 0.0))
+    assert added == 2
+    assert len(sleeps) == 4
+
+
+def test_crawl_stops_at_target(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from data.collection import crawl_muaban
+
+    listing_html = LISTING_FIXTURE.read_text(encoding="utf-8")
+    detail_html = DETAIL_FIXTURE.read_text(encoding="utf-8")
+
+    def fake_polite_get(url, delay=(1.5, 3.0)):
+        if "o-to?page=" in url:
+            return SimpleNamespace(status_code=200, text=listing_html)
+        return SimpleNamespace(status_code=200, text=detail_html)
+
+    monkeypatch.setattr(crawl_muaban, "polite_get", fake_polite_get)
+    out_csv = tmp_path / "muaban_target.csv"
+    added = crawl_muaban.crawl(pages=5, out=out_csv, delay=(0.0, 0.0), target=2)
+    assert added == 2

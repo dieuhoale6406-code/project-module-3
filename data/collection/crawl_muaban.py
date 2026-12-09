@@ -3,7 +3,7 @@
 Ghi chú nguồn:
     HTML tĩnh (Next.js __NEXT_DATA__), không cần Playwright. Trang danh sách thiếu nhiều cột
     -> vào trang chi tiết (parse_detail_page) để lấy hãng, dòng xe, năm, số km, hộp số,
-    nhiên liệu, kiểu dáng, số chỗ. Muaban KHÔNG có xuất xứ, màu: để trống.
+    nhiên liệu, kiểu dáng, số chỗ, xuất xứ. Muaban KHÔNG có màu, dung tích động cơ: để trống.
     Tỉnh/thành lấy từ locations_display (fallback từ location).
 
 KHÔNG lưu tên/số điện thoại/địa chỉ người bán.
@@ -31,8 +31,6 @@ from data.collection.common import append_rows, polite_get
 SOURCE = "muaban"
 BASE_URL = "https://muaban.net"
 START_URL = "https://muaban.net/o-to?page={page}"
-_SESSION = requests.Session()
-_DEFAULT_POLITE_GET = polite_get
 
 _PARAM_MAP = {
     "Hãng xe": "brand",
@@ -43,6 +41,7 @@ _PARAM_MAP = {
     "Nhiên liệu": "fuel",
     "Kiểu dáng": "body_type",
     "Số chỗ": "seats",
+    "Xuất xứ": "origin",
 }
 _INT_FIELDS = {"year", "km", "seats"}
 _MAX_PASSENGER_SEATS = 9
@@ -174,46 +173,57 @@ def _get_with_retry(
     url: str,
     delay: tuple[float, float],
     retry_wait: tuple[float, float] = (5.0, 10.0),
-    max_http_retries: int = 5,
-) -> requests.Response:
-    """Gọi polite_get; rớt mạng thì chờ 5–10s thử lại đến khi có mạng, lỗi HTTP 429/5xx thử lại tối đa `max_http_retries` lần."""
-    net_attempt = 0
-    http_attempt = 0
-    while True:
+    max_retries: int = 5,
+) -> requests.Response | None:
+    """Gọi polite_get; nếu rớt mạng hoặc HTTP 429/5xx thì chờ 5–10s và thử lại tối đa `max_retries` lần."""
+    for attempt in range(1, max_retries + 1):
         try:
-            if polite_get is _DEFAULT_POLITE_GET:
-                resp = polite_get(url, delay=delay, session=_SESSION)
-            else:
-                resp = polite_get(url, delay=delay)
+            resp = polite_get(url, delay=delay)
             if resp.status_code == 429 or resp.status_code >= 500:
-                http_attempt += 1
-                if http_attempt > max_http_retries:
-                    print(f"[bỏ qua] HTTP {resp.status_code} tại {url} sau {max_http_retries} lần thử.")
+                if attempt >= max_retries:
+                    print(f"[bỏ qua] HTTP {resp.status_code} tại {url} sau {max_retries} lần thử.")
                     return resp
                 wait_s = random.uniform(*retry_wait)
-                print(f"[HTTP {resp.status_code} lần {http_attempt}/{max_http_retries}] tại {url}, chờ {wait_s:.1f}s thử lại...")
+                print(f"[HTTP {resp.status_code} lần {attempt}/{max_retries}] tại {url}, chờ {wait_s:.1f}s thử lại...")
                 time.sleep(wait_s)
                 continue
             return resp
         except requests.RequestException as exc:
-            net_attempt += 1
+            if attempt >= max_retries:
+                print(f"[bỏ qua] Lỗi kết nối tại {url} sau {max_retries} lần thử ({exc}).")
+                return None
             wait_s = random.uniform(*retry_wait)
-            print(f"[lần {net_attempt}] Rớt mạng/lỗi kết nối ({exc}), chờ {wait_s:.1f}s để kiểm tra lại...")
+            print(f"[lần {attempt}/{max_retries}] Rớt mạng/lỗi kết nối ({exc}), chờ {wait_s:.1f}s để kiểm tra lại...")
             time.sleep(wait_s)
+    return None
 
 
-def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0)) -> int:
+def crawl(
+    pages: int,
+    out: Path,
+    delay: tuple[float, float] = (1.5, 3.0),
+    target: int | None = None,
+) -> int:
     """Cào `pages` trang danh sách và vào trang chi tiết cho tin mới, ghi nối vào CSV."""
     seen: set[str] = set()
+    existing_rows = 0
     if out.exists():
         with out.open(encoding="utf-8") as f:
-            seen = {r["listing_id"] for r in csv.DictReader(f) if "listing_id" in r}
+            for r in csv.DictReader(f):
+                existing_rows += 1
+                if "listing_id" in r:
+                    seen.add(r["listing_id"])
+
+    if target is not None and existing_rows >= target:
+        print(f"Đã đủ {existing_rows}/{target} dòng trong {out}, dừng.")
+        return 0
 
     total = 0
     for page in range(1, pages + 1):
         resp = _get_with_retry(START_URL.format(page=page), delay=delay)
-        if resp.status_code != 200:
-            print(f"page {page}: HTTP {resp.status_code}, dừng.")
+        if resp is None or resp.status_code != 200:
+            code = resp.status_code if resp is not None else "ConnectionError"
+            print(f"page {page}: {code}, dừng.")
             break
         listings = parse_listing_page(resp.text)
         if not listings:
@@ -226,9 +236,13 @@ def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0)) -> int
 
         batch: list[dict] = []
         for row in listings:
+            if target is not None and existing_rows + total + len(batch) >= target:
+                break
             if row["listing_id"] in seen:
                 continue
             detail_resp = _get_with_retry(row["url"], delay=delay)
+            if detail_resp is None:
+                continue
             if detail_resp.status_code == 200:
                 row.update(parse_detail_page(detail_resp.text))
             seen.add(row["listing_id"])
@@ -243,7 +257,10 @@ def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0)) -> int
 
         added = append_rows(out, batch)
         total += added
-        print(f"page {page}: +{added} (tổng mới {total})")
+        print(f"page {page}: +{added} (tổng mới {total}, tổng file {existing_rows + total})")
+        if target is not None and existing_rows + total >= target:
+            print(f"Đã đạt mục tiêu {target} dòng, dừng.")
+            break
     return total
 
 
@@ -251,5 +268,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pages", type=int, default=5)
     ap.add_argument("--out", type=Path, default=Path("data/raw/muaban_raw.csv"))
+    ap.add_argument("--target", type=int, default=None, help="Dừng khi file CSV đạt đủ số dòng")
     args = ap.parse_args()
-    crawl(args.pages, args.out)
+    crawl(args.pages, args.out, target=args.target)
