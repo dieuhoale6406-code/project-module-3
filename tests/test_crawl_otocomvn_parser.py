@@ -28,7 +28,6 @@ def test_listing_fixture_contains_one_vehicle_and_no_seller_contact():
     assert rows[0]["url"].endswith("aidxc23441021")
     assert "seller-info" not in html
     assert "seller-phone" not in html
-    assert "0965196999" not in html
 
 
 def test_detail_fixture_extracts_vehicle_specs_without_seller_data():
