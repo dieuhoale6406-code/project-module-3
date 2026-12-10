@@ -1,0 +1,851 @@
+source,listing_id,url,title,brand,model,year,price_vnd,km,fuel,transmission,city,origin,body_type,seats,engine_l,color,crawled_at
+carpla,F8U74,https://carpla.vn/xe/ford-ranger-wildtrak-2021-odo-11-van-km-f8u74,FORD RANGER WILDTRAK 2021-ODO 11 VẠN KM,Ford,Ranger,2021,705000000,111000,Dầu,Số tự động,Hải Dương,Việt Nam,Pickup,5,,Đen,2026-12-10
+carpla,F8UB1,https://carpla.vn/xe/toyota-vios-g-cvt-2022-f8ub1,TOYOTA VIOS G (CVT) 2022 - 33.000KM,Toyota,Vios,2022,495000000,33000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8WKT,https://carpla.vn/xe/hyundai-tucson-turbo-d-2023-f8wkt,HYUNDAI TUCSON TURBO ĐỎ 2023 - 32000KM,Hyundai,Tucson,2023,879000000,32000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,5,,Đỏ,2026-12-10
+carpla,F8UGI,https://carpla.vn/xe/hyundai-creta-dac-bit-2022-f8ugi,HYUNDAI CRETA ĐẶC BIỆT 2022 - 24.000 KM,Hyundai,Creta,2022,619000000,24000,Xăng,Số tự động,Hà Nội,Việt Nam,CUV,5,,Trắng,2026-12-10
+carpla,F8WEP,https://carpla.vn/xe/xpander-mt-2021-f8wep,Xpander MT 2021,Mitsubishi,Xpander,2021,465000000,13800,Xăng,Số sàn,Bình Thuận,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8XGG,https://carpla.vn/xe/hyundai-santa-fe-24l-tiu-chun-2021-f8xgg,HYUNDAI SANTA FE 2.4L TIÊU CHUẨN 2021 - 67.000KM,Hyundai,Santa Fe,2021,795000000,67000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,7,2.4,Trắng,2026-12-10
+carpla,F8VYS,https://carpla.vn/xe/toyota-mazda-2-2018-mau-trang-f8vys,TOYOTA MAZDA 2 2018 MÀU TRẮNG - 80.000 KM,Mazda,3,2018,445000000,80000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8WOG,https://carpla.vn/xe/mitsubishi-outlander-2022-20premium-3-van-km-f8wog,Mitsubishi Outlander 2022 2.0Premium 3 Vạn Km,Mitsubishi,Outlander,2022,735000000,30000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,7,,Đen,2026-12-10
+carpla,F8VDK,https://carpla.vn/xe/toyota-raize-10turbo-2023-f8vdk,TOYOTA RAIZE 1.0TURBO 2023 - 16.000KM,Toyota,Raize,2023,505000000,16000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8VST,https://carpla.vn/xe/ford-ranger-xls-at-4x2-2021-f8vst,FORD RANGER XLS AT 4X2 2021 - 94.400KM,Ford,Ranger,2021,578000000,94400,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Trắng,2026-12-10
+carpla,F8WL5,https://carpla.vn/xe/toyota-fortuner-24mt-4x2-2020-f8wl5,TOYOTA FORTUNER 2.4MT 4X2 2020 - 105.656KM,Toyota,Fortuner,2020,770000000,105656,Dầu,Số sàn,Hồ Chí Minh,Việt Nam,SUV,7,,Bạc,2026-12-10
+carpla,F8V3R,https://carpla.vn/xe/toyota-camry-20g-at-2019-f8v3r,TOYOTA CAMRY 2.0G (AT) 2019 - 47.000 KM,Toyota,Camry,2019,808000000,47000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8VV2,https://carpla.vn/xe/toyota-corolla-cross-18v-2021-68-van-f8vv2,TOYOTA COROLLA CROSS 1.8V 2021 -6.8 VẠN,Toyota,Corolla Cross,2021,710000000,68000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,7,,Đỏ,2026-12-10
+carpla,F8XL7,https://carpla.vn/xe/ford-everest-titanium-20l-den-2020-f8xl7,"FORD EVEREST TITANIUM 2.0L ĐEN 2020 - 100,000KM",Ford,Everest,2020,820000000,100000,Dầu,Số tự động,Hà Nội,Việt Nam,SUV,7,2.0,Đen,2026-12-10
+carpla,F8UX7,https://carpla.vn/xe/ford-everest-titanium-4x2-2019-f8ux7,FORD EVEREST TITANIUM 4X2 2019 - 90.000 KM,Ford,Everest,2019,818000000,90000,Dầu,Số tự động,Bình Thuận,Nhập khẩu,SUV,7,,Đỏ,2026-12-10
+carpla,F8XI8,https://carpla.vn/xe/honda-cr-v-24-2016-f8xi8,HONDA CR-V 2.4 2016 - 109.000KM,Honda,CR-V,2016,525000000,109000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,5,2.4,Trắng,2026-12-10
+carpla,F8XSG,https://carpla.vn/xe/toyota-vios-2018-f8xsg,"TOYOTA VIOS 2018 - 88,700KM",Toyota,Vios,2018,285000000,88700,Xăng,Số sàn,Tây Ninh,Việt Nam,Sedan,5,,Đồng,2026-12-10
+carpla,F8XHO,https://carpla.vn/xe/ford-ranger-2022-f8xho,"FORD RANGER 2022 - 64,000KM",Ford,Ranger,2022,715000000,64000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Trắng,2026-12-10
+carpla,F8UJV,https://carpla.vn/xe/ford-everest-titanium-4x2-2023-17000km-f8ujv,FORD EVEREST TITANIUM 4X2 2023- 17.000KM,Ford,Everest,2023,1230000000,17000,Dầu,Số tự động,Cần Thơ,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8WKZ,https://carpla.vn/xe/ford-everest-20l-titanium-1-cau-2021-67000km-f8wkz,FORD EVEREST 2.0L TITANIUM 1 CẦU 2021 67.000KM,Ford,Everest,2021,930000000,67000,Dầu,Số sàn,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Xanh,2026-12-10
+carpla,F8U02,https://carpla.vn/xe/mitsubishi-mirage-2017-f8u02,MITSUBISHI MIRAGE 2017 - 140.000KM,Mitsubishi,Mirage,2017,282000000,140000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Hatchback,5,,Trắng,2026-12-10
+carpla,F8VHQ,https://carpla.vn/xe/toyota-veloz-cross-top-cvt-2022-f8vhq,TOYOTA VELOZ CROSS TOP (CVT) 2022 - 15.000 KM,Toyota,Veloz Cross,2022,595000000,15000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8UVR,https://carpla.vn/xe/toyota-camry-25-hv-2021-f8uvr,TOYOTA CAMRY 2.5 HV 2021 - 85000 KM,Toyota,Camry,2021,1150000000,85000,Hybrid,Số tự động,Hà Nội,Nhập khẩu,Sedan,5,2.5,Đen,2026-12-10
+carpla,F8W5X,https://carpla.vn/xe/mitsubishi-outlander-2022-f8w5x,MITSUBISHI OUTLANDER 2022 - 27.000KM,Mitsubishi,Outlander,2022,670000000,27000,Xăng,Số tự động,Quảng Nam,Việt Nam,SUV,7,,Trắng,2026-12-10
+carpla,F8UIL,https://carpla.vn/xe/ford-ecosport-titanium-15-at-2021-f8uil,FORD ECOSPORT TITANIUM 1.5 AT 2021 - 60.000KM,Ford,Ecosport,2021,480000000,60000,Xăng,Số tự động,Hải Dương,Việt Nam,CUV,5,1.5,Đỏ,2026-12-10
+carpla,F8V5R,https://carpla.vn/xe/toyota-corolla-altis-18v-cvt-2022-f8v5r,TOYOTA COROLLA ALTIS 1.8V (CVT) 2022 - 27.000 Km,Toyota,Corolla Altis,2022,665000000,27000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8X07,https://carpla.vn/xe/toyota-corolla-altis-2019-f8x07,"TOYOTA COROLLA ALTIS 2019 - 52,017KM",Toyota,Corolla Altis,2019,529000000,52017,Xăng,Số tự động,Tây Ninh,Việt Nam,Sedan,5,,Bạc,2026-12-10
+carpla,F8VDR,https://carpla.vn/xe/ford-ranger-wildtrak-4x4-2022-f8vdr,FORD RANGER WILDTRAK 4X4 2022 - 7.700KM,Ford,Ranger,2022,792000000,7700,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Xám,2026-12-10
+carpla,F8WMT,https://carpla.vn/xe/hyundai-custin-20t-2023-den-f8wmt,HYUNDAI CUSTIN 2.0T 2023 ĐEN - 23000KM,Hyundai,Custin,2023,875000000,23000,Xăng,Số tự động,Hà Nội,Việt Nam,MPV,7,,Đen,2026-12-10
+carpla,F8VKL,https://carpla.vn/xe/mitsubishi-xpander-premium-15-2022-f8vkl,MITSUBISHI XPANDER PREMIUM 1.5 2022 - 33.800 KM,Mitsubishi,Xpander,2022,565000000,33800,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Trắng,2026-12-10
+carpla,F8T8S,https://carpla.vn/xe/toyota-camry-20q-cvt-2022-f8t8s,TOYOTA CAMRY 2.0Q (CVT) 2022 - 31.000KM,Toyota,Camry,2022,1075000000,31000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8X3X,https://carpla.vn/xe/ford-ranger-2024-f8x3x,"FORD RANGER 2024 - 39,000KM",Ford,Ranger,2024,1095000000,39000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8W7C,https://carpla.vn/xe/porsche-cayene-30-v6-2023-f8w7c,PORSCHE CAYENE 3.0 V6 2023 - 3.000KM,Porsche,Cayene,2023,6450000000,3000,Xăng,Số tự động,Thành phố Hà Nội,Nhập khẩu,SUV,5,3.0,Xanh,2026-12-10
+carpla,F8X23,https://carpla.vn/xe/ford-everest-2022-f8x23,"FORD EVEREST 2022 - 20,000KM",Ford,Everest,2022,1240000000,20000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8XOG,https://carpla.vn/xe/ford-ranger-2023-f8xog,"FORD RANGER 2023 - 53,000KM",Ford,Ranger,2023,830000000,53000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Vàng,2026-12-10
+carpla,F8XX6,https://carpla.vn/xe/ford-ranger-2024-f8xx6,"FORD RANGER 2024 - 68,000KM",Ford,Ranger,2024,839000000,68000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8U5G,https://carpla.vn/xe/toyota-corolla-cross-v-2021-f8u5g,TOYOTA COROLLA CROSS V 2021 - 41.000KM,Toyota,Corolla Cross,2021,720000000,41000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,CUV,5,,Xám,2026-12-10
+carpla,F8UBE,https://carpla.vn/xe/everest-titanium-biturbo-2022-f8ube,EVEREST TITANIUM BITURBO 2022 - 53.500KM,Ford,Everest,2022,989000000,53500,Dầu,Số tự động,Bình Thuận,Nhập khẩu,SUV,7,,Xanh,2026-12-10
+carpla,F8VCN,https://carpla.vn/xe/thanh-ly-xe-demo-mitsubishi-xpander-cross-2024-f8vcn,THANH LÝ XE DEMO MITSUBISHI XPANDER CROSS 2024 - 42.500KM,Mitsubishi,Xpander Cross,2024,648000000,42500,Xăng,Số tự động,Long An,Nhập khẩu,MPV,7,,Nâu,2026-12-10
+carpla,F8VYO,https://carpla.vn/xe/ranger-xls-at-2023-29000km-f8vyo,RANGER XLS AT 2023 29.000km,Ford,Ranger,2023,655000000,29000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Bạc,2026-12-10
+carpla,F8WML,https://carpla.vn/xe/mazda-cx8-2021-f8wml,MAZDA CX8 2021 - 45.000 KM,Mazda,CX-8,2021,719000000,45000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,7,,Đỏ,2026-12-10
+carpla,F8WD6,https://carpla.vn/xe/mazda-2-15l-luxury-2023-f8wd6,Mazda 2 1.5L Luxury 2023 - odo: 13.000km,Mazda,2,2023,478000000,13000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,1.5,Trắng,2026-12-10
+carpla,F8WNS,https://carpla.vn/xe/toyota-avanza-premio-15mt-2023-f8wns,TOYOTA AVANZA PREMIO 1.5MT 2023 - 72400KM,Toyota,Avanza,2023,450000000,72400,Xăng,Số sàn,Hồ Chí Minh,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8W5O,https://carpla.vn/xe/mitsubishi-attrage-2024-f8w5o,MITSUBISHI ATTRAGE 2024 - 27.000KM,Mitsubishi,Attrage,2024,290000000,27000,Xăng,Số sàn,Quảng Nam,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8XFZ,https://carpla.vn/xe/ford-ranger-2019-f8xfz,FORD RANGER 2019 - 40.900KM,Ford,Ranger,2019,920000000,40900,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8XPL,https://carpla.vn/xe/toyota-vios-2022-f8xpl,"TOYOTA VIOS 2022 - 25,693KM",Toyota,Vios,2022,470000000,25693,Xăng,Số tự động,Tây Ninh,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8XRU,https://carpla.vn/xe/toyota-fortuner-2019-f8xru,"TOYOTA FORTUNER 2019 - 198,000KM",Toyota,Fortuner,2019,768000000,198000,Dầu,Số sàn,Cần Thơ,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8U47,https://carpla.vn/xe/ford-explorer-2017-f8u47,FORD EXPLORER 2017 - 69.000KM,Ford,Explorer,2017,965000000,69000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Xám,2026-12-10
+carpla,F8U0V,https://carpla.vn/xe/hyundai-accent-2024-cao-cap-f8u0v,HYUNDAI ACCENT 2024 CAO CẤP - GHI VÀNG,Hyundai,Accent,2024,569000000,100000,Xăng,Số tự động,Kon Tum,Việt Nam,Sedan,5,,Vàng,2026-12-10
+carpla,F8XS5,https://carpla.vn/xe/toyota-vios-2022-f8xs5,TOYOTA VIOS 2022 - 37.944KM,Toyota,Vios,2022,470000000,37944,Xăng,Số tự động,Tây Ninh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8VDE,https://carpla.vn/xe/toyota-camry-25q-2022-f8vde,TOYOTA CAMRY 2.5Q 2022 - 88.000KM,Toyota,Camry,2019,860000000,88000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8UBT,https://carpla.vn/xe/ford-ranger-xls-4x2-at-2023-f8ubt,FORD RANGER XLS 4x2 AT 2023 - 61.000KM,Ford,Ranger,2023,640000000,61000,Dầu,Số tự động,Hải Dương,Nhập khẩu,Pickup,5,,Đỏ,2026-12-10
+carpla,F8XEO,https://carpla.vn/xe/toyota-corolla-cross-2020-f8xeo,"TOYOTA COROLLA CROSS 2020 - 52,397KM",Toyota,Corolla Cross,2020,640000000,52397,Xăng,Số tự động,Tây Ninh,,CUV,5,,Đen,2026-12-10
+carpla,F8WJR,https://carpla.vn/xe/ford-focus-18l-mt-2009-98000km-f8wjr,FORD FOCUS 1.8L MT 2009 98.000KM,Ford,Focus,2009,185000000,98000,Xăng,Số sàn,Hồ Chí Minh,Việt Nam,Sedan,5,1.8,Đen,2026-12-10
+carpla,F8XO7,https://carpla.vn/xe/suzuki-xl7-2020-f8xo7,"SUZUKI XL7 2020 - 71,000KM",Suzuki,XL7,2020,390000000,71000,Xăng,Số tự động,Hồ Chí Minh,,,7,,Cam,2026-12-10
+carpla,F8V3I,https://carpla.vn/xe/kia-k3-20-premium-2022-f8v3i,Kia K3 2.0 Premium 2022 - ODO: 30.000,KIA,K3,2022,579000000,30000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,2.0,Xám,2026-12-10
+carpla,F8VXA,https://carpla.vn/xe/ford-ecosport-titanium-2019-f8vxa,FORD ECOSPORT TITANIUM 2019 - 17.200KM,Ford,Ecosport,2019,475000000,17200,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Xám,2026-12-10
+carpla,F8V93,https://carpla.vn/xe/ford-everest-titanium-4wd-2019-138000km-f8v93,FORD EVEREST TITANIUM 4WD 2019- 138.000KM,Ford,Everest,2019,819000000,138000,Dầu,Số tự động,Cần Thơ,Nhập khẩu,SUV,7,,Đỏ,2026-12-10
+carpla,F8T71,https://carpla.vn/xe/ford-ranger-wildtrack-4x4-2020-f8t71,FORD RANGER WILDTRACK 4x4 2020 - 67.000KM,Ford,Ranger,2020,720000000,67000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8UAA,https://carpla.vn/xe/mitsubishi-xpander-eco-at-2023-f8uaa,MITSUBISHI XPANDER ECO (AT) 2023 - 50.060KM,Mitsubishi,Xpander,2023,530000000,50060,Xăng,Số tự động,Long An,Nhập khẩu,MPV,7,,Nâu,2026-12-10
+carpla,F8XVS,https://carpla.vn/xe/toyota-vios-2018-f8xvs,TOYOTA VIOS 2018 - 36.000KM,Toyota,Vios,2018,360000000,36000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8U35,https://carpla.vn/xe/ford-everest-titanium-bi-turbo-4x4-2018-f8u35,FORD EVEREST TITANIUM BI-TURBO 4X4 2018 - 97.000KM,Ford,Everest,2018,862000000,97000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Vàng,2026-12-10
+carpla,F8UJ8,https://carpla.vn/xe/ford-everest-titanium-4x2-2021-f8uj8,FORD EVEREST TITANIUM 4X2 2021 - 15.000KM,Ford,Everest,2021,1005000000,15000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8WC1,https://carpla.vn/xe/ford-everest-titanium-20l-4x2-at-2022-f8wc1,Ford Everest Titanium 2.0L 4x2 AT 2022,Ford,Everest,2022,1175000000,58000,Dầu,Số tự động,Hà Nội,Nhập khẩu,SUV,7,2.0,Trắng,2026-12-10
+carpla,F8XRA,https://carpla.vn/xe/toyota-veloz-cross-2024-f8xra,TOYOTA VELOZ CROSS 2024 - 30.000KM,Toyota,Veloz Cross,2024,590000000,30000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Bạc,2026-12-10
+carpla,F8XCR,https://carpla.vn/xe/mitsubishi-outlander-2024-f8xcr,"MITSUBISHI OUTLANDER 2024 - 12,048KM",Mitsubishi,Outlander,2024,765000000,12048,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,7,,Trắng,2026-12-10
+carpla,F8VHB,https://carpla.vn/xe/mazda3-15at-2018-f8vhb,MAZDA3 1.5AT 2018 - 75.000 KM,Mazda,3,2018,448000000,75000,Xăng,Số tự động,Hải Dương,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8T8L,https://carpla.vn/xe/toyota-veloz-cross-cvt-2023-f8t8l,TOYOTA VELOZ CROSS (CVT) 2023 - 46.000KM,Toyota,Veloz Cross,2023,595000000,46000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8UCH,https://carpla.vn/xe/mitsubishi-xpander-premium-2022-f8uch,MITSUBISHI XPANDER PREMIUM 2022 - 24.000KM,Mitsubishi,Xpander,2022,579000000,24000,Xăng,Số tự động,Bình Thuận,Việt Nam,MPV,7,,Đen,2026-12-10
+carpla,F8WO6,https://carpla.vn/xe/mitsubishi-xpander-15l-mt-2024-f8wo6,"MITSUBISHI XPANDER 1.5L MT 2024 - 21,162KM",Mitsubishi,Xpander,2024,508000000,21162,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Trắng,2026-12-10
+carpla,F8W4T,https://carpla.vn/xe/mitsubishi-xpander-2023-f8w4t,MITSUBISHI XPANDER 2023 - 21.000KM,Mitsubishi,Xpander,2023,560000000,21000,Xăng,Số tự động,Quảng Nam,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8VX3,https://carpla.vn/xe/toyota-corolla-cross-18-hev-2021-f8vx3,TOYOTA COROLLA CROSS 1.8 HEV 2021 - 55.000 KM,Toyota,Corolla Cross,2021,755000000,55000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,1.8,Trắng,2026-12-10
+carpla,F8V5Q,https://carpla.vn/xe/toyota-vios-g-at-2023-f8v5q,TOYOTA VIOS G (AT) 2023 - 26.000 Km,Toyota,Vios,2023,479000000,26000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Bạc,2026-12-10
+carpla,F8X1C,https://carpla.vn/xe/toyota-raize-2024-f8x1c,"TOYOTA RAIZE 2024 - 6,902KM",Toyota,Raize,2024,490000000,6902,Xăng,Số tự động,Tây Ninh,,SUV,5,,Trắng,2026-12-10
+carpla,F8W3G,https://carpla.vn/xe/mitsubishi-pajero-sport-2024-den-f8w3g,"MITSUBISHI PAJERO SPORT 2024 ĐEN - 2,988KM",Mitsubishi,Pajero Sport,2024,1095000000,2988,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8VQU,https://carpla.vn/xe/ford-ranger-wildtrak-4x4-2024-f8vqu,FORD RANGER WILDTRAK 4X4 2024 - 4000KM,Ford,Ranger,2024,895000000,4000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Xám,2026-12-10
+carpla,F8V25,https://carpla.vn/xe/ford-everest-20-titanium-2018-f8v25,Ford Everest 2.0 Titanium 2018 - 77.000km,Ford,Everest,2018,830000000,77000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Đồng,2026-12-10
+carpla,F8V7E,https://carpla.vn/xe/mitsubishi-xpander-2023-f8v7e,MITSUBISHI XPANDER 2023 - 49.000KM,Mitsubishi,Xpander,2023,560000000,49000,Xăng,Số tự động,Lâm Đồng,Nhập khẩu,MPV,7,,Nâu,2026-12-10
+carpla,F8UXL,https://carpla.vn/xe/ford-ranger-xls-mt-2020-f8uxl,FORD RANGER XLS MT 2020 - 85.000KM,Ford,Ranger,2020,470000000,85000,Dầu,Số sàn,Tây Ninh,Nhập khẩu,Pickup,5,,Xanh,2026-12-10
+carpla,F8UUZ,https://carpla.vn/xe/kia-sorento-deluxe-2021-f8uuz,KIA SORENTO DELUXE 2021 - 48.000KM,KIA,Sorento,2021,825000000,48000,Dầu,Số tự động,Hà Nội,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8VXF,https://carpla.vn/xe/mitsubishi-xpander-15-at-2020-f8vxf,Mitsubishi Xpander 1.5 AT 2020 - 43.348 km,Mitsubishi,Xpander,2020,490000000,43348,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Đen,2026-12-10
+carpla,F8UKE,https://carpla.vn/xe/ford-everest-titanium-4x4-2021-f8uke,FORD EVEREST TITANIUM 4x4 2021 - 55.000KM,Ford,Everest,2021,999000000,55,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đỏ,2026-12-10
+carpla,F8VXX,https://carpla.vn/xe/mitsubishi-xpander-mt-2019-f8vxx,Mitsubishi xpander MT 2019 - Odo: 54.000km,Mitsubishi,Xpander,2019,394000000,54000,Xăng,Số sàn,Hồ Chí Minh,Nhập khẩu,MPV,7,,Nâu,2026-12-10
+carpla,F8XMG,https://carpla.vn/xe/ford-ecosport-2020-f8xmg,"FORD ECOSPORT 2020 - 47,000KM",Ford,Ecosport,2020,475000000,47000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Đen,2026-12-10
+carpla,F8UX0,https://carpla.vn/xe/toyota-veloz-cvt-2022-f8ux0,TOYOTA VELOZ CVT 2022 - 69.000KM,Toyota,Veloz Cross,2022,560000000,69000,Xăng,Số tự động,Hà Nội,Nhập khẩu,,7,,Đen,2026-12-10
+carpla,F8UO2,https://carpla.vn/xe/toyota-avanza-premio-15g-mt-2023-f8uo2,TOYOTA AVANZA PREMIO 1.5G (MT) 2023 - 21.000 KM,Toyota,Avanza,2023,495000000,21000,Xăng,Số sàn,Cần Thơ,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8UCJ,https://carpla.vn/xe/toyota-fortuner-2021-28v-4x4at-f8ucj,TOYOTA FORTUNER 2021 2.8V 4x4AT - 89.000KM,Toyota,Fortuner,2021,1050000000,89000,Dầu,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8UBS,https://carpla.vn/xe/ford-ranger-xls-4x2-at-2022-f8ubs,FORD RANGER XLS 4x2 AT 2022 - 31.000KM,Ford,Ranger,2022,619000000,31000,Dầu,Số tự động,Hải Dương,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8XYK,https://carpla.vn/xe/ford-ranger-2024-f8xyk,"FORD RANGER 2024 - 51,000KM",Ford,Ranger,2024,1109000000,51000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Cam,2026-12-10
+carpla,F8U9Q,https://carpla.vn/xe/ford-ranger-wildtrak-4x4-2022-f8u9q,FORD RANGER WILDTRAK 4X4 2022 - 46.000KM,Ford,Ranger,2022,857000000,46000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Vàng,2026-12-10
+carpla,F8WHU,https://carpla.vn/xe/mazda-cx3-2022-mau-trang-f8whu,MAZDA CX3 2022 MÀU TRẮNG - 4.2 VẠN,Mazda,CX-3,2022,538000000,42000,Xăng,Số tự động,Hà Nội,,SUV,5,4.2,Trắng,2026-12-10
+carpla,F8UBM,https://carpla.vn/xe/mitsubishi-xpander-mt-2023-f8ubm,MITSUBISHI XPANDER MT 2023 - 78.400KM,Mitsubishi,Xpander,2023,490000000,78400,Xăng,Số sàn,Đà Nẵng,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8T6P,https://carpla.vn/xe/honda-city-rs-2021-f8t6p,HONDA CITY RS 2021,Honda,City,2021,478000000,59000,Xăng,Tự động,Hà Nội,,Sedan,5,,Đỏ,2026-12-10
+carpla,F8XWS,https://carpla.vn/xe/toyota-vios-2023-f8xws,TOYOTA VIOS 2023 - 40.000KM,Toyota,Vios,2023,398000000,40000,Xăng,Số sàn,Hà Nội,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8V23,https://carpla.vn/xe/mazda-3-luxury-2023-xanh-f8v23,MAZDA 3 LUXURY 2023 XANH - 26.000 KM,Mazda,3,2023,579000000,26600,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Xanh,2026-12-10
+carpla,F8WKJ,https://carpla.vn/xe/honda-cr-v-l-2020-d-f8wkj,"HONDA CR-V L 2020 ĐỎ - 43,000KM",Honda,CR-V,2020,835000000,43000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,7,,Đỏ,2026-12-10
+carpla,F8V8A,https://carpla.vn/xe/nissan-terra-v-2019-trang-f8v8a,NISSAN TERRA V 2019 TRẮNG - 50000 KM,Nissan,Terra,2019,686000000,50000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8VCY,https://carpla.vn/xe/vinfast-fadil-base-2022-f8vcy,VINFAST FADIL BASE 2022 - 43.000KM,Vinfast,Fadil,2022,305000000,43000,Xăng,Số tự động,Hà Nội,Việt Nam,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8X1M,https://carpla.vn/xe/ford-ranger-2024-f8x1m,"FORD RANGER 2024 - 7,000KM",Ford,Ranger,2024,940000000,7000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Bạc,2026-12-10
+carpla,F8WUP,https://carpla.vn/xe/mercedes-glc250-sx2018-model-2019-76000km-f8wup,Mercedes GLC250 sx2018 model 2019- 76.000km,Mercedes-Benz,GLC,2018,999000000,76000,Xăng,Số tự động,Thành phố Hà Nội,Nhập khẩu,SUV,5,,Trắng,2026-12-10
+carpla,F8WW4,https://carpla.vn/xe/honda-cr-v-g-2019-f8ww4,HONDA CR-V G 2019,Honda,CR-V,2019,700000000,110000,Xăng,Số tự động,Thành phố Hà Nội,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8XQI,https://carpla.vn/xe/toyota-fortuner-2019-f8xqi,"TOYOTA FORTUNER 2019 - 57,762KM",Toyota,Fortuner,2019,745000000,57762,Xăng,Số tự động,Tây Ninh,Nhập khẩu,SUV,7,,Nâu,2026-12-10
+carpla,F8X2D,https://carpla.vn/xe/ford-ecosport-2021-f8x2d,FORD ECOSPORT 2021 - 33.000KM,Ford,Ecosport,2021,446000000,33000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Nâu,2026-12-10
+carpla,F8X25,https://carpla.vn/xe/toyota-camry-2019-f8x25,"TOYOTA CAMRY 2019 - 67,000KM",Toyota,Camry,2019,698000000,67000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Sedan,5,,Đen,2026-12-10
+carpla,F8U4P,https://carpla.vn/xe/toyota-corolla-cross-2021-f8u4p,TOYOTA COROLLA CROSS 2021 - 45.000 KM,Toyota,Corolla Cross,2021,720000000,45000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Bạc,2026-12-10
+carpla,F8UV8,https://carpla.vn/xe/mitsubishi-xpander-pre-at-2023-f8uv8,Mitsubishi Xpander Pre AT 2023 - 20930 km,Mitsubishi,Xpander,2023,603000000,20930,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8U8W,https://carpla.vn/xe/focus-15l-sport-2016-f8u8w,FOCUS 1.5L SPORT- 2016 - 86.000KM,Ford,Focus,2016,438000000,86000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Hatchback,5,1.5,Nâu,2026-12-10
+carpla,F8VO7,https://carpla.vn/xe/volvo-s90-inscription-b6-awd-2021-20-turbo-charge-odo-40000km-f8vo7,VOLVO S90 INSCRIPTION B6 AWD 2021 2.0 TURBO CHARGE ODO 40000KM,Volvo,S90,2021,1688000000,40000,Xăng,Số tự động,Nghệ An,Nhập khẩu,Sedan,5,2.0,Xám,2026-12-10
+carpla,F8WEA,https://carpla.vn/xe/suzuki-xl7-glx-at-2022-f8wea,Suzuki XL7 GLX AT 2022 - odo: 56.000km,Suzuki,XL7,2022,468000000,56000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Đen,2026-12-10
+carpla,F8VJW,https://carpla.vn/xe/vinfast-fadil-base-2022-odo-39000-f8vjw,VINFAST FADIL BASE 2022 ODO 39000,Vinfast,Fadil,2022,329000000,39000,Xăng,Số tự động,Hà Nội,Việt Nam,Van/Minibus,5,,Đỏ,2026-12-10
+carpla,F8V07,https://carpla.vn/xe/hyundai-venue-10-t-gdi-premium-2024-odo-11000-f8v07,Hyundai Venue 1.0 T-GDI Premium 2024- ODO: 11.000,Hyundai,Venue,2024,526000000,11414,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,1.0,Trắng,2026-12-10
+carpla,F8VCI,https://carpla.vn/xe/toyota-vios-e-mt-2022-f8vci,TOYOTA VIOS E (MT) 2022 - 31.000 KM,Toyota,Vios,2022,409000000,31000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8W5K,https://carpla.vn/xe/kia-seltos-2023-f8w5k,KIA SELTOS 2023 - 22.000KM,KIA,Seltos,2023,650000000,22000,Xăng,Số tự động,Cần Thơ,Việt Nam,SUV,5,,Đỏ,2026-12-10
+carpla,F8VB6,https://carpla.vn/xe/toyota-vios-e-mt-2023-f8vb6,TOYOTA VIOS E (MT) 2023 - 63.000 KM,Toyota,Vios,2023,406000000,63000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8XDN,https://carpla.vn/xe/mitsubishi-outlander-2021-f8xdn,"MITSUBISHI OUTLANDER 2021 - 68,000KM",Mitsubishi,Outlander,2021,645000000,68000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,CUV,7,,Trắng,2026-12-10
+carpla,F8VOZ,https://carpla.vn/xe/xpander-cross-nau-2024-f8voz,XPANDER CROSS NÂU 2024,Mitsubishi,Xpander Cross,2024,620000000,55000,Xăng,Số tự động,Tây Ninh,Nhập khẩu,MPV,7,,Nâu,2026-12-10
+carpla,F8XUH,https://carpla.vn/xe/toyota-veloz-cross-2023-f8xuh,"TOYOTA VELOZ CROSS 2023 - 39,600KM",Toyota,Veloz Cross,2023,560000000,39600,Xăng,Số tự động,Tây Ninh,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8WE2,https://carpla.vn/xe/mazda-3-luxury-2024-xanh-f8we2,MAZDA 3 LUXURY 2024 XANH - 10800 KM,Mazda,3,2024,605000000,10800,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Xanh,2026-12-10
+carpla,F8XO6,https://carpla.vn/xe/volvo-s90-lwb-ultimate-b6-awd-2022-f8xo6,VOLVO S90 LWB ULTIMATE B6 AWD 2022,Volvo,S90,2022,1497000000,52000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,,Xám,2026-12-10
+carpla,F8VE6,https://carpla.vn/xe/ford-ecosport-titanium-15l-2017-f8ve6,FORD ECOSPORT TITANIUM 1.5L 2017 - 20.000KM,Ford,Ecosport,2017,385000000,20000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,1.5,Xám,2026-12-10
+carpla,F8UE0,https://carpla.vn/xe/hyundai-grand-i10-12-at-2024-f8ue0,HYUNDAI GRAND I10 1.2 AT 2024,Hyundai,i10,2024,455000000,100000,Xăng,Số tự động,Gia Lai,Việt Nam,Sedan,5,1.2,Trắng,2026-12-10
+carpla,F8WJF,https://carpla.vn/xe/toyota-fortuner-legender-24at-4x2-2021-f8wjf,TOYOTA FORTUNER LEGENDER 2.4AT 4X2 2021 - 36.200Km,Toyota,Fortuner,2021,990000000,36200,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,SUV,7,,Đồng,2026-12-10
+carpla,F8T9W,https://carpla.vn/xe/nissan-navara-vl-2022-f8t9w,NISSAN NAVARA VL 2022 - 60.000KM,Nissan,Navara,2022,715000000,75000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8XQF,https://carpla.vn/xe/ford-ranger-2021-f8xqf,"FORD RANGER 2021 - 68,000KM",Ford,Ranger,2021,670000000,68000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đỏ,2026-12-10
+carpla,F8USG,https://carpla.vn/xe/toyota-raize-10turbo-2023-f8usg,TOYOTA RAIZE 1.0TURBO 2023 - 14.300KM,Toyota,Raize,2023,530000000,14300,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Hatchback,5,,Trắng,2026-12-10
+carpla,F8XVB,https://carpla.vn/xe/toyota-raize-2024-f8xvb,TOYOTA RAIZE 2024,Toyota,Raize,2024,500000000,58000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,5,,,2026-12-10
+carpla,F8XVU,https://carpla.vn/xe/ford-ranger-2015-f8xvu,"FORD RANGER 2015 - 108,000KM",Ford,Ranger,2015,445000000,108000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Cam,2026-12-10
+carpla,F8V58,https://carpla.vn/xe/everest-20l-titanium-1-cau-2018-68000km-f8v58,EVEREST 2.0L TITANIUM 1 CẦU 2018 68.000km,Ford,Everest,2018,818000000,68000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Đen,2026-12-10
+carpla,F8VC9,https://carpla.vn/xe/toyota-raize-g-10-cvt-2022-f8vc9,TOYOTA RAIZE G 1.0 CVT 2022 - 26.000KM,Toyota,Raize,2022,490000000,26000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,1.0,Đen,2026-12-10
+carpla,F8UJ7,https://carpla.vn/xe/honda-city-rs-2022-30259km-f8uj7,HONDA CITY RS 2022-30.259Km,Honda,City,2022,499000000,30259,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8V3Z,https://carpla.vn/xe/toyota-innova-g-sr-mt-2011-f8v3z,TOYOTA INNOVA G SR (MT) 2011,Toyota,Innova,2011,299000000,165000,Xăng,Số tự động,Cần Thơ,Việt Nam,MPV,7,,Bạc,2026-12-10
+carpla,F8VQM,https://carpla.vn/xe/hyundai-accent-tieu-chuan-2023-f8vqm,"Hyundai Accent Tiêu Chuẩn 2023 - Oddo: 22,000 km",Hyundai,Accent,2023,455000000,22000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Đỏ,2026-12-10
+carpla,F8XVM,https://carpla.vn/xe/ford-everest-2019-f8xvm,"FORD EVEREST 2019 - 33,000KM",Ford,Everest,2019,845000000,33000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8WFP,https://carpla.vn/xe/mitsubishi-pajero-4x4-2023-f8wfp,MITSUBISHI PAJERO 4X4 2023 - 3.000KM,Mitsubishi,Pajero Sport,2023,1160000000,3000,Dầu,Số tự động,Lâm Đồng,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8V34,https://carpla.vn/xe/ecosport-15l-titanium-2021-72000km-f8v34,ECOSPORT 1.5L TITANIUM 2021 72.000KM,Ford,Ecosport,2021,495000000,72000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,1.5,Đỏ,2026-12-10
+carpla,F8X5K,https://carpla.vn/xe/toyota-yaris-2020-f8x5k,"TOYOTA YARIS 2020 - 88,000KM",Toyota,Yaris,2020,449000000,88000,Xăng,Số tự động,Tây Ninh,Nhập khẩu,SUV,5,,Đỏ,2026-12-10
+carpla,F8T9M,https://carpla.vn/xe/ford-ecosport-titanium-15l-2018-f8t9m,FORD ECOSPORT TITANIUM 1.5L 2018 - 51.000KM,Ford,Ecosport,2018,425000000,51000,Xăng,Tự động,Hồ Chí Minh,Nhập khẩu,CUV,5,1.5,Trắng,2026-12-10
+carpla,F8VHH,https://carpla.vn/xe/mitsubishi-xpander-premium-2022-f8vhh,MITSUBISHI XPANDER PREMIUM 2022,Mitsubishi,Xpander,2022,555000000,79650,Xăng,Số tự động,Ninh Thuận,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8X1V,https://carpla.vn/xe/ford-ranger-2023-f8x1v,"FORD RANGER 2023 - 27,000KM",Ford,Ranger,2023,1085000000,27000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8UJQ,https://carpla.vn/xe/toyota-camry-25q-at-2021-f8ujq,"TOYOTA CAMRY 2.5Q (AT) 2021 - 51,000KM",Toyota,Camry,2021,950000000,51000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,,2026-12-10
+carpla,F8WI9,https://carpla.vn/xe/ford-everest-25l-limited-mt-2015-84000km-f8wi9,FORD EVEREST 2.5L LIMITED MT 2015 84.000KM,Ford,Everest,2015,435000000,84000,Dầu,Số sàn,Hồ Chí Minh,Việt Nam,SUV,5,2.5,Trắng,2026-12-10
+carpla,F8UXR,https://carpla.vn/xe/toyota-corolla-cross-18v-2021-f8uxr,TOYOTA COROLLA CROSS 1.8V 2021 - ODO 46.000 KM,Toyota,Corolla Cross,2021,719000000,46000,Xăng,Số tự động,Hải Dương,Nhập khẩu,SUV,5,,Xám,2026-12-10
+carpla,F8WMC,https://carpla.vn/xe/mitsubishi-attrage-cvt-premium-2022-f8wmc,Mitsubishi Attrage CVT Premium 2022,Mitsubishi,Attrage,2022,395000000,61000,Xăng,Số tự động,Bình Thuận,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8X02,https://carpla.vn/xe/mazda-cx-5-2024-f8x02,"MAZDA CX-5 2024 - 40,000KM",Mazda,CX-5,2024,809000000,40000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Xanh,2026-12-10
+carpla,F8UCI,https://carpla.vn/xe/toyota-corolla-cross-18v-2021-f8uci,TOYOTA COROLLA CROSS 1.8V 2021 - 39.536KM,Toyota,Corolla Cross,2021,728000000,39536,Xăng,Số tự động,Tây Ninh,Nhập khẩu,Hatchback,5,,Bạc,2026-12-10
+carpla,F8U34,https://carpla.vn/xe/ford-everest-titanium-4x2-2020-f8u34,FORD EVEREST TITANIUM 4X2 2020 - 96.000KM,Ford,Everest,2020,885000000,96000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Xanh,2026-12-10
+carpla,F8V60,https://carpla.vn/xe/mitsubishi-attrage-mt-2022-f8v60,MITSUBISHI ATTRAGE MT 2022 - 70.146 KM,Mitsubishi,Attrage,2022,285000000,70146,Xăng,Số sàn,Hồ Chí Minh,Nhập khẩu,MPV,5,,Trắng,2026-12-10
+carpla,F8WNQ,https://carpla.vn/xe/vinfast-fadil-2021-trang-f8wnq,VINFAST FADIL 2021 TRẮNG - 20000KM,Vinfast,Fadil,2021,323000000,20000,Xăng,Số tự động,Hà Nội,Việt Nam,Hatchback,5,,Trắng,2026-12-10
+carpla,F8X3Y,https://carpla.vn/xe/ford-ranger-2024-f8x3y,"FORD RANGER 2024 - 23,000KM",Ford,Ranger,2024,630000000,23000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Trắng,2026-12-10
+carpla,F8XJK,https://carpla.vn/xe/toyota-vios-2024-f8xjk,TOYOTA VIOS 2024 - 62.000KM,Toyota,Vios,2024,485000000,62000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8U07,https://carpla.vn/xe/toyota-veloz-cross-cvt-2022-f8u07,TOYOTA VELOZ CROSS (CVT) 2022 - 116.000 KM,Toyota,Veloz Cross,2022,545000000,116000,Xăng,Số tự động,Cần Thơ,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8XUC,https://carpla.vn/xe/ford-ranger-2020-f8xuc,"FORD RANGER 2020 - 79,000KM",Ford,Ranger,2020,545000000,79000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đỏ,2026-12-10
+carpla,F8W3U,https://carpla.vn/xe/audi-a6-20tfsi-2013-f8w3u,AUDI A6 2.0TFSI 2013 - 120.000KM,Audi,A6,2013,438000000,120000,Xăng,Số tự động,Thành phố Hà Nội,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8XOD,https://carpla.vn/xe/toyota-camry-2018-f8xod,TOYOTA CAMRY 2018 - 72.600KM,Toyota,Camry,2018,750000000,72600,Xăng,Số tự động,Tây Ninh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8XJX,https://carpla.vn/xe/mitsubishi-xpander-2022-f8xjx,MITSUBISHI XPANDER 2022 - 91.000KM,Mitsubishi,Xpander,2022,500000000,91000,Xăng,Số tự động,Lâm Đồng,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8VQD,https://carpla.vn/xe/ford-everest-titanium-4x2-2020-f8vqd,FORD EVEREST TITANIUM 4X2 2020 - 48.000KM,Ford,Everest,2020,878000000,48000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8XGD,https://carpla.vn/xe/toyota-wigo-2018-f8xgd,TOYOTA WIGO 2018 - 120.000KM,Toyota,Wigo,2018,209000000,120000,Xăng,Số sàn,Hà Nội,Nhập khẩu,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8X30,https://carpla.vn/xe/ford-everest-2024-f8x30,"FORD EVEREST 2024 - 69,000KM",Ford,Everest,2024,1299000000,69000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8VGD,https://carpla.vn/xe/ranger-xls-at-2020-77000km-f8vgd,RANGER XLS AT-2020-77.000km,Ford,Ranger,2020,565000000,77000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Xanh,2026-12-10
+carpla,F8VZ1,https://carpla.vn/xe/hyundai-kona-20-at-dac-biet-2021-f8vz1,Hyundai Kona 2.0 AT Đặc Biệt 2021 - ODO: 16.000,Hyundai,Kona,2021,545000000,16000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,2.0,Đồng,2026-12-10
+carpla,F8T75,https://carpla.vn/xe/ford-everest-sport-2023-f8t75,FORD EVEREST SPORT 2023 - 23.000KM,Ford,Everest,2023,1129000000,23000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,9,,Trắng,2026-12-10
+carpla,F8VXW,https://carpla.vn/xe/vinfast-fadil-base-2020-f8vxw,"Vinfast Fadil Base 2020 - ODO: 55,600",Vinfast,Fadil,2020,308000000,55600,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Hatchback,5,,Trắng,2026-12-10
+carpla,F8V2W,https://carpla.vn/xe/ford-raptor-2019-95000km-f8v2w,FORD RAPTOR 2019 95.000KM,Ford,Ranger,2019,880000000,95000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Xanh,2026-12-10
+carpla,F8XJJ,https://carpla.vn/xe/toyota-vios-2022-f8xjj,TOYOTA VIOS 2022 - 64.000KM,Toyota,Vios,2022,455000000,64000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8XUE,https://carpla.vn/xe/hyundai-creta-15l-dac-biet-2024-f8xue,HYUNDAI CRETA 1.5L Đặc Biệt 2024 - 28.000KM,Hyundai,Creta,2024,607000000,28000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,5,1.5,Trắng,2026-12-10
+carpla,F8W4R,https://carpla.vn/xe/mitsubishi-xpander-2023-f8w4r,MITSUBISHI XPANDER 2023 - 70.000KM,Mitsubishi,Xpander,2023,475000000,70000,Xăng,Số sàn,Quảng Nam,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8WT2,https://carpla.vn/xe/honda-city-rs-2022-f8wt2,Honda City RS 2022 - ODO: 21.000 km,Honda,City,2022,487000000,21000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8W3H,https://carpla.vn/xe/toyota-vios-e-cvt-2024-f8w3h,TOYOTA VIOS E-CVT 2024 - 26KM,Toyota,Vios,2024,440000000,26,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8XF7,https://carpla.vn/xe/toyota-corolla-cross-2021-f8xf7,TOYOTA COROLLA CROSS 2021 - 24.500KM,Toyota,Corolla Cross,2021,630000000,24500,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,5,,Trắng,2026-12-10
+carpla,F8VKF,https://carpla.vn/xe/mitsubishi-xforce-premium-2024-f8vkf,MITSUBISHI XFORCE PREMIUM 2024 - 13.121 KM,Mitsubishi,Xforce,2024,648000000,13121,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,CUV,5,,Xám,2026-12-10
+carpla,F8WHP,https://carpla.vn/xe/ford-ranger-xls-at-2022-45000-f8whp,FORD RANGER XLS AT 2022 45000,Ford,Ranger,2022,590000000,42000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Đen,2026-12-10
+carpla,F8VVF,https://carpla.vn/xe/ford-focus-trend-hatchback-2019-f8vvf,FORD FOCUS TREND HATCHBACK 2019 - 39.000KM,Ford,Focus,2019,445000000,39000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Hatchback,5,,Trắng,2026-12-10
+carpla,F8WLE,https://carpla.vn/xe/ford-ranger-wildtrak-2016-59000km-f8wle,FORD RANGER WILDTRAK 2016 59.000km,Ford,Ranger,2016,515000000,59000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8WD5,https://carpla.vn/xe/mazda-cx5-premium-2020-f8wd5,Mazda CX5 Premium 2020 - odo: 43.000km,Mazda,CX-5,2020,688000000,43000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Trắng,2026-12-10
+carpla,F8UO3,https://carpla.vn/xe/toyota-vios-g-cvt-2022-f8uo3,TOYOTA VIOS G (CVT) 2022 - 38.000 KM,Toyota,Vios,2022,485000000,38000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8UWX,https://carpla.vn/xe/ford-everest-4x4-2020-f8uwx,Ford Everest 4x4 2020 - 28456 km,Ford,Everest,2020,417000000,28456,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8UHL,https://carpla.vn/xe/toyota-veloz-cross-2023-7900km-f8uhl,TOYOTA VELOZ CROSS 2023- 7.900KM,Toyota,Veloz Cross,2023,626000000,7900,Xăng,Số tự động,Nam Định,Việt Nam,MPV,7,,Đỏ,2026-12-10
+carpla,F8V61,https://carpla.vn/xe/mitsubisihi-xpander-15-at-2019-f8v61,Mitsubisihi Xpander 1.5 AT 2019 - 82500 Km,Mitsubishi,Xpander,2019,468000000,82500,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Trắng,2026-12-10
+carpla,F8XX5,https://carpla.vn/xe/ford-everest-2023-f8xx5,"FORD EVEREST 2023 - 38,000KM",Ford,Everest,2023,1102000000,38000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8XOA,https://carpla.vn/xe/toyota-fortuner-2024-f8xoa,TOYOTA FORTUNER 2024 - 915KM,Toyota,Fortuner,2024,1060000000,915,Dầu,Số tự động,Tây Ninh,Việt Nam,SUV,7,,Bạc,2026-12-10
+carpla,F8XLN,https://carpla.vn/xe/ford-everest-2022-f8xln,"FORD EVEREST 2022 - 81,000KM",Ford,Everest,2022,1035000000,81000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Xanh,2026-12-10
+carpla,F8WJ2,https://carpla.vn/xe/mitsubishi-xpander-cross-2023-f8wj2,Mitsubishi Xpander Cross 2023 - 30.394 km,Mitsubishi,Xpander,2023,608000000,30394,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8VQR,https://carpla.vn/xe/toyota-camry-2016-mau-den-f8vqr,TOYOTA CAMRY 2016 MÀU ĐEN - HƠN 170.000 KM,Toyota,Camry,2016,635000000,170000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8WCY,https://carpla.vn/xe/vinfast-lux-a-plus-2022-f8wcy,Vinfast Lux A Plus 2022 - ODO: 73.000km,Vinfast,Lux A2.0,2022,605000000,73000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8UU8,https://carpla.vn/xe/kia-seltos-luxury-2020-f8uu8,KIA SELTOS LUXURY 2020 - ODO 33.000 KM,KIA,Seltos,2020,525000000,33000,Xăng,Số tự động,Đà Nẵng,Việt Nam,SUV,5,,Đỏ,2026-12-10
+carpla,F8UON,https://carpla.vn/xe/toyota-innova-20g-2022-f8uon,TOYOTA INNOVA 2.0G 2022 - 90.000 KM,Toyota,Innova,2022,695000000,90,Xăng,Số tự động,Hà Nội,Việt Nam,MPV,8,,Đồng,2026-12-10
+carpla,F8UJW,https://carpla.vn/xe/ford-everest-sport-4x2-2021-43000km-f8ujw,FORD EVEREST SPORT 4X2 2021- 43.000KM,Ford,Everest,2021,985000000,43000,Dầu,Số tự động,Cần Thơ,Nhập khẩu,SUV,7,,Xám,2026-12-10
+carpla,F8UWR,https://carpla.vn/xe/mitsubishi-xpander-at-2024-f8uwr,Mitsubishi Xpander AT 2024 - 12000km,Mitsubishi,Xpander,2024,610000000,12000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8U9L,https://carpla.vn/xe/honda-civic-g-2019-f8u9l,HONDA CIVIC G 2019 - 35.379 Km,Honda,Civic,2019,529000000,35379,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Đen,2026-12-10
+carpla,F8XWY,https://carpla.vn/xe/ford-ranger-2024-f8xwy,"FORD RANGER 2024 - 22,000KM",Ford,Ranger,2024,935000000,22000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8UAW,https://carpla.vn/xe/toyota-innova-g-2021-f8uaw,TOYOTA INNOVA G 2021 - 50.000KM,Toyota,Innova,2021,685000000,50000,Xăng,Số tự động,Hà Nội,Việt Nam,MPV,7,,Bạc,2026-12-10
+carpla,F8WNI,https://carpla.vn/xe/toyota-vios-15g-2022-80000km-f8wni,TOYOTA VIOS 1.5G 2022- 80.000KM,Toyota,Vios,2022,445000000,80000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8VIC,https://carpla.vn/xe/corolla-cross-2021-f8vic,COROLLA CROSS 2021 - 30.000 KM,Toyota,Corolla Cross,2021,715000000,30000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Nâu,2026-12-10
+carpla,F8T84,https://carpla.vn/xe/toyota-vios-g-cvt-2020-f8t84,TOYOTA VIOS G (CVT) 2020 - 70.000KM,Toyota,Vios,2020,435000000,70000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8V74,https://carpla.vn/xe/mitsubishi-outlander-news-20l-cvt-2024-f8v74,Mitsubishi Outlander News 2.0L CVT 2024 - 11.986km,Mitsubishi,Outlander,2024,775000000,11986,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,7,2.0,Trắng,2026-12-10
+carpla,F8VE2,https://carpla.vn/xe/mitsubishi-outlander-20cvt-2020-f8ve2,MITSUBISHI OUTLANDER 2.0CVT 2020 - 50.000KM,Mitsubishi,Outlander,2020,635000000,50000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8VX9,https://carpla.vn/xe/ford-everest-titanium-4x2-2020-f8vx9,FORD EVEREST TITANIUM 4X2 2020 - 73.000KM,Ford,Everest,2020,865000000,73450,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8UYA,https://carpla.vn/xe/toyota-vios-e-cvt-2020-f8uya,TOYOTA VIOS E (CVT) 2020 - 30.000 KM,Toyota,Vios,2020,415000000,30000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8VV5,https://carpla.vn/xe/kia-morning-2024-f8vv5,KIA MORNING 2024 - 27.000KM,KIA,Morning,2024,398000000,27000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Hatchback,5,,Trắng,2026-12-10
+carpla,F8XVL,https://carpla.vn/xe/ford-everest-2022-f8xvl,"FORD EVEREST 2022 - 39,000KM",Ford,Everest,2022,1275000000,39000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8WL4,https://carpla.vn/xe/toyota-corola-altis-18g-2017-f8wl4,TOYOTA COROLA ALTIS 1.8G 2017 - 51.035KM,Toyota,Corolla Altis,2017,499000000,51035,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8XHT,https://carpla.vn/xe/toyota-fortuner-2022-f8xht,TOYOTA FORTUNER 2022 - 53.000KM,Toyota,Fortuner,2022,1048000000,53000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,7,,Đen,2026-12-10
+carpla,F8UBO,https://carpla.vn/xe/suzuki-ciaz-2022-f8ubo,SUZUKI CIAZ 2022 - 5.500KM,Suzuki,Ciaz,2022,430000000,5500,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8VBP,https://carpla.vn/xe/ford-ranger-wildtrak-4x4-2022-f8vbp,FORD RANGER WILDTRAK 4X4 2022 - 35.000KM,Ford,Ranger,2022,855000000,35000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Đen,2026-12-10
+carpla,F8W9U,https://carpla.vn/xe/mitsubishi-attrage-2024-f8w9u,"MITSUBISHI ATTRAGE 2024 - 52,800KM",Mitsubishi,Attrage,2024,310000000,52800,Xăng,Số sàn,Bình Thuận,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8T6M,https://carpla.vn/xe/kia-sonet-premium-2021-f8t6m,KIA SONET PREMIUM 2021 - 31.500KM,KIA,Sonet,2021,539000000,31500,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Đỏ,2026-12-10
+carpla,F8T9X,https://carpla.vn/xe/nissan-navara-vl-premium-2018-f8t9x,NISSAN NAVARA VL PREMIUM 2018 - 94.000KM,Nissan,Navara,2018,565000000,94000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8UPE,https://carpla.vn/xe/honda-hrv-rs-2022-90925-km-f8upe,HONDA HRV RS 2022-90.925 Km,Honda,HR-V,2022,689000000,90925,Xăng,Số tự động,Cần Thơ,Nhập khẩu,SUV,5,,Đỏ,2026-12-10
+carpla,F8VYE,https://carpla.vn/xe/xpander-premium-d-2024-luot-f8vye,XPANDER PREMIUM ĐỎ 2024 LƯỚT,Mitsubishi,Xpander,2024,600000000,10900,Xăng,Số tự động,Tây Ninh,Nhập khẩu,MPV,7,,Đỏ,2026-12-10
+carpla,F8UAL,https://carpla.vn/xe/mitsubishi-pajero-sport-4x4-at-2023-f8ual,MITSUBISHI PAJERO SPORT 4x4 (AT) 2023 - 28.500KM,Mitsubishi,Pajero Sport,2023,1160000000,28500,Dầu,Số tự động,Long An,Nhập khẩu,SUV,7,,Đỏ,2026-12-10
+carpla,F8U46,https://carpla.vn/xe/ford-ranger-wildtrak-4x4-2022-f8u46,FORD RANGER WILDTRAK 4X4 2022 - 34.500KM,Ford,Ranger,2022,850000000,34500,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Đen,2026-12-10
+carpla,F8UDS,https://carpla.vn/xe/toyota-wigo-12g-cvt-2024-f8uds,TOYOTA WIGO 1.2G (CVT ) 2024 - 1.000KM,Toyota,Wigo,2024,395000000,1000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Hatchback,5,,Trắng,2026-12-10
+carpla,F8U8R,https://carpla.vn/xe/toyota-wigo-g-12at-2024-f8u8r,TOYOTA WIGO G 1.2AT 2024 - 2800 KM,Toyota,Wigo,2024,420000000,2800,Xăng,Số tự động,Hà Nội,Nhập khẩu,Hatchback,5,,Trắng,2026-12-10
+carpla,F8XK4,https://carpla.vn/xe/toyota-vios-e-mt-2020-f8xk4,"TOYOTA VIOS E (MT) 2020 - 92,000KM",Toyota,Vios,2020,295000000,92000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Bạc,2026-12-10
+carpla,F8UWT,https://carpla.vn/xe/mitsubishi-xpander-at-2023-f8uwt,Mitsubishi Xpander AT 2023 - 5700km,Mitsubishi,Xpander,2023,588000000,5700,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Đen,2026-12-10
+carpla,F8V2D,https://carpla.vn/xe/hyundai-accent-2021-at-f8v2d,HYUNDAI ACCENT 2021 AT - 63.000 KM,Hyundai,Accent,2021,425000000,63000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Đỏ,2026-12-10
+carpla,F8UVX,https://carpla.vn/xe/toyota-camry-20e-2017-model-2018-f8uvx,TOYOTA CAMRY 2.0E 2017 MODEL 2018 - 100.000 KM,Toyota,Camry,2017,630000000,100,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8UE5,https://carpla.vn/xe/toyota-innova-20g-bac-2022-f8ue5,TOYOTA INNOVA 2.0G BẠC 2022 - 61.000KM,Toyota,Innova,2022,725000000,61000,Xăng,Số tự động,Hà Nội,Nhập khẩu,MPV,8,,Bạc,2026-12-10
+carpla,F8UF9,https://carpla.vn/xe/ford-territory-titanium-x-2023-f8uf9,FORD TERRITORY TITANIUM X 2023 - 17.800KM,Ford,Territory,2023,859000000,17800,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Đỏ,2026-12-10
+carpla,F8UFO,https://carpla.vn/xe/honda-civic-18g-2020-f8ufo,HONDA CIVIC 1.8G 2020 - 62327,Honda,Civic,2020,580000000,62327,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8XDH,https://carpla.vn/xe/mitsubishi-xpander-2024-f8xdh,"MITSUBISHI XPANDER 2024 - 41,355KM",Mitsubishi,Xpander,2024,585000000,41355,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8X27,https://carpla.vn/xe/ford-ranger-2022-f8x27,FORD RANGER 2022 - 44.000KM,Ford,Ranger,2022,850000000,44000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Xám,2026-12-10
+carpla,F8X04,https://carpla.vn/xe/toyota-corolla-cross-2022-f8x04,"TOYOTA COROLLA CROSS 2022 - 45,911KM",Toyota,Corolla Cross,2022,715000000,45911,Xăng,Số tự động,Tây Ninh,Nhập khẩu,SUV,5,,Trắng,2026-12-10
+carpla,F8XC1,https://carpla.vn/xe/mitsubishi-xpander-2024-f8xc1,"MITSUBISHI XPANDER 2024 - 42,860KM",Mitsubishi,Xpander,2024,585000000,42860,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8UBP,https://carpla.vn/xe/suzuki-ertiga-at-hybrid-2022-f8ubp,SUZUKI ERTIGA AT HYBRID 2022 - 62.000KM,Suzuki,Ertiga,2022,460000000,62000,Hybrid,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8T93,https://carpla.vn/xe/renault-koles-25at-2012-f8t93,RENAULT KOLES 2.5AT 2012 - 162.000KM,Renault,Koleos,2012,299000000,162900,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Hatchback,5,,Đen,2026-12-10
+carpla,F8XLG,https://carpla.vn/xe/ford-explorer-2021-f8xlg,"FORD EXPLORER 2021 - 71,000KM",Ford,Explorer,2021,1550000000,71000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8U78,https://carpla.vn/xe/mitsubishi-xpander-premium-2022-f8u78,MITSUBISHI XPANDER PREMIUM 2022 - 55.00KM,Mitsubishi,Xpander,2022,568000000,55000,Xăng,Số tự động,Long An,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8W62,https://carpla.vn/xe/ford-ranger-2021-f8w62,"FORD RANGER 2021 - 65,000KM",Ford,Ranger,2021,995000000,65000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Xanh,2026-12-10
+carpla,F8T9K,https://carpla.vn/xe/ford-everest-sport-2023-f8t9k,FORD EVEREST SPORT 2023 - 50.000KM,Ford,Everest,2023,1145000000,50000,Dầu,Tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Bạc,2026-12-10
+carpla,F8WBW,https://carpla.vn/xe/honda-civic-rs-2023-f8wbw,HONDA CIVIC RS 2023 - 59.125Km,Honda,Civic,2023,759000000,59125,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8UCZ,https://carpla.vn/xe/toyota-vios-g-2022-f8ucz,TOYOTA VIOS G 2022 - 45.000 KM,Toyota,Vios,2022,469000000,45000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8UAS,https://carpla.vn/xe/toyota-altis-2022-f8uas,TOYOTA ALTIS 2022 - 17.000KM,Toyota,Corolla Altis,2022,690000000,17000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Sedan,5,,Đỏ,2026-12-10
+carpla,F8VDL,https://carpla.vn/xe/ecosposrt-15l-titanium-2020-50000km-f8vdl,ECOSPOSRT 1.5L TITANIUM-2020-50.000km,Ford,Ecosport,2020,475000000,50000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Hatchback,5,1.5,Nâu,2026-12-10
+carpla,F8XJZ,https://carpla.vn/xe/toyota-rush-2021-f8xjz,TOYOTA RUSH 2021 - 49.200KM,Toyota,Rush,2021,520000000,49200,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đỏ,2026-12-10
+carpla,F8WMO,https://carpla.vn/xe/ford-explorer-2021-f8wmo,FORD EXPLORER 2021 - 76000 KM,Ford,Explorer,2021,1665000000,76000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8VAI,https://carpla.vn/xe/everest-20l-titanium-4x4-2019-45000km-f8vai,EVEREST 2.0L Titanium (4x4)-2019-45.000km,Ford,Everest,2019,930000000,45000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Xám,2026-12-10
+carpla,F8USF,https://carpla.vn/xe/toyota-avanza-premio-15g-mt-2022-f8usf,TOYOTA AVANZA PREMIO 1.5G (MT) 2022 - 163.000 KM,Toyota,Avanza,2022,455000000,163000,Xăng,Số sàn,Cần Thơ,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8X38,https://carpla.vn/xe/toyota-corolla-altis-2020-f8x38,"TOYOTA COROLLA ALTIS 2020 - 31,873KM",Toyota,Corolla Altis,2020,552000000,31873,Xăng,Số tự động,Tây Ninh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8XLR,https://carpla.vn/xe/volvo-s90-2024-f8xlr,VOLVO S90 2024 - XE LƯỚT CHÍNH HÃNG VOLVO CAR SAIGON,Volvo,S90,2024,2599000000,18000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,,,Đen,2026-12-10
+carpla,F8XSU,https://carpla.vn/xe/toyota-vios-2024-f8xsu,"TOYOTA VIOS 2024 - 20,300KM",Toyota,Vios,2024,500000000,20300,Xăng,Số tự động,Tây Ninh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8WXE,https://carpla.vn/xe/hyundai-tucson-16turbo-2020-f8wxe,HYUNDAI TUCSON 1.6TURBO 2020,Hyundai,Tucson,2020,670000000,60000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,5,,Đỏ,2026-12-10
+carpla,F8UGT,https://carpla.vn/xe/honda-city-l-2023-f8ugt,HONDA CITY L 2023 - 35.000KM,Honda,City,2023,505000000,35000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8XK6,https://carpla.vn/xe/toyota-corolla-cross-2020-f8xk6,TOYOTA COROLLA CROSS 2020 - 35.500KM,Toyota,Corolla Cross,2020,668000000,35500,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Bạc,2026-12-10
+carpla,F8WNP,https://carpla.vn/xe/toyota-vios-15g-cvt-2022-f8wnp,TOYOTA VIOS 1.5G CVT 2022 - 37.850Km,Toyota,Vios,2022,430000000,37850,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8T8W,https://carpla.vn/xe/toyota-innova-mt-2018-f8t8w,TOYOTA INNOVA (MT) 2018 - 69.000KM,Toyota,Innova,2018,460000000,69000,Xăng,Số sàn,Hồ Chí Minh,Việt Nam,MPV,7,,Bạc,2026-12-10
+carpla,F8VHE,https://carpla.vn/xe/mitsubishi-xforce-exceed-2024-f8vhe,MITSUBISHI XFORCE EXCEED 2024,Mitsubishi,Xforce,2024,640000000,100,Xăng,Số tự động,Lâm Đồng,Nhập khẩu,SUV,5,,Đen,2026-12-10
+carpla,F8UZP,https://carpla.vn/xe/toyota-corolla-cross-v-2022-f8uzp,TOYOTA COROLLA CROSS V 2022 - 11.000KM,Toyota,Corolla Cross,2022,775000000,11000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Đen,2026-12-10
+carpla,F8XMR,https://carpla.vn/xe/ford-ranger-2024-f8xmr,"FORD RANGER 2024 - 35,000KM",Ford,Ranger,2024,1195000000,35000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đỏ,2026-12-10
+carpla,F8VJF,https://carpla.vn/xe/toyota-yaris-cross-15s-cvt-2024-f8vjf,"TOYOTA YARIS CROSS 1.5S (CVT) 2024 - 4,600 KM",Toyota,Yaris Cross,2024,645000000,4600,Xăng,Số tự động,Cần Thơ,Nhập khẩu,SUV,5,,Cam,2026-12-10
+carpla,F8UFB,https://carpla.vn/xe/mitsubishi-attrage-mt-2024-f8ufb,MITSUBISHI ATTRAGE MT 2024 - 6.000KM,Toyota,Innova,2020,352000000,50000,Xăng,Số tự động,Hà Nội,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8UJM,https://carpla.vn/xe/toyota-veloz-cross-15cvt-2024-f8ujm,TOYOTA VELOZ CROSS 1.5CVT 2024 - 42.100KM,Toyota,Veloz Cross,2024,615000000,42100,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8VTF,https://carpla.vn/xe/kia-seltos-premium-14-2020-f8vtf,"Kia Seltos Premium 1.4 2020 - ODO: 45,800",KIA,Seltos,2020,558000000,45800,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,1.4,Cam,2026-12-10
+carpla,F8UA4,https://carpla.vn/xe/mitsubishi-xpander-premium-2022-f8ua4,MITSUBISHI XPANDER PREMIUM 2022 - 57.000KM,Mitsubishi,Xpander,2022,565000000,57000,Xăng,Số tự động,Tây Ninh,Nhập khẩu,MPV,5,,Trắng,2026-12-10
+carpla,F8WJW,https://carpla.vn/xe/ford-ranger-wildtrak-20l-4x4-2021-71000km-f8wjw,FORD RANGER WILDTRAK 2.0L (4X4) 2021 71.000km,Ford,Ranger,2021,755000000,71000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,2.0,Đen,2026-12-10
+carpla,F8VYP,https://carpla.vn/xe/honda-crv-l-2022-49224km-f8vyp,HONDA CRV L 2022-49.224Km,Honda,CR-V,2022,880000000,49224,Xăng,Số tự động,Cần Thơ,Việt Nam,SUV,7,,Đỏ,2026-12-10
+carpla,F8UXP,https://carpla.vn/xe/vios-15g-cvt-2022-f8uxp,VIOS 1.5G CVT 2022 - ODO 40.000 KM,Toyota,Vios,2022,479000000,40000,Xăng,Số tự động,Hải Dương,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8VCZ,https://carpla.vn/xe/toyota-camry-25q-2018-f8vcz,TOYOTA CAMRY 2.5Q 2018 - 82.000KM,Toyota,Camry,2018,735000000,82000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Bạc,2026-12-10
+carpla,F8WOK,https://carpla.vn/xe/mitsubishi-pajero-sport-2022-24d-4x4-2-cau-may-dau-f8wok,Mitsubishi Pajero Sport 2022 2.4D 4x4 2 Cầu Máy Dầu,Mitsubishi,Pajero Sport,2022,995000000,30000,Dầu,Số tự động,Thành phố Hà Nội,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8UB9,https://carpla.vn/xe/mitsubishi-xpander-premium-2023-f8ub9,MITSUBISHI XPANDER PREMIUM 2023 - 30.000KM,Mitsubishi,Xpander,2023,605000000,30000,Xăng,Số tự động,Bà Rịa - Vũng Tàu,Việt Nam,MPV,7,,Đỏ,2026-12-10
+carpla,F8W5Z,https://carpla.vn/xe/mitsubishi-attrage-2022-f8w5z,MITSUBISHI ATTRAGE 2022 - 84.000KM,Mitsubishi,Attrage,2022,240000000,84000,Xăng,Số sàn,Lâm Đồng,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8U1L,https://carpla.vn/xe/ford-everest-so-san-1-cau-2013-f8u1l,FORD EVEREST SỐ SÀN 1 CẦU 2013 - 137.000KM,Ford,Everest,2013,390000000,136000,Dầu,Số sàn,Hồ Chí Minh,Việt Nam,SUV,7,,Đen,2026-12-10
+carpla,F8XM9,https://carpla.vn/xe/ford-ranger-2023-f8xm9,"FORD RANGER 2023 - 52,000KM",Ford,Ranger,2023,1115000000,52000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Xám,2026-12-10
+carpla,F8V8H,https://carpla.vn/xe/xpander-at-2020-gia-hon-400tr-f8v8h,"XPANDER AT 2020 ~ GIÁ HƠN 400TR - XE CHUẨN , MÀU TRẮNG",Mitsubishi,Xpander,2020,470000000,94000,Xăng,Số tự động,Bình Thuận,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8VF0,https://carpla.vn/xe/ranger-wt-32-2017-f8vf0,RANGER WT 3.2-2017,Ford,Ranger,2017,615000000,85000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,3.2,Trắng,2026-12-10
+carpla,F8UW0,https://carpla.vn/xe/toyota-yaris-cross-15d-cvt-2024-f8uw0,TOYOTA YARIS CROSS 1.5D CVT 2024 - 8.000 KM,Toyota,Yaris Cross,2024,670000000,8000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Xanh,2026-12-10
+carpla,F8URU,https://carpla.vn/xe/ford-everest-titanium-biturbo-4x2-2022-f8uru,FORD EVEREST TITANIUM BITURBO 4X2 2022 - 42.000KM,Ford,Everest,2022,1005000000,42,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Bạc,2026-12-10
+carpla,F8XHG,https://carpla.vn/xe/toyota-land-cruiser-v8-2019-den-f8xhg,"TOYOTA LAND CRUISER V8 2019 ĐEN - 112,000KM",Toyota,Land Cruiser,2019,3789000000,112000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8V2Y,https://carpla.vn/xe/ford-everest-22l-titanium-2022-f8v2y,FORD EVEREST 2.2l TITANIUM-2022 - 98.000KM,Ford,Everest,2022,1138000000,98000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.2,Đen,2026-12-10
+carpla,F8UEZ,https://carpla.vn/xe/mitsubishi-xpander-mt-2023-f8uez,MITSUBISHI XPANDER (MT) 2023 - 59.900KM,Mitsubishi,Xpander,2023,480000000,59900,Xăng,Số sàn,Long An,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8XR7,https://carpla.vn/xe/toyota-vios-g-2022-f8xr7,TOYOTA VIOS G 2022 - 75.000KM,Toyota,Vios,2022,455000000,75000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8VZN,https://carpla.vn/xe/mitsubishi-xpander-cross-2022-trang-f8vzn,MITSUBISHI XPANDER CROSS 2022 TRẮNG,Mitsubishi,Xpander Cross,2022,568000000,30000,Xăng,Số tự động,Tây Ninh,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8VJZ,https://carpla.vn/xe/mazda-3-15-at-lux-2023-odo-9000km-f8vjz,MAZDA 3 1.5 AT LUX 2023 ODO 9000KM,Mazda,3,2023,565000000,9000,Xăng,Số tự động,Nghệ An,Việt Nam,Sedan,5,1.5,Đỏ,2026-12-10
+carpla,F8XWA,https://carpla.vn/xe/toyota-wigo-2021-f8xwa,TOYOTA WIGO 2021 - 20.000KM,Toyota,Wigo,2021,339000000,20000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Hatchback,5,,Trắng,2026-12-10
+carpla,F8V3V,https://carpla.vn/xe/toyota-vios-g-cvt-2019-f8v3v,TOYOTA VIOS G (CVT) 2019 - 70.000 Km,Toyota,Vios,2019,423000000,70000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,4,,Trắng,2026-12-10
+carpla,F8XCY,https://carpla.vn/xe/mitsubishi-xpander-2023-f8xcy,"MITSUBISHI XPANDER 2023 - 53,240KM",Mitsubishi,Xpander,2023,570000000,53240,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8WA3,https://carpla.vn/xe/kia-sonet-premium-2022-f8wa3,Kia Sonet Premium 2022 - odo: 35.000KM,KIA,Sonet,2022,532000000,35000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Trắng,2026-12-10
+carpla,F8X2P,https://carpla.vn/xe/ford-ranger-raptor-20-d-cam-2023-f8x2p,FORD RANGER RAPTOR 2.0 ĐỎ CAM 2023 - 27.000KM,Ford,Ranger,2023,995000000,27000,Dầu,Số tự động,Bình Thuận,Nhập khẩu,Pickup,5,2.0,Đỏ,2026-12-10
+carpla,F8T6R,https://carpla.vn/xe/hyundai-accent-dac-bit-2022-f8t6r,HYUNDAI ACCENT ĐẶC BIỆT 2022 - 25.000KM,Hyundai,Accent,2022,468000000,25000,Xăng,Số tự động,Hồ Chí Minh,,Sedan,5,,Đen,2026-12-10
+carpla,F8VJG,https://carpla.vn/xe/mitsubishi-xpander-mt-2021-mau-trang-f8vjg,MITSUBISHI XPANDER MT 2021 MÀU TRẮNG - 52.000Km,Mitsubishi,Xpander,2021,445000000,52000,Xăng,Số sàn,Bình Thuận,Việt Nam,SUV,5,,Trắng,2026-12-10
+carpla,F8T9R,https://carpla.vn/xe/nissan-terra-v-2019-f8t9r,NISSAN TERRA V 2019 - 83.000KM,Nissan,Terra,2019,760000000,83000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8X0B,https://carpla.vn/xe/ford-ranger-2024-f8x0b,"FORD RANGER 2024 - 15,000KM",Ford,Ranger,2024,639000000,15000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Cam,2026-12-10
+carpla,F8X4K,https://carpla.vn/xe/toyota-innova-cross-2024-f8x4k,"TOYOTA INNOVA CROSS 2024 - 42,821KM",Toyota,Innova Cross,2024,785000000,42821,Xăng,Số tự động,Tây Ninh,Nhập khẩu,MPV,8,,Trắng,2026-12-10
+carpla,F8V7S,https://carpla.vn/xe/mg-hs-luxury-2020-den-f8v7s,MG HS LUXURY 2020 ĐEN - 40000 KM,MG,HS,2020,505000000,40000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Đen,2026-12-10
+carpla,F8X0W,https://carpla.vn/xe/ford-ranger-2020-f8x0w,"FORD RANGER 2020 - 33,000KM",Ford,Ranger,2020,935000000,33000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8X1F,https://carpla.vn/xe/toyota-raize-2024-f8x1f,"TOYOTA RAIZE 2024 - 13,000KM",Toyota,Raize,2024,488000000,13000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Trắng,2026-12-10
+carpla,F8U6T,https://carpla.vn/xe/ford-ecosport-trend-15l-at-2018-f8u6t,FORD ECOSPORT TREND 1.5L AT 2018 - 98.000KM,Ford,Ecosport,2018,400000000,98000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,1.5,Xám,2026-12-10
+carpla,F8T77,https://carpla.vn/xe/ford-everest-sport-2023-f8t77,FORD EVEREST SPORT 2023 - 19.000KM,Ford,Everest,2023,1120000000,19000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Xanh,2026-12-10
+carpla,F8URV,https://carpla.vn/xe/toyota-vios-15e-mt-2023-f8urv,"TOYOTA VIOS 1.5E (MT) 2023 - 44,000 KM",Toyota,Vios,2023,425000000,44000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8V3L,https://carpla.vn/xe/mitsubishi-xpander-premium-2024-f8v3l,MITSUBISHI XPANDER PREMIUM 2024 - ODO 20.000KM,Mitsubishi,Xpander,2024,595000000,20000,Xăng,Số tự động,Đà Nẵng,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8VPB,https://carpla.vn/xe/volvo-xc90-t8-awd-20l-xang-recharge-inscription-2021-f8vpb,VOLVO XC90 T8 AWD 2.0L XĂNG RECHARGE INSCRIPTION 2021,Volvo,XC90,2021,2999000000,70000,Xăng,Số tự động,Nghệ An,Nhập khẩu,SUV,7,2.0,Xanh,2026-12-10
+carpla,F8XKJ,https://carpla.vn/xe/honda-city-top-2018-f8xkj,HONDA CITY TOP 2018 - 104.000KM,Honda,City,2018,358000000,104,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8WP5,https://carpla.vn/xe/ban-innova-e-2018-chay-190000km-mot-chu-tu-dau-f8wp5,Bán Innova E 2018 chạy 190.000km một chủ từ đầu,Toyota,Innova,2018,410000000,190000,Xăng,Số sàn,Thành phố Hà Nội,Việt Nam,MPV,8,,Xám,2026-12-10
+carpla,F8X29,https://carpla.vn/xe/ford-ranger-2022-f8x29,"FORD RANGER 2022 - 85,000KM",Ford,Ranger,2022,520000000,85000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Xám,2026-12-10
+carpla,F8T9D,https://carpla.vn/xe/toyota-innova-mt-2022-f8t9d,TOYOTA INNOVA (MT) 2022 - 27.700KM,Toyota,Innova,2022,664000000,27700,Xăng,Số sàn,Hồ Chí Minh,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8T74,https://carpla.vn/xe/focus-20l-sport-at-2013-f8t74,FOCUS 2.0L SPORT AT 2013 - 82.000KM,Ford,Focus,2013,355000000,82000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,2.0,Trắng,2026-12-10
+carpla,F8XZX,https://carpla.vn/xe/toyota-innova-2019-f8xzx,"TOYOTA INNOVA 2019 - 120,555KM",Toyota,Innova,2019,555000000,120555,Xăng,Số tự động,Tây Ninh,Việt Nam,MPV,8,,Đồng,2026-12-10
+carpla,F8UZU,https://carpla.vn/xe/toyota-vios-e-mt-2019-f8uzu,TOYOTA VIOS E (MT) 2019 - 59.000 KM,Toyota,Vios,2019,365000000,59000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8WL8,https://carpla.vn/xe/toyota-fortuner-24at-4x2-2022-f8wl8,TOYOTA FORTUNER 2.4AT 4X2 2022 - 44.900Km,Toyota,Fortuner,2022,950000000,44900,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,SUV,7,,Trắng,2026-12-10
+carpla,F8X1Q,https://carpla.vn/xe/ford-everest-2023-f8x1q,"FORD EVEREST 2023 - 27,000KM",Ford,Everest,2023,1050000000,27000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8U00,https://carpla.vn/xe/toyota-corolla-cross-v-2022-f8u00,TOYOTA COROLLA CROSS V 2022 - 33.000KM,Toyota,Corolla Cross,2022,775000000,33000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Trắng,2026-12-10
+carpla,F8X1H,https://carpla.vn/xe/ford-ranger-2023-f8x1h,"FORD RANGER 2023 - 37,000KM",Ford,Ranger,2023,785000000,37000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Đen,2026-12-10
+carpla,F8WSD,https://carpla.vn/xe/hyundai-i10-sx-2019-so-san-ban-thieu-xe-bao-zin-f8wsd,Hyundai i10 sx 2019 số sàn bản thiếu xe bao zin,Hyundai,i10,2019,200000000,110000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,Hatchback,5,,Bạc,2026-12-10
+carpla,F8V0D,https://carpla.vn/xe/ford-territory-titanium-x-2024-f8v0d,FORD TERRITORY TITANIUM X 2024 - 17.000KM,Ford,Territory,2024,850000000,17000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Trắng,2026-12-10
+carpla,F8UBF,https://carpla.vn/xe/everest-titanium-biturbo-2022-f8ubf,EVEREST TITANIUM BITURBO 2022 - 40.000KM,Ford,Everest,2022,985000000,40000,Dầu,Số tự động,Bình Thuận,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8WNM,https://carpla.vn/xe/mazda-3-15l-deluxe-2022-xanh-f8wnm,MAZDA 3 1.5L DELUXE 2022 XANH - 46000 KM,Mazda,3,2022,495000000,46000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,1.5,Xanh,2026-12-10
+carpla,F8VJV,https://carpla.vn/xe/kia-morning-12at-2020-odo-52000km-f8vjv,KIA MORNING 1.2AT 2020 ODO 52000KM,KIA,Morning,2020,298000000,52000,Xăng,Số tự động,Hà Nội,Việt Nam,Van/Minibus,5,,Đỏ,2026-12-10
+carpla,F8VX1,https://carpla.vn/xe/toyota-corolla-cross-2024-f8vx1,TOYOTA COROLLA CROSS 2024 - 10.000 KM,Toyota,Corolla Cross,2024,810000000,10000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Xám,2026-12-10
+carpla,F8X5E,https://carpla.vn/xe/ford-everest-2022-f8x5e,FORD EVEREST 2022 - 1KM,Ford,Everest,2022,1050000000,1,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Xám,2026-12-10
+carpla,F8W3B,https://carpla.vn/xe/hyundai-tucson-16-tubo-2023-f8w3b,HYUNDAI TUCSON 1.6 TUBO 2023 - 40.000KM,Hyundai,Tucson,2023,870000000,40000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,5,1.6,Trắng,2026-12-10
+carpla,F8X41,https://carpla.vn/xe/ford-everest-2022-f8x41,FORD EVEREST 2022 - 38.000KM,Ford,Everest,2022,1065000000,38000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đỏ,2026-12-10
+carpla,F8XWE,https://carpla.vn/xe/ford-everest-2022-f8xwe,"FORD EVEREST 2022 - 57,000KM",Ford,Everest,2022,1060000000,57000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8UO9,https://carpla.vn/xe/honda-hr-v-18-2018-f8uo9,HONDA HR-V 1.8 2018 - 13.000KM,Honda,HR-V,2018,575000000,13000,Xăng,Số tự động,Hà Nội,Nhập khẩu,MPV,5,1.8,Đỏ,2026-12-10
+carpla,F8UJO,https://carpla.vn/xe/mazda-2-15at-2024-f8ujo,MAZDA 2 1.5AT 2024 - Odo 49.820km,Mazda,2,2024,414000000,49820,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8UWH,https://carpla.vn/xe/mitsubishi-xpander-at-pre-2020-f8uwh,Mitsubishi Xpander AT Pre 2020 - 54000km,Mitsubishi,Xpander,2020,487700000,54000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Nâu,2026-12-10
+carpla,F8UHN,https://carpla.vn/xe/mitsubishi-outlander-premium-20l-2023-f8uhn,MITSUBISHI OUTLANDER PREMIUM 2.0L 2023 - 7.786KM,Mitsubishi,Outlander,2023,860000000,7786,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,7,2.0,Đỏ,2026-12-10
+carpla,F8XRN,https://carpla.vn/xe/toyota-vios-2020-f8xrn,"TOYOTA VIOS 2020 - 92,000KM",Toyota,Vios,2020,355000000,92000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8UAE,https://carpla.vn/xe/mitsubishi-xpander-mt-2022-f8uae,MITSUBISHI XPANDER (MT) 2022 - 51.000KM,Mitsubishi,Xpander,2022,487000000,51000,Xăng,Số sàn,Long An,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8WJA,https://carpla.vn/xe/vinfast-vf8-eco-2022-pin-sdi-f8wja,Vinfast VF8 Eco 2022 pin SDI - odo: 35.000 km,Vinfast,VF8,2022,690000000,35000,Điện,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Trắng,2026-12-10
+carpla,F8V01,https://carpla.vn/xe/everest-20l-titanium-2-cau-2023-76000km-f8v01,EVEREST 2.0L TITANIUM 2 CẦU 2023 76.000KM,Ford,Everest,2023,1360000000,76000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Trắng,2026-12-10
+carpla,F8VC3,https://carpla.vn/xe/honda-cr-v-g-2019-f8vc3,HONDA CR-V G 2019 - 97.814KM,Honda,CR-V,2019,639000000,97814,Xăng,Số tự động,Cần Thơ,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8USR,https://carpla.vn/xe/mitsubishi-xpander-cross-15-at-2023-f8usr,MITSUBISHI XPANDER CROSS 1.5 AT 2023 - 38.000KM,Mitsubishi,Xpander Cross,2023,608000000,380000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Cam,2026-12-10
+carpla,F8WMH,https://carpla.vn/xe/ford-ranger-limited-4x4-2019-f8wmh,FORD RANGER LIMITED 4X4 2019 - 63.600 KM,Ford,Ranger,2019,625000000,63600,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Xám,2026-12-10
+carpla,F8XHW,https://carpla.vn/xe/toyota-vios-2024-f8xhw,TOYOTA VIOS 2024 - 21.500KM,Toyota,Vios,2024,420000000,21500,Xăng,Số sàn,Hồ Chí Minh,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8USD,https://carpla.vn/xe/toyota-vios-15e-mt-2023-f8usd,TOYOTA VIOS 1.5E (MT) 2023 - 80.000 KM,Toyota,Vios,2023,415000000,80000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8VP4,https://carpla.vn/xe/vinfast-lux-a-20-base-2022-f8vp4,VinFast Lux A 2.0 base 2022,Vinfast,Lux A2.0,2022,598000000,27000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,2.0,Đen,2026-12-10
+carpla,F8XPC,https://carpla.vn/xe/ford-ranger-2021-f8xpc,"FORD RANGER 2021 - 103,000KM",Ford,Ranger,2021,760000000,103000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Cam,2026-12-10
+carpla,F8V1Q,https://carpla.vn/xe/toyota-raize-10-cvt-2024-f8v1q,TOYOTA RAIZE 1.0 CVT 2024 - 2500 KM,Toyota,Raize,2024,525000000,2500,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,1.0,Trắng,2026-12-10
+carpla,F8X4W,https://carpla.vn/xe/ford-explorer-2019-f8x4w,FORD EXPLORER 2019 - 59.900KM,Ford,Explorer,2019,1015000000,59900,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8XGU,https://carpla.vn/xe/ford-everest-2024-f8xgu,FORD EVEREST 2024 - 7.600KM,Ford,Everest,2024,1278000000,7600,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8UB3,https://carpla.vn/xe/mitsubishi-attrage-mt-2024-f8ub3,MITSUBISHI ATTRAGE MT 2024 - 6.000KM,Mitsubishi,Attrage,2024,352000000,6000,Xăng,Số sàn,Bà Rịa - Vũng Tàu,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8WQ6,https://carpla.vn/xe/mazda-3-luxury-2022-f8wq6,"Mazda 3 Luxury 2022 - ODO: 34,100 km",Mazda,3,2022,567000000,34000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8W53,https://carpla.vn/xe/mitsubishi-triton-2020-f8w53,MITSUBISHI TRITON 2020 - 86.000KM,Mitsubishi,Triton,2020,475000000,86000,Dầu,Số tự động,Quảng Nam,Nhập khẩu,Pickup,5,,Xám,2026-12-10
+carpla,F8V8F,https://carpla.vn/xe/xpander-premium-2023-f8v8f,XPANDER PREMIUM 2023 - MÀU TRẮNG - XE Làm thêm HƠN 30TRIỆU Phụ Kiện,Mitsubishi,Xpander,2022,555000000,70000,Xăng,Số tự động,Bình Thuận,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8XKX,https://carpla.vn/xe/toyota-camry-25q-at-2021-f8xkx,"TOYOTA CAMRY 2.5Q (AT) 2021 - 24,000KM",Toyota,Camry,2021,1150000000,24000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Đen,2026-12-10
+carpla,F8XRG,https://carpla.vn/xe/toyota-camry-2023-f8xrg,"TOYOTA CAMRY 2023 - 25,000KM",Toyota,Camry,2023,1234000000,25000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8WC3,https://carpla.vn/xe/mitsubishi-xpander-2023-f8wc3,MITSUBISHI XPANDER 2023 - 7.300KM,Mitsubishi,Xpander,2023,585000000,7300,Xăng,Số tự động,Lâm Đồng,Nhập khẩu,MPV,5,,Trắng,2026-12-10
+carpla,F8V0B,https://carpla.vn/xe/ford-everest-titanium-4wd-2019-f8v0b,FORD EVEREST TITANIUM 4WD 2019 - 39.600KM,Ford,Everest,2019,918000000,339600,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đồng,2026-12-10
+carpla,F8WK9,https://carpla.vn/xe/bmw-528i-2011-xam-f8wk9,BMW 528i 2011 XÁM - 178000 KM,BMW,X3,2011,425000000,178000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Sedan,5,,Xám,2026-12-10
+carpla,F8U51,https://carpla.vn/xe/toyota-fortuner-g-4x2-mt-2019-f8u51,TOYOTA FORTUNER G 4x2 (MT) 2019 - 186.000 KM,Toyota,Fortuner,2019,789000000,186000,Dầu,Số sàn,Cần Thơ,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8XZK,https://carpla.vn/xe/toyota-camry-2019-f8xzk,TOYOTA CAMRY 2019 - 52.300KM,Toyota,Camry,2019,750000000,52300,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,,Đen,2026-12-10
+carpla,F8W4F,https://carpla.vn/xe/kia-sorento-22d-premium-2021-f8w4f,KIA SORENTO 2.2D PREMIUM 2021 - 38.000KM,KIA,Sorento,2021,899000000,38000,Dầu,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,7,,Trắng,2026-12-10
+carpla,F8XE0,https://carpla.vn/xe/hyundai-santa-fe-25at-exclusive-2024-f8xe0,"HYUNDAI SANTA FE 2.5AT EXCLUSIVE 2024 - 18,000KM",Hyundai,Santa Fe,2024,950000000,18000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,7,,Trắng,2026-12-10
+carpla,F8UU0,https://carpla.vn/xe/ford-ranger-xls-4x4-at-2024-f8uu0,FORD RANGER XLS 4x4 AT 2024 - 3.300KM,Ford,Ranger,2024,730000000,3300,Dầu,Số tự động,Hà Nội,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8UKI,https://carpla.vn/xe/mazda-3-sedan-15at-premium-2019-f8uki,MAZDA 3 SEDAN 1.5AT PREMIUM 2019 - ODO: 75.000KM,Mazda,3,2019,458000000,75,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8WKN,https://carpla.vn/xe/mazda-cx-8-premium-awd-2022-trang-f8wkn,MAZDA CX-8 PREMIUM AWD 2022 TRẮNG - 70000KM,Mazda,CX-8,2022,880000000,70000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,7,,Trắng,2026-12-10
+carpla,F8UIQ,https://carpla.vn/xe/honda-civic-15-turbo-rs-2019-f8uiq,HONDA CIVIC 1.5 TURBO RS 2019 - 68.000km,Honda,Civic,2019,589000000,68000,Xăng,Số tự động,Cần Thơ,Việt Nam,SUV,5,1.5,Trắng,2026-12-10
+carpla,F8X0H,https://carpla.vn/xe/ford-ranger-2022-f8x0h,"FORD RANGER 2022 - 85,000KM",Ford,Ranger,2022,850000000,85000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8XKZ,https://carpla.vn/xe/toyota-raize-2023-f8xkz,"TOYOTA RAIZE 2023 - 42,000KM",Toyota,Raize,2023,495000000,42000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,SUV,5,,Trắng,2026-12-10
+carpla,F8XFL,https://carpla.vn/xe/kia-carens-2023-f8xfl,KIA CARENS 2023 - 22.000KM,KIA,Carens,2023,588000000,22000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8T65,https://carpla.vn/xe/vinfast-fadil-tieu-chun-2022-f8t65,VINFAST FADIL TIÊU CHUẨN 2022,Vinfast,Fadil,2022,328000000,17000,Xăng,Tự động,Hà Nội,Việt Nam,Hatchback,5,,Xanh,2026-12-10
+carpla,F8UWK,https://carpla.vn/xe/mitsubishi-xforce-ultimate-2024-f8uwk,MITSUBISHI Xforce Ultimate 2024 - 1374km,Mitsubishi,Xforce,2024,740000000,1374,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,5,,Vàng,2026-12-10
+carpla,F8VWH,https://carpla.vn/xe/mitsubishi-xpander-premium-15-at-2024-f8vwh,Mitsubishi Xpander Premium 1.5 AT- 2024 - 17.550km,Mitsubishi,Xpander,2024,618000000,17550,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Trắng,2026-12-10
+carpla,F8WEZ,https://carpla.vn/xe/ford-ranger-wildtrak-20l-4x2-2020-71000km-f8wez,FORD RANGER WILDTRAK 2.0l (4x2) 2020 71.000KM,Ford,Ranger,2020,645000000,71000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,2.0,Bạc,2026-12-10
+carpla,F8X3I,https://carpla.vn/xe/toyota-vios-2024-f8x3i,"TOYOTA VIOS 2024 - 36,100KM",Toyota,Vios,2024,439000000,36100,Xăng,Số tự động,Tây Ninh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8U7N,https://carpla.vn/xe/ford-ranger-wildtrak-2021-f8u7n,FORD RANGER WILDTRAK 2021 - 67.000KM,Ford,Ranger,2021,745000000,67000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Đen,2026-12-10
+carpla,F8X08,https://carpla.vn/xe/toyota-wigo-2020-f8x08,"TOYOTA WIGO 2020 - 67,000KM",Toyota,Wigo,2020,299000000,67000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Hatchback,5,,Trắng,2026-12-10
+carpla,F8UCK,https://carpla.vn/xe/toyota-innova-20g-2021-f8uck,TOYOTA INNOVA 2.0G 2021 - 49.000KM,Toyota,Innova,2021,695000000,49000,Xăng,Số tự động,Hà Nội,Nhập khẩu,MPV,8,,Bạc,2026-12-10
+carpla,F8UCU,https://carpla.vn/xe/kia-carnival-luxury-22d-2022-f8ucu,KIA CARNIVAL LUXURY 2.2D 2022 - 40.000KM,KIA,Carnival,2022,1030000000,40000,Dầu,Số tự động,Hải Dương,Nhập khẩu,MPV,8,,Xanh,2026-12-10
+carpla,F8V9V,https://carpla.vn/xe/toyota-cross-hev-2024-mau-den-f8v9v,TOYOTA CROSS HEV 2024 MÀU ĐEN - 9.000 KM,Toyota,Corolla Cross,2024,899000000,9000,Hybrid,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Đen,2026-12-10
+carpla,F8UI9,https://carpla.vn/xe/ford-ranger-xls-at-2021-f8ui9,FORD RANGER XLS AT 2021 - 16.000KM,Ford,Ranger,2021,565000000,16000,Dầu,Số tự động,Bình Thuận,Việt Nam,Pickup,5,,Xanh,2026-12-10
+carpla,F8UA9,https://carpla.vn/xe/mitsubishi-xpander-premium-new-2022-f8ua9,MITSUBISHI XPANDER PREMIUM NEW 2022 - 90.502KM,Mitsubishi,Xpander,2022,550000000,90502,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Đen,2026-12-10
+carpla,F8XLS,https://carpla.vn/xe/ford-explorer-2021-f8xls,"FORD EXPLORER 2021 - 110,000KM",Ford,Explorer,2021,1580000000,110000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đỏ,2026-12-10
+carpla,F8V6P,https://carpla.vn/xe/toyota-yaris-cross-2024-f8v6p,TOYOTA YARIS CROSS 2024 - 12.000 KM,Toyota,Yaris Cross,2024,670000000,4500,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Trắng,2026-12-10
+carpla,F8XN9,https://carpla.vn/xe/ford-everest-2021-f8xn9,"FORD EVEREST 2021 - 76,000KM",Ford,Everest,2021,930000000,76000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8WKM,https://carpla.vn/xe/toyota-hilux-28at-2017-f8wkm,TOYOTA HILUX 2.8AT 2017 - ODO 76.999km,Toyota,Hilux,2017,630000000,76999,Dầu,Số tự động,Tây Ninh,Nhập khẩu,Pickup,5,,Bạc,2026-12-10
+carpla,F8WJ4,https://carpla.vn/xe/mitsubishi-attrage-cvt-2022-f8wj4,Mitsubishi Attrage CVT 2022 - 46466 km,Mitsubishi,Attrage,2022,368000000,46466,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8VZL,https://carpla.vn/xe/ford-ranger-wildtrak-2023-f8vzl,FORD RANGER WILDTRAK 2023 - 23.000 KM,Ford,Ranger,2023,809000000,23000,Dầu,Số tự động,Bình Thuận,Việt Nam,Pickup,5,,Đỏ,2026-12-10
+carpla,F8V9X,https://carpla.vn/xe/toyota-raize-v-2023-mau-den-f8v9x,TOYOTA RAIZE V 2023 MÀU ĐEN - 35.000 KM,Toyota,Raize,2023,498000000,35000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Bạc,2026-12-10
+carpla,F8VE4,https://carpla.vn/xe/toyota-raize-10turbo-2023-f8ve4,TOYOTA RAIZE 1.0TURBO 2023 - 31.500KM,Toyota,Raize,2023,499000000,31500,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Hatchback,5,,Trắng,2026-12-10
+carpla,F8X36,https://carpla.vn/xe/kia-morning-at-premium-2022-f8x36,KIA MORNING AT PREMIUM 2022 - 75.500KM,KIA,Morning,2022,319000000,75500,Xăng,Số tự động,Cần Thơ,Việt Nam,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8T6Z,https://carpla.vn/xe/mitsubishi-xpander-premium-2023-f8t6z,MITSUBISHI XPANDER PREMIUM 2023 - 49.794KM,Mitsubishi,Xpander,2023,579000000,49700,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8UFQ,https://carpla.vn/xe/toyota-veloz-cross-top-2023-f8ufq,TOYOTA VELOZ CROSS TOP 2023 - 50.000 KM,Toyota,Veloz Cross,2023,615000000,50000,Xăng,Số tự động,Hải Dương,Việt Nam,MPV,7,,Đỏ,2026-12-10
+carpla,F8T9J,https://carpla.vn/xe/ford-everest-titanium-4x2-2023-f8t9j,FORD EVEREST TITANIUM 4x2 2023 - 59.000KM,Ford,Everest,2023,1235000000,59000,Dầu,Tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8VYY,https://carpla.vn/xe/toyota-vios-g-cvt-2020-f8vyy,TOYOTA VIOS G (CVT) 2020 - 9.000 KM,Toyota,Vios,2020,455000000,9000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8X4I,https://carpla.vn/xe/toyota-camry-2021-f8x4i,"TOYOTA CAMRY 2021 - 49,900KM",Toyota,Camry,2021,920000000,49900,Xăng,Số tự động,Tây Ninh,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8VGC,https://carpla.vn/xe/ranger-limited-2021-72000km-f8vgc,RANGER LIMITED-2021-72.000km,Ford,Ranger,2021,665000000,72000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8V8I,https://carpla.vn/xe/xpander-at-2020-gia-hon-400tr-f8v8i,"XPANDER AT 2020 ~ GIÁ HƠN 400TR - XE CHUẨN , MÀU TRẮNG",Mitsubishi,Xpander,2020,470000000,94000,Xăng,Số tự động,Bình Thuận,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8XGF,https://carpla.vn/xe/ford-explorer-2021-f8xgf,"FORD EXPLORER 2021 - 55,000KM",Ford,Explorer,2021,1690000000,55000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8XGK,https://carpla.vn/xe/ford-everest-2015-f8xgk,"FORD EVEREST 2015 - 123,000KM",Ford,Everest,2015,455000000,123000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,SUV,7,,Đen,2026-12-10
+carpla,F8WA6,https://carpla.vn/xe/suzuki-xl7-glx-at-2020-f8wa6,Suzuki XL7 GLX AT 2020 - ODO: 62.000km,Suzuki,XL7,2020,445000000,62000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8W16,https://carpla.vn/xe/ford-territory-2023-f8w16,FORD TERRITORY 2023 - 61.000KM,Ford,Territory,2023,780000000,61000,Xăng,Số tự động,Cần Thơ,Việt Nam,SUV,5,,Bạc,2026-12-10
+carpla,F8XUV,https://carpla.vn/xe/toyota-raize-2023-f8xuv,TOYOTA RAIZE 2023 - 32.000KM,Toyota,Raize,2023,475000000,32000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Đỏ,2026-12-10
+carpla,F8WR9,https://carpla.vn/xe/honda-city-rs-15at-2022-trang-odo-38000km-f8wr9,Honda City RS 1.5AT 2022 Trắng Odo: 38.000km,Honda,City,2022,495000000,38000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8VH7,https://carpla.vn/xe/ford-ranger-raptor-2023-f8vh7,FORD RANGER RAPTOR 2023 - 17.000KM,Ford,Ranger,2023,1180000000,17000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đỏ,2026-12-10
+carpla,F8XJ6,https://carpla.vn/xe/nissan-x-trail-sl-premium-2017-d-f8xj6,"NISSAN X-TRAIL SL PREMIUM 2017 ĐỎ - 14,000KM",Nissan,X-Trail,2017,515000000,14000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,5,,Đỏ,2026-12-10
+carpla,F8UWN,https://carpla.vn/xe/mitsubishi-xpander-15-l-at-eco-2023-f8uwn,Mitsubishi xpander 1.5 L AT Eco 2023 - 46000km,Mitsubishi,Xpander,2023,570000000,46000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Nâu,2026-12-10
+carpla,F8V85,https://carpla.vn/xe/toyota-veloz-cross-cvt-2022-f8v85,"TOYOTA VELOZ CROSS (CVT) 2022 - 40,000 Km",Toyota,Veloz Cross,2022,535000000,40000,Xăng,Số tự động,Cần Thơ,Việt Nam,MPV,7,,Đen,2026-12-10
+carpla,F8WM3,https://carpla.vn/xe/territory-titanium-x-2024-26000km-f8wm3,TERRITORY TITANIUM X 2024 26.000km,Ford,Territory,2024,820000000,26000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Đen,2026-12-10
+carpla,F8VIO,https://carpla.vn/xe/mitsubishi-xpander-15l-at-2020-f8vio,Mitsubishi XPANDER 1.5L AT 2020 - 52.870km,Mitsubishi,Xpander,2020,505000000,52870,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Trắng,2026-12-10
+carpla,F8UDC,https://carpla.vn/xe/mitsubishi-xpander-cross-2021-f8udc,MITSUBISHI XPANDER CROSS 2021 - 36.000KM,Mitsubishi,Xpander Cross,2021,535000000,36000,Xăng,Số tự động,Long An,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8V32,https://carpla.vn/xe/mazda-2-15l-luxury-2021-f8v32,Mazda 2 1.5L Luxury 2021 - ODO: 8.000km,Mazda,2,2021,448000000,8000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,1.5,Trắng,2026-12-10
+carpla,F8XIC,https://carpla.vn/xe/ford-everest-2024-f8xic,"FORD EVEREST 2024 - 18,000KM",Ford,Everest,2024,1450000000,18000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8XUQ,https://carpla.vn/xe/toyota-corolla-altis-2008-f8xuq,TOYOTA COROLLA ALTIS 2008 - 110.000KM,Toyota,Corolla Altis,2008,276000000,110000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Bạc,2026-12-10
+carpla,F8XDD,https://carpla.vn/xe/mitsubishi-xpander-cross-2021-f8xdd,"MITSUBISHI XPANDER CROSS 2021 - 34,982KM",Mitsubishi,Xpander Cross,2021,529000000,34982,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Cam,2026-12-10
+carpla,F8U5O,https://carpla.vn/xe/toyota-camry-25hev-2023-f8u5o,TOYOTA CAMRY 2.5HEV 2023 - 33.790KM,Toyota,Camry,2023,1350000000,33790,Hybrid,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8UZ4,https://carpla.vn/xe/toyota-fortuner-27v-4x2-2016-f8uz4,TOYOTA FORTUNER 2.7V 4X2 – 2016 - Odo: 41.219 Km,Toyota,Fortuner,2016,586000000,41219,Xăng,Số tự động,Tây Ninh,Việt Nam,SUV,7,,Bạc,2026-12-10
+carpla,F8VX6,https://carpla.vn/xe/ford-ranger-wildtrak-4x4-2020-f8vx6,FORD RANGER WILDTRAK 4X4 2020 - 112.000KM,Ford,Ranger,2020,690000000,112000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8XT2,https://carpla.vn/xe/toyota-wigo-2024-f8xt2,"TOYOTA WIGO 2024 - 13,900KM",Toyota,Wigo,2024,410000000,13900,Xăng,Số tự động,Tây Ninh,Nhập khẩu,Hatchback,5,,Trắng,2026-12-10
+carpla,F8VZR,https://carpla.vn/xe/toyota-raize-10-cvt-2023-f8vzr,TOYOTA RAIZE 1.0 CVT 2023 - 17000 KM,Toyota,Raize,2023,485000000,17000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,1.0,Vàng,2026-12-10
+carpla,F8XKO,https://carpla.vn/xe/ford-ranger-2023-f8xko,"FORD RANGER 2023 - 17,800KM",Ford,Ranger,2023,1178000000,17800,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8WT1,https://carpla.vn/xe/vf8-eco-sdi-2022-f8wt1,VF8 ECO SDI 2022 - ODO: 40.000 km,Vinfast,VF8,2022,690000000,40000,Điện,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Đỏ,2026-12-10
+carpla,F8XZ2,https://carpla.vn/xe/ford-ranger-2023-f8xz2,"FORD RANGER 2023 - 24,000KM",Ford,Ranger,2023,605000000,24000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Trắng,2026-12-10
+carpla,F8VQS,https://carpla.vn/xe/ford-ecosport-titanium-2017-f8vqs,FORD ECOSPORT TITANIUM 2017 - 30.000KM,Ford,Ecosport,2017,390000000,30000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Trắng,2026-12-10
+carpla,F8VLC,https://carpla.vn/xe/explorer-2018-97000km-f8vlc,EXPLORER-2018-97.000KM,Ford,Explorer,2018,1120000000,97000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8T9V,https://carpla.vn/xe/nissan-navara-el-premium-z-2019-f8t9v,NISSAN NAVARA EL PREMIUM Z 2019 - 71.000KM,Nissan,Navara,2019,460000000,71000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Bạc,2026-12-10
+carpla,F8W4X,https://carpla.vn/xe/mitsubishi-attrage-2023-f8w4x,MITSUBISHI ATTRAGE 2023 - 70.000KM,Mitsubishi,Attrage,2023,280000000,70000,Xăng,Số sàn,Quảng Nam,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8UBD,https://carpla.vn/xe/ford-ecosport-titanium-15l-2020-f8ubd,FORD ECOSPORT TITANIUM 1.5L 2020 - 26.000KM,Ford,Ecosport,2020,459000000,26000,Xăng,Số tự động,Bình Thuận,Nhập khẩu,CUV,5,1.5,Đỏ,2026-12-10
+carpla,F8X11,https://carpla.vn/xe/ford-everest-2020-f8x11,"FORD EVEREST 2020 - 50,000KM",Ford,Everest,2020,830000000,50000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8UAD,https://carpla.vn/xe/mitsubishi-xpander-cross-2021-f8uad,MITSUBISHI XPANDER CROSS 2021 - 56.000KM,Mitsubishi,Xpander Cross,2021,535000000,56000,Xăng,Số tự động,Long An,Nhập khẩu,MPV,7,,Đen,2026-12-10
+carpla,F8XNZ,https://carpla.vn/xe/ford-everest-2022-f8xnz,"FORD EVEREST 2022 - 33,000KM",Ford,Everest,2022,1145000000,33000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Xanh,2026-12-10
+carpla,F8WRO,https://carpla.vn/xe/mazda-cx30-20at-premium-2022-xanh-den-f8wro,Mazda Cx30 2.0AT Premium 2022 Xanh Đen,Mazda,CX-30,2022,645000000,62000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,5,,Đen,2026-12-10
+carpla,F8X5A,https://carpla.vn/xe/ford-ranger-2024-f8x5a,FORD RANGER 2024 - 49.200KM,Ford,Ranger,2024,1120000000,49200,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đỏ,2026-12-10
+carpla,F8VSP,https://carpla.vn/xe/toyota-corolla-cross-2022-39-van-f8vsp,TOYOTA COROLLA CROSS 2022- 3.9 VẠN,Toyota,Corolla Cross,2022,750000000,39000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,3.9,Trắng,2026-12-10
+carpla,F8UBX,https://carpla.vn/xe/ford-ranger-raptor-2023-f8ubx,FORD RANGER RAPTOR 2023 - 38.000KM,Ford,Ranger,2023,1170000000,38000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8VAJ,https://carpla.vn/xe/ford-territory-titanium-x-2023-f8vaj,FORD TERRITORY TITANIUM X 2023 - 29.000KM,Ford,Territory,2023,817000000,29000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Nâu,2026-12-10
+carpla,F8U5X,https://carpla.vn/xe/kia-sorento-luxury-2022-f8u5x,KIA SORENTO LUXURY 2022 - 24.000KM,KIA,Sorento,2022,860000000,24000,Dầu,Số tự động,Hà Nội,Việt Nam,SUV,7,,,2026-12-10
+carpla,F8UF0,https://carpla.vn/xe/ford-explorer-limited-2019-48000km-f8uf0,FORD EXPLORER LIMITED 2019-48.000KM,Ford,Explorer,2019,1199000000,48000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8UVI,https://carpla.vn/xe/toyota-veloz-cross-cvt-2022-f8uvi,TOYOTA VELOZ CROSS CVT 2022 - 36.500KM,Toyota,Veloz Cross,2022,548000000,36500,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Van/Minibus,7,,Bạc,2026-12-10
+carpla,F8XFV,https://carpla.vn/xe/mitsubishi-xpander-2024-f8xfv,"MITSUBISHI XPANDER 2024 - 21,162KM",Mitsubishi,Xpander,2024,500000000,21162,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8UER,https://carpla.vn/xe/kia-morning-si-2017-f8uer,KIA MORNING SI 2017 - 97.000KM,KIA,Morning,2017,279000000,97000,Xăng,Số tự động,Hà Nội,Việt Nam,Hatchback,5,,Xanh,2026-12-10
+carpla,F8XGY,https://carpla.vn/xe/toyota-wigo-2024-f8xgy,TOYOTA WIGO 2024 - 10.600KM,Toyota,Wigo,2024,410000000,10600,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Hatchback,4,,Trắng,2026-12-10
+carpla,F8X3H,https://carpla.vn/xe/toyota-corolla-cross-2021-f8x3h,"TOYOTA COROLLA CROSS 2021 - 41,000KM",Toyota,Corolla Cross,2021,578000000,41000,Xăng,Số tự động,Tây Ninh,Nhập khẩu,SUV,5,,Xám,2026-12-10
+carpla,F8WY7,https://carpla.vn/xe/honda-cr-v-ehev-rs-2024-d-f8wy7,HONDA CR-V e:HEV RS 2024 ĐỎ - 35000KM,Honda,CR-V,2024,1152000000,35000,Hybrid,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Đỏ,2026-12-10
+carpla,F8X06,https://carpla.vn/xe/toyota-fortuner-2024-f8x06,"TOYOTA FORTUNER 2024 - 11,300KM",Toyota,Fortuner,2024,1150000000,11300,Xăng,Số tự động,Tây Ninh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8XS0,https://carpla.vn/xe/mitsubishi-xpander-2022-f8xs0,MITSUBISHI XPANDER 2022 - 47.000KM,Mitsubishi,Xpander,2022,528000000,47000,Xăng,Số tự động,Quảng Nam,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8W9Y,https://carpla.vn/xe/mazda-cx-5-20-2017-f8w9y,MAZDA CX-5 2.0 2017 - 80.000KM,Mazda,CX-5,2017,500000000,80000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,5,2.0,Trắng,2026-12-10
+carpla,F8XVG,https://carpla.vn/xe/toyota-camry-2017-f8xvg,TOYOTA CAMRY 2017 - 57.200KM,Toyota,Camry,2017,660000000,57200,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Vàng,2026-12-10
+carpla,F8X3S,https://carpla.vn/xe/ford-ranger-2020-f8x3s,"FORD RANGER 2020 - 103,000KM",Ford,Ranger,2020,870000000,103000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8WSG,https://carpla.vn/xe/nissan-xtrail-sv-2018-bac-f8wsg,NISSAN XTRAIL SV 2018 BẠC - 130000 KM,Nissan,X-Trail,2018,495000000,130000,Xăng,Số tự động,Hà Nội,Việt Nam,CUV,7,,Bạc,2026-12-10
+carpla,F8XTM,https://carpla.vn/xe/ford-everest-2021-f8xtm,"FORD EVEREST 2021 - 77,000KM",Ford,Everest,2021,875000000,77000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Xanh,2026-12-10
+carpla,F8XH5,https://carpla.vn/xe/mazda-cx-5-25at-4x2-2018-f8xh5,MAZDA CX-5 2.5AT 4X2 2018 - 85.000KM,Mazda,CX-5,2018,585000000,85000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,5,,Đen,2026-12-10
+carpla,F8XZY,https://carpla.vn/xe/ford-ranger-2021-f8xzy,"FORD RANGER 2021 - 121,000KM",Ford,Ranger,2021,475000000,121000,Dầu,Số sàn,Hồ Chí Minh,Việt Nam,Pickup,,,Đen,2026-12-10
+carpla,F8XDJ,https://carpla.vn/xe/mitsubishi-xpander-cross-2022-f8xdj,"MITSUBISHI XPANDER CROSS 2022 - 78,328KM",Mitsubishi,Xpander Cross,2022,549000000,78328,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Cam,2026-12-10
+carpla,F8XO0,https://carpla.vn/xe/ford-ranger-2024-f8xo0,"FORD RANGER 2024 - 40,000KM",Ford,Ranger,2024,685000000,40000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Đen,2026-12-10
+carpla,F8XU0,https://carpla.vn/xe/toyota-corolla-cross-2021-f8xu0,"TOYOTA COROLLA CROSS 2021 - 38,340KM",Toyota,Corolla Cross,2021,640000000,38340,Xăng,Số tự động,Tây Ninh,Nhập khẩu,SUV,5,,Nâu,2026-12-10
+carpla,F8VF8,https://carpla.vn/xe/toyota-cross-v-2021-mau-xanh-f8vf8,TOYOTA CROSS V 2021 MÀU XANH - 41.000 KM,Toyota,Corolla Cross,2021,685000000,41000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Xanh,2026-12-10
+carpla,F8WMG,https://carpla.vn/xe/ranger-xls-at-4x2-2024-f8wmg,RANGER XLS AT 4X2 2024 - 53.000 KM,Ford,Ranger,2024,663000000,53000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Trắng,2026-12-10
+carpla,F8XYJ,https://carpla.vn/xe/ford-ranger-2023-f8xyj,"FORD RANGER 2023 - 38,000KM",Ford,Ranger,2023,999000000,38000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Xám,2026-12-10
+carpla,F8VUV,https://carpla.vn/xe/suzuki-jimny-model-2024-f8vuv,SUZUKI JIMNY model 2024,Suzuki,Celerio,2024,719000000,4200,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,,4,,Vàng,2026-12-10
+carpla,F8WNY,https://carpla.vn/xe/ford-ranger-wildtrak-20l-4x4-2023-43000km-f8wny,FORD RANGER WILDTRAK 2.0L (4x4) 2023 43.000km,Ford,Ranger,2023,855000000,43000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,2.0,Vàng,2026-12-10
+carpla,F8XTA,https://carpla.vn/xe/honda-city-15-rs-2022-f8xta,HONDA CITY 1.5 RS 2022 - 23.500KM,Honda,City,2022,489000000,23500,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,1.5,Đỏ,2026-12-10
+carpla,F8V30,https://carpla.vn/xe/toyota-veloz-cross-cvt-2023-f8v30,TOYOTA VELOZ CROSS (CVT) 2023 - 21.000 Km,Toyota,Veloz Cross,2023,579000000,21000,Xăng,Số tự động,Cần Thơ,Việt Nam,MPV,7,,Đen,2026-12-10
+carpla,F8UFJ,https://carpla.vn/xe/honda-brio-rs-2019-f8ufj,HONDA BRIO RS 2019 - 70365,Honda,Brio,2019,360000000,70365,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Hatchback,5,,Cam,2026-12-10
+carpla,F8XZL,https://carpla.vn/xe/toyota-fortuner-2017-f8xzl,TOYOTA FORTUNER 2017 - 53.200KM,Toyota,Fortuner,2017,650000000,53200,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Bạc,2026-12-10
+carpla,F8X44,https://carpla.vn/xe/ford-ranger-2024-f8x44,FORD RANGER 2024 - 24.000KM,Ford,Ranger,2024,1175000000,24000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Xám,2026-12-10
+carpla,F8XWL,https://carpla.vn/xe/toyota-vios-2022-f8xwl,TOYOTA VIOS 2022 - 97.718KM,Toyota,Vios,2022,450000000,97718,Xăng,Số tự động,Tây Ninh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8UAZ,https://carpla.vn/xe/toyota-innova-g-2015-f8uaz,TOYOTA INNOVA G 2015 - 160.000KM,Toyota,Innova,2015,395000000,160000,Xăng,Số tự động,Hà Nội,Việt Nam,MPV,7,,Bạc,2026-12-10
+carpla,F8X3W,https://carpla.vn/xe/ford-ranger-2023-f8x3w,"FORD RANGER 2023 - 60,000KM",Ford,Ranger,2023,1045000000,60000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đỏ,2026-12-10
+carpla,F8V2X,https://carpla.vn/xe/nissan-murano-2012-mau-dong-f8v2x,NISSAN MURANO 2012 MÀU ĐỒNG - 42.000 KM,Nissan,Navara,2012,455000000,42000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Đồng,2026-12-10
+carpla,F8WGW,https://carpla.vn/xe/xpander-cross-15-at-2020-f8wgw,"XPANDER CROSS 1.5 AT 2020 - 81,489 KM",Mitsubishi,Xpander,2020,500000000,81489,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Trắng,2026-12-10
+carpla,F8V6A,https://carpla.vn/xe/ford-ecosport-2021-f8v6a,"FORD ECOSPORT 2021 - 70,000KM",Ford,Ecosport,2021,440000000,70000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Đỏ,2026-12-10
+carpla,F8V1P,https://carpla.vn/xe/toyota-raize-10-cvt-2023-f8v1p,TOYOTA RAIZE 1.0 CVT 2023 - 7000 KM,Toyota,Raize,2023,515000000,7000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,1.0,Trắng,2026-12-10
+carpla,F8T7U,https://carpla.vn/xe/toyota-vios-cvt-2020-f8t7u,TOYOTA VIOS (CVT) 2020 - 110.000KM,Toyota,Vios,2020,398000000,110000,Xăng,Số tự động,Quảng Nam,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8U5F,https://carpla.vn/xe/ford-ecosport-titanium-15l-2021-f8u5f,FORD ECOSPORT TITANIUM 1.5L 2021 - 26.300KM,Ford,Ecosport,2021,490000000,26300,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,1.5,Đỏ,2026-12-10
+carpla,F8VC1,https://carpla.vn/xe/kia-k3-16at-premium-2021-f8vc1,KIA K3 1.6AT PREMIUM 2021 - ODO 29.600KM,KIA,K3,2021,558000000,29600,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8V89,https://carpla.vn/xe/mitsubishi-triton-athele-2024-4x4-f8v89,Mitsubishi Triton Athele 2024 4x4 - 15000km,Mitsubishi,Triton,2024,875000000,15000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8X2T,https://carpla.vn/xe/ford-everest-2024-f8x2t,FORD EVEREST 2024 - 26.000KM,Ford,Everest,2024,1165000000,26000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8UBW,https://carpla.vn/xe/ford-ranger-xls-at-2024-f8ubw,FORD RANGER XLS AT 2024 - 28.000KM,Ford,Ranger,2024,698000000,28000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8XTI,https://carpla.vn/xe/ford-explorer-2016-f8xti,"FORD EXPLORER 2016 - 97,000KM",Ford,Explorer,2016,850000000,97000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8XVN,https://carpla.vn/xe/ford-everest-2019-f8xvn,"FORD EVEREST 2019 - 46,000KM",Ford,Everest,2019,815000000,46000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8V0G,https://carpla.vn/xe/ford-ranger-rapor-2023-f8v0g,FORD RANGER RAPOR 2023 - 19.000KM,Ford,Ranger,2023,1195000000,19000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8UAP,https://carpla.vn/xe/ford-xls-22-mt-2022-f8uap,FORD XLS 2.2 MT 2022 - 60.000KM,Ford,Ranger,2022,509000000,60000,Dầu,Số sàn,Bình Dương,Nhập khẩu,Pickup,4,2.2,Đen,2026-12-10
+carpla,F8V9D,https://carpla.vn/xe/toyota-corolla-altis-18g-cvt-2019-f8v9d,"TOYOTA COROLLA ALTIS 1.8G (CVT) 2019 - 53,000 Km",Toyota,Corolla Altis,2019,560000000,53000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8XWO,https://carpla.vn/xe/toyota-corolla-altis-2022-f8xwo,TOYOTA COROLLA ALTIS 2022 - 25.500KM,Toyota,Corolla Altis,2022,640000000,25500,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,,Xám,2026-12-10
+carpla,F8V0I,https://carpla.vn/xe/kia-sedona-33l-gath-2016-bac-f8v0i,KIA SEDONA 3.3L GATH 2016 BẠC - 139.000 KM,KIA,Sedona,2016,485000000,139000,Xăng,Số tự động,Hà Nội,Nhập khẩu,MPV,7,3.3,Bạc,2026-12-10
+carpla,F8T8B,https://carpla.vn/xe/ford-everest-sport-4x2-2021-f8t8b,FORD EVEREST SPORT 4x2 2021 - 53.000KM,Ford,Everest,2021,890000000,53000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8V1W,https://carpla.vn/xe/toyota-yaris-cross-2024-f8v1w,TOYOTA YARIS CROSS 2024 - 4500 KM,Toyota,Yaris,2024,675000000,4500,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Trắng,2026-12-10
+carpla,F8V3T,https://carpla.vn/xe/toyota-vios-e-mt-2017-f8v3t,TOYOTA VIOS E (MT) 2017 - 141.000 Km,Toyota,Vios,2017,305000000,141000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8XFX,https://carpla.vn/xe/kia-k3-2021-f8xfx,KIA K3 2021 - 46.000KM,KIA,K3,2021,535000000,46000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Đỏ,2026-12-10
+carpla,F8WQO,https://carpla.vn/xe/yaris-2011-dk-2012-nhap-thai-lan-f8wqo,Yaris 2011 đk 2012 nhập Thái Lan,Toyota,Yaris,2011,250000000,97000,Xăng,Số tự động,Thành phố Hà Nội,Nhập khẩu,Hatchback,5,,Xám,2026-12-10
+carpla,F8WGB,https://carpla.vn/xe/ford-territory-titanium-x-2024-14800km-f8wgb,FORD TERRITORY TITANIUM X 2024 14.800KM,Ford,Territory,2024,835000000,14800,Xăng,Số sàn,Hồ Chí Minh,Việt Nam,CUV,5,,Đỏ,2026-12-10
+carpla,F8VGE,https://carpla.vn/xe/ford-ranger-wildtrak-4x4-2022-f8vge,FORD RANGER WILDTRAK 4X4 2022 - 35.000KM,Ford,Ranger,2022,855000000,35000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Đen,2026-12-10
+carpla,F8W2F,https://carpla.vn/xe/suzuki-swift-2019-f8w2f,"SUZUKI SWIFT 2019 - 57,000KM",Suzuki,Swift,2019,415000000,57000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8UCG,https://carpla.vn/xe/mitsubishi-xpander-premium-2022-f8ucg,MITSUBISHI XPANDER PREMIUM 2022 - 23.000KM,Mitsubishi,Xpander,2022,579000000,23000,Xăng,Số tự động,Bình Thuận,Việt Nam,MPV,7,,Đen,2026-12-10
+carpla,F8X1U,https://carpla.vn/xe/ford-ranger-2023-f8x1u,"FORD RANGER 2023 - 25,000KM",Ford,Ranger,2023,595000000,25000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Trắng,2026-12-10
+carpla,F8XZZ,https://carpla.vn/xe/ford-everest-2022-f8xzz,"FORD EVEREST 2022 - 26,000KM",Ford,Everest,2022,1210000000,26000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Bạc,2026-12-10
+carpla,F8W6V,https://carpla.vn/xe/toyota-corolla-cross-2024-f8w6v,TOYOTA COROLLA CROSS 2024 - 19.000KM,Toyota,Corolla Cross,2024,779000000,19000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Xám,2026-12-10
+carpla,F8VF7,https://carpla.vn/xe/suzuki-jimny-2024-mau-den-cuc-ngau-f8vf7,SUZUKI JIMNY 2024 MÀU ĐEN CỰC NGẦU - 2 CẦU CHUYÊN OFFROAD,Suzuki,XL7,2024,789000000,100,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,4,,Đen,2026-12-10
+carpla,F8V8V,https://carpla.vn/xe/hyundai-elantra-16-at-2022-f8v8v,Hyundai Elantra 1.6 AT 2022 - ODO: 26.000,Hyundai,Elantra,2022,510000000,26000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,1.6,Trắng,2026-12-10
+carpla,F8WJ7,https://carpla.vn/xe/toyota-veloz-cross-cvt-2022-f8wj7,Toyota Veloz Cross CVT 2022 - odo: 60.000 km,Toyota,Veloz,2022,522000000,60000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8U4Z,https://carpla.vn/xe/ford-ecosport-titanium-2018-f8u4z,FORD ECOSPORT TITANIUM 2018 - 79.600KM,Ford,Ecosport,2018,426000000,79600,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Đỏ,2026-12-10
+carpla,F8XZP,https://carpla.vn/xe/toyota-corolla-altis-2022-f8xzp,"TOYOTA COROLLA ALTIS 2022 - 36,771KM",Toyota,Corolla Altis,2022,666000000,36771,Xăng,Số tự động,Tây Ninh,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8V0K,https://carpla.vn/xe/mitsubishi-xpander-15-at-2021-f8v0k,Mitsubishi Xpander 1.5 AT 2021 - 47792 km,Mitsubishi,Xpander,2021,515000000,47792,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Trắng,2026-12-10
+carpla,F8WMZ,https://carpla.vn/xe/ford-territory-titanium-x-2023-26000km-f8wmz,FORD TERRITORY TITANIUM X 2023 26.000KM,Ford,Territory,2023,805000000,26000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Nâu,2026-12-10
+carpla,F8XIP,https://carpla.vn/xe/ford-everest-2019-f8xip,"FORD EVEREST 2019 - 91,000KM",Ford,Everest,2019,815000000,91000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Vàng,2026-12-10
+carpla,F8V65,https://carpla.vn/xe/bmw-520i-2021-den-f8v65,BMW 520i 2021 ĐEN - 32.000 KM,BMW,X5,2021,1488000000,32000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Sedan,5,,Đen,2026-12-10
+carpla,F8UGF,https://carpla.vn/xe/toyota-corolla-altis-18g-cvt-2022-f8ugf,TOYOTA COROLLA ALTIS 1.8G (CVT) 2022 - 53.000 KM,Toyota,Corolla Altis,2022,648000000,53000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Đen,2026-12-10
+carpla,F8UV1,https://carpla.vn/xe/toyota-corolla-cross-18v-2022-f8uv1,TOYOTA COROLLA CROSS 1.8V 2022 - 90.000 KM,Toyota,Corolla Cross,2022,765000000,90000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Trắng,2026-12-10
+carpla,F8XSZ,https://carpla.vn/xe/ford-fiesta-2012-f8xsz,"FORD FIESTA 2012 - 52,000KM",Ford,Fiesta,2012,245000000,52000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Hatchback,5,,Vàng,2026-12-10
+carpla,F8WBT,https://carpla.vn/xe/toyota-vios-15g-2021-mau-den-f8wbt,TOYOTA VIOS 1.5G 2021 MÀU ĐEN - 120.000 KM,Toyota,Vios,2021,445000000,120000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8WK7,https://carpla.vn/xe/ford-ranger-wildtrak-2023-f8wk7,FORD RANGER WILDTRAK 2023 - 56.000KM,Ford,Ranger,2023,845000000,56000,Dầu,Số tự động,Bình Thuận,Việt Nam,Pickup,5,,Bạc,2026-12-10
+carpla,F8VIV,https://carpla.vn/xe/toyota-corolla-altis-18g-2020-f8viv,TOYOTA COROLLA ALTIS 1.8G 2020 - 60.000 KM,Toyota,Corolla Altis,2020,580000000,60000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8UU5,https://carpla.vn/xe/ford-ranger-xls-4x2-2022-28000km-f8uu5,FORD RANGER XLS 4X2 2022- 28.000KM,Ford,Ranger,2022,585000000,28000,Dầu,Số tự động,Cần Thơ,Nhập khẩu,Pickup,5,,Đỏ,2026-12-10
+carpla,F8VIW,https://carpla.vn/xe/mitsubishi-attrage-premium-15l-2021-54800km-f8viw,MITSUBISHI ATTRAGE PREMIUM 1.5L 2021- 54.800KM,Mitsubishi,Attrage,2021,380000000,54800,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,1.5,Xám,2026-12-10
+carpla,F8U1N,https://carpla.vn/xe/ford-ranger-wildtrak-4x4-2024-f8u1n,FORD RANGER WILDTRAK 4X4 2024 - 22.000KM,Ford,Ranger,2024,893000000,22000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Trắng,2026-12-10
+carpla,F8XGZ,https://carpla.vn/xe/toyota-vios-2024-f8xgz,TOYOTA VIOS 2024 - 36.400KM,Toyota,Vios,2024,490000000,36400,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Bạc,2026-12-10
+carpla,F8VH5,https://carpla.vn/xe/toyota-vios-g-cvt-2020-f8vh5,TOYOTA VIOS G (CVT) 2020 - 50.000 KM,Toyota,Vios,2020,445000000,50000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8VFO,https://carpla.vn/xe/toyota-vios-e-mt-2021-f8vfo,TOYOTA VIOS E (MT) 2021 - 16.000 KM,Toyota,Vios,2021,395000000,16000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8VX5,https://carpla.vn/xe/ford-ranger-xls-4x2-at-2024-f8vx5,FORD RANGER XLS 4X2 AT 2024 - 8.700KM,Ford,Ranger,2024,703000000,8700,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Trắng,2026-12-10
+carpla,F8WSK,https://carpla.vn/xe/ford-wildtrak-20l-4x4-2022-51000km-f8wsk,FORD WILDTRAK 2.0L 4x4 2022- 51.000KM,Ford,Ranger,2022,795000000,51000,Dầu,Số tự động,Cần Thơ,Nhập khẩu,Pickup,5,2.0,Trắng,2026-12-10
+carpla,F8XOS,https://carpla.vn/xe/honda-city-2021-f8xos,"HONDA CITY 2021 - 47,900KM",Honda,City,2021,435000000,47900,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8WQ3,https://carpla.vn/xe/vf9-ban-plus-sx-2023-mien-phi-sac-den-t72027-f8wq3,VF9 bản plus sx 2023 miễn phí sạc đến t7/2027,Vinfast,VF9,2023,1010000000,33000,Điện,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,7,,Bạc,2026-12-10
+carpla,F8XWV,https://carpla.vn/xe/ford-ecosport-2016-f8xwv,"FORD ECOSPORT 2016 - 90,000KM",Ford,Ecosport,2016,310000000,90000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Xám,2026-12-10
+carpla,F8UFS,https://carpla.vn/xe/toyota-veloz-cross-top-2024-f8ufs,TOYOTA VELOZ CROSS TOP 2024 - 15.631KM,Toyota,Veloz Cross,2024,639000000,15631,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,MPV,7,,Đỏ,2026-12-10
+carpla,F8WOO,https://carpla.vn/xe/honda-crv-20-sx-2016-moi-chay-90000km-f8woo,Honda CRV 2.0 sx 2016 mới chạy 90.000km,Honda,CR-V,2016,495000000,90000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,5,2.0,Đen,2026-12-10
+carpla,F8UVS,https://carpla.vn/xe/mitsubishi-attrage-cvt-2022-f8uvs,MITSUBISHI ATTRAGE CVT 2022 - 57.618KM,Mitsubishi,Attrage,2022,380000000,57618,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,,Xám,2026-12-10
+carpla,F8UU6,https://carpla.vn/xe/toyota-corolla-altis-18e-2019-30000km-f8uu6,TOYOTA COROLLA ALTIS 1.8E 2019- 30.000KM,Toyota,Corolla Altis,2019,545000000,30000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8T95,https://carpla.vn/xe/mitsubishi-xpander-at-2021-f8t95,MITSUBISHI XPANDER (AT) 2021 - 68.000KM,Mitsubishi,Xpander,2021,490000000,68000,Xăng,Số tự động,Lâm Đồng,Việt Nam,MPV,7,,Bạc,2026-12-10
+carpla,F8USO,https://carpla.vn/xe/suzuki-xl7-2021-f8uso,SUZUKI XL7 2021 - 46.000KM,Suzuki,XL7,2021,468000000,46000,Xăng,Số tự động,Hà Nội,Việt Nam,,5,,Đen,2026-12-10
+carpla,F8VRE,https://carpla.vn/xe/ford-focus-sport-2018-f8vre,FORD FOCUS SPORT 2018 - 50.000KM,Ford,Focus,2018,472000000,50000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Hatchback,5,,Trắng,2026-12-10
+carpla,F8UWM,https://carpla.vn/xe/mitsubishi-pajero-sport-gls-d4x4-at-2022-f8uwm,Mitsubishi Pajero Sport GLS D4x4 AT 2022 - 25000km,Mitsubishi,Pajero Sport,2022,1115000000,25000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8XU5,https://carpla.vn/xe/ford-ranger-2019-f8xu5,"FORD RANGER 2019 - 11,000KM",Ford,Ranger,2019,675000000,11000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8VUL,https://carpla.vn/xe/hyundai-tucson-20-dac-biet-2016-f8vul,HYUNDAI TUCSON 2.0 ĐẶC BIỆT 2016 - 46.000KM,Hyundai,Tucson,2016,590000000,46000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,2.0,Đỏ,2026-12-10
+carpla,F8XVC,https://carpla.vn/xe/toyota-raize-2024-f8xvc,TOYOTA RAIZE 2024,Toyota,Raize,2024,500000000,25000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,5,,Vàng,2026-12-10
+carpla,F8XIV,https://carpla.vn/xe/ford-ranger-xls-at-2021-f8xiv,FORD RANGER XLS AT 2021 - 80.000KM,Ford,Ranger,2021,568000000,80000,Dầu,Số tự động,Thành phố Hà Nội,Nhập khẩu,Pickup,5,,Vàng,2026-12-10
+carpla,F8X16,https://carpla.vn/xe/ford-ranger-2024-f8x16,"FORD RANGER 2024 - 13,000KM",Ford,Ranger,2024,1120000000,13000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8UI8,https://carpla.vn/xe/ford-ranger-xlt-limited-2020-f8ui8,FORD RANGER XLT LIMITED 2020 - 114.000KM,Ford,Ranger,2020,628000000,114000,Dầu,Số tự động,Bình Thuận,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8X0Y,https://carpla.vn/xe/ford-everest-2024-f8x0y,"FORD EVEREST 2024 - 50,000KM",Ford,Everest,2024,1295000000,50000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8WGA,https://carpla.vn/xe/ford-raptor-2024-7300km-f8wga,FORD RAPTOR 2024 7.300KM,Ford,Ranger,2024,1250000000,7300,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đỏ,2026-12-10
+carpla,F8XP6,https://carpla.vn/xe/hyundai-accent-2023-f8xp6,HYUNDAI ACCENT 2023 - 23.000KM,Hyundai,Accent,2023,447000000,23000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8VBB,https://carpla.vn/xe/ecosport-15l-at-2018-f8vbb,EcoSport 1.5l AT 2018 - 79.000KM,Ford,Ecosport,2018,386000000,79000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Hatchback,5,1.5,Trắng,2026-12-10
+carpla,F8VH3,https://carpla.vn/xe/mitsubishi-xpander-mt-2024-f8vh3,MITSUBISHI XPANDER MT 2024 - 8.900KM,Mitsubishi,Xpander,2024,505000000,8900,Dầu,Số sàn,Lâm Đồng,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8U0Z,https://carpla.vn/xe/toyota-vios-g-cvt-2019-f8u0z,TOYOTA VIOS G (CVT) 2019 - 145.000 KM,Toyota,Vios,2019,395000000,145000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Bạc,2026-12-10
+carpla,F8U8S,https://carpla.vn/xe/toyota-camry-25q-at-2020-f8u8s,TOYOTA CAMRY 2.5Q (AT) 2020 - 46.000 KM,Toyota,Camry,2020,935000000,46000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Đen,2026-12-10
+carpla,F8WGR,https://carpla.vn/xe/mitsubishi-xforce-premium-2024-f8wgr,MITSUBISHI XFORCE PREMIUM 2024 - 33.633 km,Mitsubishi,Xforce,2024,635000000,33633,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,CUV,5,,Trắng,2026-12-10
+carpla,F8WTP,https://carpla.vn/xe/kia-k3-2022-16-premium-60000km-f8wtp,KIA K3 2022 1.6 PREMIUM- 60.000KM,KIA,K3,2022,535000000,60000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,Sedan,5,1.6,Trắng,2026-12-10
+carpla,F8UVE,https://carpla.vn/xe/toyota-camry-25q-at-2021-form-2022-f8uve,TOYOTA CAMRY 2.5Q (AT) 2021 FORM 2022 - 15.000 KM,Toyota,Camry,2022,1198000000,15000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Đen,2026-12-10
+carpla,F8V6N,https://carpla.vn/xe/toyota-corolla-altis-18v-2023-f8v6n,TOYOTA COROLLA ALTIS 1.8V 2023 - 3 VẠN,Toyota,Corolla Altis,2023,690000000,30000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8UDR,https://carpla.vn/xe/toyota-innova-e-mt-2019-f8udr,TOYOTA INNOVA E (MT) 2019 - 41.000KM,Toyota,Innova,2019,555000000,41000,Xăng,Số sàn,Cần Thơ,Nhập khẩu,MPV,8,,Xám,2026-12-10
+carpla,F8XUB,https://carpla.vn/xe/hyundai-kona-16-turbo-2021-f8xub,HYUNDAI KONA 1.6 Turbo 2021,Hyundai,Kona,2021,497000000,80000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,1.6,Đen,2026-12-10
+carpla,F8VFL,https://carpla.vn/xe/mitsubishi-attrage-cvt-2022-f8vfl,MITSUBISHI ATTRAGE CVT 2022 - ODO 61.000KM,Mitsubishi,Attrage,2022,372000000,61000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8T8T,https://carpla.vn/xe/toyota-fortuner-2017-f8t8t,TOYOTA FORTUNER 2017 - 48.100KM,Toyota,Fortuner,2017,739000000,48100,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Bạc,2026-12-10
+carpla,F8WEQ,https://carpla.vn/xe/xpander-premium-xam-bac-2024-f8weq,Xpander Premium Xám Bạc 2024,Mitsubishi,Xpander,2024,545000000,80000,Xăng,Số tự động,Bình Thuận,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8XYH,https://carpla.vn/xe/toyota-vios-2022-f8xyh,TOYOTA VIOS 2022 - 28.539KM,Toyota,Vios,2022,466000000,28539,Xăng,Số tự động,Tây Ninh,Việt Nam,Sedan,5,,Đồng,2026-12-10
+carpla,F8V0O,https://carpla.vn/xe/ford-territory-titanium-x-2023-f8v0o,FORD TERRITORY TITANIUM X 2023 - 44.000KM,Ford,Territory,2023,795000000,44000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Trắng,2026-12-10
+carpla,F8WLQ,https://carpla.vn/xe/kia-k3-2021-f8wlq,KIA K3 2021 - 17.500KM,KIA,K3,2021,549000000,17500,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Xám,2026-12-10
+carpla,F8UAM,https://carpla.vn/xe/mitsubishi-xpander-cross-2023-f8uam,MITSUBISHI XPANDER CROSS 2023 - 31.400KM,Mitsubishi,Xpander Cross,2023,635000000,31400,Xăng,Số tự động,Long An,Nhập khẩu,MPV,7,,Cam,2026-12-10
+carpla,F8XW5,https://carpla.vn/xe/toyota-corolla-altis-2016-f8xw5,TOYOTA COROLLA ALTIS 2016 - 68.337KM,Toyota,Corolla Altis,2016,455000000,68337,Xăng,Số tự động,Tây Ninh,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8T8U,https://carpla.vn/xe/toyota-corolla-altis-18v-cvt-2022-f8t8u,TOYOTA COROLLA ALTIS 1.8V (CVT) 2022 - 46.000KM,Toyota,Corolla Altis,2022,678000000,46000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8UC9,https://carpla.vn/xe/kia-rondo-20l-2022-f8uc9,KIA RONDO 2.0L 2022 - 47.000KM,KIA,Rondo,2022,435000000,46900,Xăng,Số sàn,Đà Nẵng,Việt Nam,MPV,7,2.0,Trắng,2026-12-10
+carpla,F8V4E,https://carpla.vn/xe/mitsubishi-xpander-cross-15-at-2021-f8v4e,Mitsubishi Xpander Cross 1.5 AT 2021 - 34.982km,Mitsubishi,Xpander,2021,538000000,34982,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Cam,2026-12-10
+carpla,F8XHN,https://carpla.vn/xe/toyota-vios-2024-f8xhn,TOYOTA VIOS 2024 - 19.900KM,Toyota,Vios,2024,460000000,19900,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8WKK,https://carpla.vn/xe/suzuki-swift-2018-xanh-f8wkk,"SUZUKI SWIFT 2018 XANH - 60,000KM",Suzuki,Swift,2018,398000000,60000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Hatchback,4,,Xanh,2026-12-10
+carpla,F8XY5,https://carpla.vn/xe/ford-territory-2024-f8xy5,"FORD TERRITORY 2024 - 17,999KM",Ford,Territory,2024,795000000,17999,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Bạc,2026-12-10
+carpla,F8V1E,https://carpla.vn/xe/toyota-raize-10-turbo-2024-f8v1e,TOYOTA RAIZE 1.0 TURBO 2024 - 827 KM,Toyota,Raize,2024,519000000,827,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,5,1.0,Đen,2026-12-10
+carpla,F8XHR,https://carpla.vn/xe/toyota-corolla-cross-2021-f8xhr,TOYOTA COROLLA CROSS 2021 - 21.000KM,Toyota,Corolla Cross,2021,695000000,21000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Đen,2026-12-10
+carpla,F8XK3,https://carpla.vn/xe/toyota-vios-e-mt-2020-f8xk3,"TOYOTA VIOS E (MT) 2020 - 92,000KM",Toyota,Vios,2020,365000000,92000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8XM6,https://carpla.vn/xe/ford-everest-2023-f8xm6,"FORD EVEREST 2023 - 44,800KM",Ford,Everest,2023,1220000000,44800,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8VM1,https://carpla.vn/xe/volvo-cx90-t8-recharge-2021-f8vm1,VOLVO CX90 T8 RECHARGE 2021 - 71.000 KM,Volvo,XC90,2021,2999000000,71990,Hybrid,Số tự động,Đà Nẵng,Nhập khẩu,SUV,7,,Xanh,2026-12-10
+carpla,F8XU9,https://carpla.vn/xe/toyota-veloz-cross-2024-f8xu9,TOYOTA VELOZ CROSS 2024,Toyota,Veloz Cross,2024,575000000,21000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,,,,,2026-12-10
+carpla,F8XM5,https://carpla.vn/xe/ford-territory-2022-f8xm5,"FORD TERRITORY 2022 - 22,000KM",Ford,Territory,2022,750000000,22000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Đen,2026-12-10
+carpla,F8XPA,https://carpla.vn/xe/ford-ecosport-2020-f8xpa,"FORD ECOSPORT 2020 - 35,000KM",Ford,Ecosport,2020,460000000,35000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Đỏ,2026-12-10
+carpla,F8WKR,https://carpla.vn/xe/toyota-raize-10turbo-2021-f8wkr,TOYOTA RAIZE 1.0TURBO 2021 - 32.500KM,Toyota,Raize,2021,450000000,32500,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Hatchback,5,,Trắng,2026-12-10
+carpla,F8V7O,https://carpla.vn/xe/honda-city-15rs-2023-96000km-f8v7o,HONDA CITY 1.5RS 2023- 96.000KM,Honda,City,2023,485000000,96,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8VCG,https://carpla.vn/xe/toyota-camry-25q-at-2021-f8vcg,TOYOTA CAMRY 2.5Q (AT) 2021 - 14.000 KM,Toyota,Camry,2021,1120000000,14000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Đỏ,2026-12-10
+carpla,F8VWR,https://carpla.vn/xe/everest-20l-titanium-4x4-2022-f8vwr,EVEREST 2.0L TITANIUM (4x4) 2022 - 47.000km,Ford,Everest,2022,1295000000,47000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Nâu,2026-12-10
+carpla,F8X4C,https://carpla.vn/xe/toyota-wigo-2020-f8x4c,TOYOTA WIGO 2020 - 50.000KM,Toyota,Wigo,2020,285000000,50000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Hatchback,5,,Cam,2026-12-10
+carpla,F8T8K,https://carpla.vn/xe/toyota-rush-s-at-2020-f8t8k,TOYOTA RUSH S (AT) 2020 - 77.000KM,Toyota,Rush,2020,495000000,77000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8VZ3,https://carpla.vn/xe/toyota-yaris-15g-cvt-2019-f8vz3,TOYOTA YARIS 1.5G CVT 2019 - ODO 68.000 KM,Toyota,Yaris,2019,488000000,68000,Xăng,Số tự động,Hải Dương,Nhập khẩu,Hatchback,5,,Trắng,2026-12-10
+carpla,F8XAC,https://carpla.vn/xe/hyundai-tucson-20-ath-2016-f8xac,HYUNDAI TUCSON 2.0 ATH 2016 - 82.000KM,Hyundai,Tucson,2016,546000000,82000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,5,2.0,Trắng,2026-12-10
+carpla,F8WNN,https://carpla.vn/xe/toyota-fortuner-27at-4x2-2022-f8wnn,TOYOTA FORTUNER 2.7AT 4X2 2022 - 40220KM,Toyota,Fortuner,2022,930000000,40220,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8V36,https://carpla.vn/xe/everest-20l-titanium-1c-2020-76000km-f8v36,EVEREST 2.0l TITANIUM 1C 2020 76.000KM,Ford,Everest,2020,875000000,76000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Vàng,2026-12-10
+carpla,F8XOI,https://carpla.vn/xe/ford-territory-2023-f8xoi,"FORD TERRITORY 2023 - 13,200KM",Ford,Territory,2023,780000000,13200,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Đỏ,2026-12-10
+carpla,F8T62,https://carpla.vn/xe/kia-seltos-luxury-2023-f8t62,KIA SELTOS LUXURY 2023,KIA,Seltos,2023,658000000,6000,Xăng,Tự động,Hà Nội,,SUV,5,,Trắng,2026-12-10
+carpla,F8XRK,https://carpla.vn/xe/toyota-raize-2021-f8xrk,"TOYOTA RAIZE 2021 - 62,000KM",Toyota,Raize,2021,450000000,62000,Xăng,Số tự động,Tây Ninh,Nhập khẩu,SUV,5,,Đen,2026-12-10
+carpla,F8VV4,https://carpla.vn/xe/toyota-corolla-cross-18g-2022-f8vv4,TOYOTA COROLLA CROSS 1.8G 2022 - 4 VẠN,Toyota,Corolla Cross,2022,670000000,4000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Bạc,2026-12-10
+carpla,F8XUO,https://carpla.vn/xe/ford-everest-2023-f8xuo,"FORD EVEREST 2023 - 38,000KM",Ford,Everest,2023,1360000000,38000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8UIX,https://carpla.vn/xe/mitsubishi-attrage-cvt-premium-12l-mivec-2024-f8uix,MITSUBISHI ATTRAGE CVT PREMIUM 1.2L MIVEC 2024,Mitsubishi,Attrage,2024,490000000,100,Xăng,Số tự động,Tây Ninh,Nhập khẩu,Sedan,5,1.2,Trắng,2026-12-10
+carpla,F8U81,https://carpla.vn/xe/toyota-rush-s-at-2020-f8u81,TOYOTA RUSH S (AT) 2020 - 106.000 KM,Toyota,Rush,2020,479000000,106000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8XUW,https://carpla.vn/xe/cadilac-escalade-2014-f8xuw,CADILAC ESCALADE 2014,Cadilac,Escalade,2014,2550000000,63000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8VYG,https://carpla.vn/xe/xpander-premium-bac-2023-f8vyg,XPANDER PREMIUM BẠC 2023,Mitsubishi,Xpander,2023,575000000,53000,Xăng,Số tự động,Tây Ninh,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8VDX,https://carpla.vn/xe/mitsubishi-xanpder-cross-2022-f8vdx,MITSUBISHI XANPDER CROSS 2022 - 7.500 KM,Mitsubishi,Xpander,2022,590000000,7500,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8WP8,https://carpla.vn/xe/ford-ranger-raptor-2021-f8wp8,FORD RANGER RAPTOR 2021 - 63.000KM,Ford,Ranger,2021,960000000,63000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8WEM,https://carpla.vn/xe/honda-cr-v-l-2018-den-f8wem,HONDA CR-V L 2018 ĐEN - 93000KM,Honda,CR-V,2018,705000000,93000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8XQB,https://carpla.vn/xe/ford-everest-2024-f8xqb,"FORD EVEREST 2024 - 21,000KM",Ford,Everest,2024,1430000000,21000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8XV9,https://carpla.vn/xe/toyota-wigo-2023-f8xv9,TOYOTA WIGO 2023 - 40.000KM,Toyota,Wigo,2023,378000000,40000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Hatchback,5,,Trắng,2026-12-10
+carpla,F8UHY,https://carpla.vn/xe/toyota-vios-g-2020-f8uhy,TOYOTA VIOS G 2020 - 62.000KM,Toyota,Vios,2020,439000000,62000,Xăng,Số tự động,Nam Định,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8T79,https://carpla.vn/xe/ford-everest-20l-titanium-4x4-2022-f8t79,FORD EVEREST 2.0L TITANIUM (4x4) 2022 - 46.000KM,Ford,Everest,2022,1315000000,46000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Nâu,2026-12-10
+carpla,F8V9N,https://carpla.vn/xe/kia-k3-16-premium-2022-f8v9n,Kia K3 1.6 Premium 2022 - ODO: 23.000km,KIA,K3,2022,575000000,23000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,1.6,Trắng,2026-12-10
+carpla,F8VJD,https://carpla.vn/xe/ford-everest-titanium-4x2-2023-f8vjd,FORD EVEREST TITANIUM 4X2 2023 - 19.000KM,Ford,Everest,2023,1235000000,19000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Xám,2026-12-10
+carpla,F8WH5,https://carpla.vn/xe/honda-br-v-l-2024-f8wh5,HONDA BR-V L 2024 - 5.629 Km,Honda,BR-V,2024,650000000,5629,Xăng,Số tự động,Cần Thơ,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8UCA,https://carpla.vn/xe/mitsubishi-xpander-premium-2023-f8uca,MITSUBISHI XPANDER PREMIUM  2023 - 45.000KM,Mitsubishi,Xpander,2023,605000000,45000,Xăng,Số tự động,Bà Rịa - Vũng Tàu,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8V0T,https://carpla.vn/xe/ford-ecosport-titanium-15l-2015-f8v0t,FORD ECOSPORT TITANIUM 1.5L 2015 - 73.000KM,Ford,Ecosport,2015,335000000,73000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Hatchback,5,1.5,Xám,2026-12-10
+carpla,F8T98,https://carpla.vn/xe/mitsubishi-outlander-pre-cvt-2022-f8t98,MITSUBISHI OUTLANDER PRE (CVT) 2022 - 43.400KM,Mitsubishi,Outlander,2022,720000000,43400,Xăng,Số tự động,Lâm Đồng,Nhập khẩu,SUV,7,,Đỏ,2026-12-10
+carpla,F8VVW,https://carpla.vn/xe/toyota-raize-10-tubo-2023-f8vvw,TOYOTA RAIZE 1.0 TUBO 2023 - 30.000KM,Toyota,Raize,2023,515000000,30000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,1.0,Đen,2026-12-10
+carpla,F8XPJ,https://carpla.vn/xe/ford-everest-2024-f8xpj,"FORD EVEREST 2024 - 21,700KM",Ford,Everest,2024,1439000000,21700,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8UA1,https://carpla.vn/xe/mitsubishi-xpander-at-15l-2019-f8ua1,MITSUBISHI XPANDER AT 1.5L 2019 - 63.000KM,Mitsubishi,Xpander,2019,486000000,63000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Nâu,2026-12-10
+carpla,F8XW6,https://carpla.vn/xe/toyota-wigo-2024-f8xw6,TOYOTA WIGO 2024 - 37.635KM,Toyota,Wigo,2024,390000000,37635,Xăng,Số tự động,Tây Ninh,Nhập khẩu,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8XF4,https://carpla.vn/xe/honda-cr-v-l-2020-d-f8xf4,"HONDA CR-V L 2020 ĐỎ - 21,000KM",Honda,CR-V,2020,835000000,21000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,7,,Đỏ,2026-12-10
+carpla,F8UE2,https://carpla.vn/xe/avanza-premio-15g-at-2022-f8ue2,AVANZA PREMIO 1.5G (AT) 2022 - 40.000KM,Toyota,Avanza,2022,520000000,40000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,MPV,7,,Đen,2026-12-10
+carpla,F8UXA,https://carpla.vn/xe/toyota-raize-g-10-cvt-2024-f8uxa,TOYOTA RAIZE G 1.0 CVT 2024 - 12.000 KM,Toyota,Raize,2024,535000000,15000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,1.0,Trắng,2026-12-10
+carpla,F8WH8,https://carpla.vn/xe/toyota-innova-cross-hev-2024-f8wh8,TOYOTA INNOVA CROSS HEV 2024 - 1.100 KM,Toyota,Innova Cross,2024,980000000,1100000,Hybrid,Số tự động,Hà Nội,Nhập khẩu,MPV,7,,Đồng,2026-12-10
+carpla,F8UEK,https://carpla.vn/xe/honda-crv-24-at-2015-f8uek,Honda CRV 2.4 AT 2015,Honda,CR-V,2015,498000000,160000,Xăng,Tự động,Hà Nội,Việt Nam,SUV,5,2.4,Trắng,2026-12-10
+carpla,F8XZG,https://carpla.vn/xe/ford-ranger-2024-f8xzg,"FORD RANGER 2024 - 29,000KM",Ford,Ranger,2024,1070000000,29000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đỏ,2026-12-10
+carpla,F8V66,https://carpla.vn/xe/honda-city-rs-2021-d-f8v66,Honda City RS 2021 ĐỎ - 60.000 KM,Honda,City,2021,445000000,60000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Đỏ,2026-12-10
+carpla,F8VMG,https://carpla.vn/xe/toyota-vios-e-mt-2023-f8vmg,TOYOTA VIOS E (MT) 2023 - 51.000 KM,Toyota,Vios,2023,398000000,51000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8U42,https://carpla.vn/xe/ford-territory-x-2023-f8u42,FORD TERRITORY X 2023 - 19.000KM,Ford,Territory,2023,839000000,19000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Đỏ,2026-12-10
+carpla,F8X4V,https://carpla.vn/xe/ford-ranger-2022-f8x4v,FORD RANGER 2022 - 66.000KM,Ford,Ranger,2022,765000000,66000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8VIP,https://carpla.vn/xe/mitsubishi-outlander-premium-2018-f8vip,MITSUBISHI OUTLANDER PREMIUM 2018 - 71.717KM,Mitsubishi,Outlander,2018,605000000,71717,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,7,,Trắng,2026-12-10
+carpla,F8XJ0,https://carpla.vn/xe/kia-sedona-22d-luxury-2020-f8xj0,KIA SEDONA 2.2D LUXURY 2020 - 86.000KM,KIA,Sedona,2020,810000000,86000,Dầu,Số tự động,Thành phố Hà Nội,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8T6T,https://carpla.vn/xe/mazda-3-deluxe-2023-f8t6t,MAZDA 3 DELUXE 2023 - 19.100KM,Mazda,3,2023,549000000,19100,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Đỏ,2026-12-10
+carpla,F8XQX,https://carpla.vn/xe/toyota-wigo-2024-f8xqx,TOYOTA WIGO 2024 - 15.000KM,Toyota,Wigo,2024,396000000,15000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8XLZ,https://carpla.vn/xe/toyota-corolla-cross-2021-f8xlz,TOYOTA COROLLA CROSS 2021 - 71.000KM,Toyota,Corolla Cross,2021,675000000,71000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Nâu,2026-12-10
+carpla,F8WCW,https://carpla.vn/xe/ford-raptor-20-bi-turbo-4x4-2023-20000km-f8wcw,FORD RAPTOR 2.0 BI-TURBO 4x4 2023- 20.000KM,Ford,Ranger,2023,1165000000,20000,Dầu,Số tự động,Cần Thơ,Nhập khẩu,Pickup,5,2.0,Trắng,2026-12-10
+carpla,F8VI7,https://carpla.vn/xe/mitsubishi-xanpder-cross-2022-f8vi7,MITSUBISHI XANPDER CROSS 2022 - 7.500KM,Mitsubishi,Xpander Cross,2022,590000000,7500,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8W24,https://carpla.vn/xe/kia-seltos-2020-f8w24,KIA SELTOS 2020 - 15.000KM,KIA,Seltos,2020,579000000,15000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Trắng,2026-12-10
+carpla,F8WTS,https://carpla.vn/xe/hyundai-accent-2023-at-47000km-f8wts,HYUNDAI ACCENT 2023 AT- 47000KM,Hyundai,Accent,2023,455000000,47000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,Sedan,5,,Đỏ,2026-12-10
+carpla,F8UJJ,https://carpla.vn/xe/mitsubishi-xpander-premium-2024-f8ujj,MITSUBISHI XPANDER PREMIUM 2024 - 42.000 km,Mitsubishi,Xpander,2024,600000000,42000,Xăng,Số tự động,Tây Ninh,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8V9E,https://carpla.vn/xe/mitsubishi-xpander-cross-2021-f8v9e,Mitsubishi Xpander Cross 2021,Mitsubishi,Xpander Cross,2021,539000000,13000,Xăng,Số tự động,Bình Thuận,Nhập khẩu,MPV,7,,Đen,2026-12-10
+carpla,F8W0J,https://carpla.vn/xe/vinfast-fadil-2022-d-f8w0j,VINFAST FADIL 2022 ĐỎ - 23000KM,Vinfast,Fadil,2022,328000000,23000,Xăng,Số tự động,Hà Nội,Việt Nam,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8VF6,https://carpla.vn/xe/suzuki-jimny-2024-vang-noc-den-f8vf6,SUZUKI JIMNY 2024 VÀNG NÓC ĐEN - CHUYÊN OFFROAD - 2 CẦU,Suzuki,XL7,2024,799000000,100,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,4,,Vàng,2026-12-10
+carpla,F8VYQ,https://carpla.vn/xe/everest-20l-sport-2021-f8vyq,EVEREST 2.0L SPORT 2021 - 62.000km,Ford,Everest,2021,880000000,62000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Trắng,2026-12-10
+carpla,F8UXT,https://carpla.vn/xe/mazda2-premium-sport-2021-f8uxt,MAZDA2 PREMIUM SPORT 2021 - ODO 19.000 KM,Mazda,2,2021,485000000,19000,Xăng,Số tự động,Hải Dương,Việt Nam,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8U48,https://carpla.vn/xe/ford-focus-hatchback-2011-f8u48,FORD FOCUS HATCHBACK 2011 - 60.000KM,Ford,Focus,2011,265000000,60000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8WHF,https://carpla.vn/xe/toyota-vios-g-2018-mau-nau-vang-f8whf,TOYOTA VIOS G 2018 MÀU NÂU VÀNG - 78.000 KM,Toyota,Vios,2018,365000000,78000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8UOI,https://carpla.vn/xe/kia-k3-20at-premium-2022-f8uoi,KIA K3 2.0AT PREMIUM 2022 - ODO 48.000km,KIA,K3,2022,548000000,48000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Xanh,2026-12-10
+carpla,F8XWG,https://carpla.vn/xe/ford-everest-2023-f8xwg,"FORD EVEREST 2023 - 15,000KM",Ford,Everest,2023,1133000000,15000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8V8Z,https://carpla.vn/xe/toyota-vios-g-2020-cvt-f8v8z,TOYOTA VIOS G 2020 (CVT) - 100.000 Km,Toyota,Vios,2020,410000000,100000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8VXD,https://carpla.vn/xe/ford-everest-sport-4x2-at-2013-f8vxd,FORD EVEREST SPORT 4X2 AT 2013 - 17.000KM,Ford,Everest,2023,1155000000,17000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Cam,2026-12-10
+carpla,F8T7W,https://carpla.vn/xe/ford-everest-titanium-4x4-2021-f8t7w,FORD EVEREST TITANIUM 4x4 2021 - 63.000KM,Ford,Everest,2021,1030000000,63000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8WJV,https://carpla.vn/xe/ford-ecosport-15l-titanium-2018-61000km-f8wjv,FORD ECOSPORT 1.5l TITANIUM 2018 61.000KM,Ford,Ecosport,2018,415000000,61000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,1.5,Trắng,2026-12-10
+carpla,F8UCE,https://carpla.vn/xe/mitsubishi-xpander-mt-2023-f8uce,MITSUBISHI XPANDER MT 2023 - 15.000KM,Mitsubishi,Xpander,2023,519000000,15000,Xăng,Số sàn,Bình Thuận,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8U5V,https://carpla.vn/xe/toyota-vios-g-2019-f8u5v,TOYOTA VIOS G 2019 - 69.000KM,Toyota,Vios,2019,425000000,69000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8WTQ,https://carpla.vn/xe/kia-carnival-2022-premium-87000km-f8wtq,KIA CARNIVAL 2022 PREMIUM- 87000KM,KIA,Carnival,2022,1130000000,87000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,MPV,8,,Đen,2026-12-10
+carpla,F8WJ3,https://carpla.vn/xe/mitsubishi-xpander-premium-2023-f8wj3,Mitsubishi Xpander Premium 2023 - 51.887km,Mitsubishi,Xpander,2023,548000000,51887,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Đỏ,2026-12-10
+carpla,F8XQ1,https://carpla.vn/xe/toyota-veloz-cross-2022-f8xq1,"TOYOTA VELOZ CROSS 2022 - 56,700KM",Toyota,Veloz Cross,2022,530000000,56700,Xăng,Số tự động,Tây Ninh,Việt Nam,MPV,7,,Bạc,2026-12-10
+carpla,F8UX1,https://carpla.vn/xe/toyota-corolla-cross-v-2022-f8ux1,TOYOTA COROLLA CROSS V 2022 - 50.000KM,Toyota,Corolla Cross,2022,775000000,50000,Xăng,Số tự động,Hà Nội,Nhập khẩu,,5,,,2026-12-10
+carpla,F8WHG,https://carpla.vn/xe/suzuki-swift-2020-mau-d-f8whg,SUZUKI SWIFT 2020 MÀU ĐỎ - 50.000 KM,Suzuki,Swift,2020,439000000,50000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Sedan,5,,Đỏ,2026-12-10
+carpla,F8UXO,https://carpla.vn/xe/mitsubishi-xpander-premium-2022-f8uxo,MITSUBISHI XPANDER PREMIUM 2022 - 7000 KM,Mitsubishi,Xpander,2022,560000000,7000,Xăng,Số tự động,Lâm Đồng,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8VCL,https://carpla.vn/xe/ford-focus-sport-2011-f8vcl,FORD FOCUS SPORT 2011 - 60.000 KM,Ford,Focus,2011,265000000,60000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8XJY,https://carpla.vn/xe/ford-ranger-2021-f8xjy,"FORD RANGER 2021 - 79,000KM",Ford,Ranger,2021,535000000,79000,Dầu,Số sàn,Hồ Chí Minh,Việt Nam,Pickup,5,,Xanh,2026-12-10
+carpla,F8VUO,https://carpla.vn/xe/toyota-vios-e-mt-2022-f8vuo,TOYOTA VIOS E (MT) 2022 - 57.000 KM,Toyota,Vios,2022,395000000,57000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8T6K,https://carpla.vn/xe/honda-city-l-2023-f8t6k,HONDA CITY L 2023,Honda,City,2023,489000000,18000,Xăng,Số tự động,Hà Nội,,Sedan,5,,Xanh,2026-12-10
+carpla,F8XUK,https://carpla.vn/xe/ford-everest-2024-f8xuk,"FORD EVEREST 2024 - 29,000KM",Ford,Everest,2024,1430000000,29000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8U6E,https://carpla.vn/xe/hyundai-i10-2021-f8u6e,HYUNDAI I10 2021 - 48.000KM,Hyundai,i10,2021,360000000,48000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8VXT,https://carpla.vn/xe/ford-ranger-xls-at-4x2-2023-f8vxt,"Ford Ranger XLS AT 4x2 2023 - ODO: 6,800",Ford,Ranger,2023,668000000,6800,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,4,,Đen,2026-12-10
+carpla,F8USC,https://carpla.vn/xe/mazda-3-15at-premium-2020-f8usc,MAZDA 3 1.5AT PREMIUM 2020 - ODO: 74.000KM,Mazda,3,2020,538000000,74000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Xanh,2026-12-10
+carpla,F8UFX,https://carpla.vn/xe/toyota-yaris-g-2019-f8ufx,TOYOTA YARIS G 2019 - ODO  92.000 KM,Toyota,Yaris,2019,470000000,91000,Xăng,Số tự động,Đà Nẵng,Nhập khẩu,Hatchback,5,,Trắng,2026-12-10
+carpla,F8U76,https://carpla.vn/xe/mazda-3-15at-hatchback-facelift-2019-f8u76,MAZDA 3 1.5AT HATCHBACK FACELIFT 2019 - ODO 40.000KM,Mazda,3,2019,476000000,40000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Hatchback,5,,Xanh,2026-12-10
+carpla,F8XIL,https://carpla.vn/xe/ford-ecosport-2019-f8xil,FORD ECOSPORT 2019 - 34.000KM,Ford,Ecosport,2019,465000000,34000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Trắng,2026-12-10
+carpla,F8V7F,https://carpla.vn/xe/kia-sportage-luxury-den-2022-f8v7f,KIA SPORTAGE LUXURY ĐEN 2022 - 69000 KM,KIA,Sportage,2022,715000000,69000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,5,,Đen,2026-12-10
+carpla,F8V8B,https://carpla.vn/xe/nissan-terra-v-2018-xanh-f8v8b,NISSAN TERRA V 2018 XANH - 78000 KM,Nissan,Terra,2018,625000000,78000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Xanh,2026-12-10
+carpla,F8U7B,https://carpla.vn/xe/mitsubishi-xforce-premium-2024-f8u7b,MITSUBISHI XFORCE PREMIUM 2024,Mitsubishi,Xforce,2024,640000000,23000,Xăng,Số tự động,Tây Ninh,Nhập khẩu,SUV,5,,Vàng,2026-12-10
+carpla,F8XOH,https://carpla.vn/xe/ford-ranger-2021-f8xoh,"FORD RANGER 2021 - 49,000KM",Ford,Ranger,2021,755000000,49000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8U9F,https://carpla.vn/xe/toyota-yaris-cross-15d-cvt-2024-f8u9f,TOYOTA YARIS CROSS 1.5D CVT 2024 - 20000 KM,Toyota,Yaris Cross,2024,670000000,1900,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Cam,2026-12-10
+carpla,F8XSH,https://carpla.vn/xe/ford-ranger-2024-f8xsh,"FORD RANGER 2024 - 27,000KM",Ford,Ranger,2024,695000000,27000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Trắng,2026-12-10
+carpla,F8W8A,https://carpla.vn/xe/honda-hr-v-g-2023-xam-f8w8a,"HONDA HR-V G 2023 XÁM - 20,000KM",Honda,HR-V,2023,635000000,20000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Xám,2026-12-10
+carpla,F8V2T,https://carpla.vn/xe/ford-everest-nextgen-20l-titanium-2-cau-2023-81000km-f8v2t,FORD EVEREST NEXTGEN 2.0L TITANIUM 2 CẦU 2023 81.000KM,Ford,Everest,2023,1338000000,81000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Nâu,2026-12-10
+carpla,F8XIY,https://carpla.vn/xe/mitsubishi-xpander-2019-f8xiy,MITSUBISHI XPANDER 2019 - 43.000KM,Mitsubishi,Xpander,2019,453000000,43000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Nâu,2026-12-10
+carpla,F8XJA,https://carpla.vn/xe/kia-seltos-luxury-trang-2021-f8xja,"KIA SELTOS LUXURY TRẮNG 2021 - 24,000KM",KIA,Seltos,2021,575000000,24000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,5,,Trắng,2026-12-10
+carpla,F8UAU,https://carpla.vn/xe/toyota-innova-cross-hybrid-2024-f8uau,TOYOTA INNOVA CROSS HYBRID 2024 - 30.000KM,Toyota,Innova,2024,1040000000,30000,Hybrid,Số tự động,Hà Nội,Nhập khẩu,MPV,7,,Đen,2026-12-10
+carpla,F8UE1,https://carpla.vn/xe/toyota-innova-20g-bac-2021-f8ue1,TOYOTA INNOVA 2.0G BẠC 2021 - 55.000KM,Toyota,Innova,2021,715000000,55000,Xăng,Số sàn,Hà Nội,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8WIA,https://carpla.vn/xe/toyota-corolla-cross-2022-f8wia,TOYOTA COROLLA CROSS 2022 - 5 VẠN,Toyota,Corolla Cross,2022,730000000,50000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Trắng,2026-12-10
+carpla,F8UH3,https://carpla.vn/xe/kia-soluto-deluxe-14mt-2021-f8uh3,KIA SOLUTO DELUXE 1.4MT 2021 - Odo 52.000km,KIA,Soluto,2021,316000000,52000,Xăng,Số sàn,Hồ Chí Minh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8V9Z,https://carpla.vn/xe/hyundai-accent-tieu-chuan-2023-f8v9z,Hyundai Accent Tiêu Chuẩn 2023 - ODO: 12.000km,Hyundai,Accent,2023,458000000,11700,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8UV6,https://carpla.vn/xe/mitsubishi-xpander-pre-15l-at-2023-f8uv6,MITSUBISHI XPANDER PRE 1.5L AT 2023 - 30.500KM,Mitsubishi,Xpander,2023,605000000,30500,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Đỏ,2026-12-10
+carpla,F8UGH,https://carpla.vn/xe/mazda-6-25at-premium-2019-f8ugh,MAZDA 6 2.5AT PREMIUM 2019 - 32.000 KM,Mazda,6,2019,570000000,30000,Xăng,Số tự động,Hà Nội,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8UBI,https://carpla.vn/xe/mitsubishi-xpander-pre-2023-f8ubi,MITSUBISHI XPANDER PRE 2023 - 23.000KM,Mitsubishi,Xpander,2023,590000000,23000,Xăng,Số tự động,Đà Nẵng,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8WKQ,https://carpla.vn/xe/hyundai-accent-at-2023-d-f8wkq,HYUNDAI ACCENT AT 2023 ĐỎ - 22645KM,Hyundai,Accent,2023,440000000,22645,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,4,,Đỏ,2026-12-10
+carpla,F8WO0,https://carpla.vn/xe/nissan-terra-e-2019-chay-38000km-mot-chu-tu-dau-f8wo0,Nissan Terra E 2019 chạy 38.000km một chủ từ đầu,Nissan,Terra,2019,599000000,38000,Xăng,Số tự động,Thành phố Hà Nội,Nhập khẩu,SUV,8,,Trắng,2026-12-10
+carpla,F8XQD,https://carpla.vn/xe/ford-everest-2022-f8xqd,"FORD EVEREST 2022 - 64,000KM",Ford,Everest,2022,1290000000,64000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8V4A,https://carpla.vn/xe/everest-ambient-at-2023-10000km-f8v4a,EVEREST AMBIENT AT 2023 10.000km,Ford,Everest,2023,1035000000,10000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8ULE,https://carpla.vn/xe/toyota-corolla-altis-18g-2021-f8ule,TOYOTA COROLLA ALTIS 1.8G 2021 - 21.000 KM,Toyota,Corolla Altis,2021,625000000,20000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8XY0,https://carpla.vn/xe/toyota-wigo-2021-f8xy0,TOYOTA WIGO 2021 - 44.000KM,Toyota,Wigo,2021,340000000,44000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Hatchback,5,,Bạc,2026-12-10
+carpla,F8VDD,https://carpla.vn/xe/toyota-veloz-cross-cvt-2022-f8vdd,TOYOTA VELOZ CROSS CVT 2022 - 88.000KM,Toyota,Corolla Cross,2022,560000000,82000,Xăng,Số tự động,Hà Nội,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8V3P,https://carpla.vn/xe/nissan-terra-v-2018-trang-f8v3p,NISSAN TERRA V 2018 TRẮNG,Nissan,Terra,2018,625000000,20000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8V0H,https://carpla.vn/xe/kia-carens-luxury-2024-f8v0h,KIA CARENS LUXURY 2024 - 15.000 KM,KIA,Carens,2024,665000000,15000,Xăng,Số tự động,Hà Nội,Việt Nam,MPV,7,,Đen,2026-12-10
+carpla,F8XZN,https://carpla.vn/xe/ford-ranger-2023-f8xzn,"FORD RANGER 2023 - 27,000KM",Ford,Ranger,2023,765000000,27000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Đen,2026-12-10
+carpla,F8XOP,https://carpla.vn/xe/toyota-raize-2022-f8xop,TOYOTA RAIZE 2022 - 52.000KM,Toyota,Raize,2022,468000000,52000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Xanh,2026-12-10
+carpla,F8VZQ,https://carpla.vn/xe/toyota-raize-10-cvt-2024-f8vzq,TOYOTA RAIZE 1.0 CVT 2024 - 27000 KM,Toyota,Raize,2024,520000000,2700,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,1.0,Đỏ,2026-12-10
+carpla,F8UGX,https://carpla.vn/xe/toyota-camry-20q-at-2023-f8ugx,"TOYOTA CAMRY 2.0Q (AT) 2023 - 56,000 KM",Toyota,Camry,2023,1080000000,56000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8V2P,https://carpla.vn/xe/honda-hr-v-g-2020-trang-f8v2p,Honda HR-V G 2020 Trắng - 46.000 KM,Honda,HR-V,2020,555000000,46000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Trắng,2026-12-10
+carpla,F8U6D,https://carpla.vn/xe/ford-everest-titanium-4x4-2022-f8u6d,FORD EVEREST TITANIUM 4X4 2022 - 9.800KM,Ford,Everest,2022,1365000000,9800,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Bạc,2026-12-10
+carpla,F8WHA,https://carpla.vn/xe/ford-territory-titanium-x-2023-21000km-f8wha,FORD TERRITORY TITANIUM X 2023 21.000KM,Ford,Territory,2023,810000000,21000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Trắng,2026-12-10
+carpla,F8WNJ,https://carpla.vn/xe/honda-br-v-g-2023-37000km-f8wnj,HONDA BR-V G 2023-37.000Km,Honda,BR-V,2023,575000000,37000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8XLC,https://carpla.vn/xe/toyota-avanza-premio-15g-cvt-2024-f8xlc,"TOYOTA AVANZA PREMIO 1.5G (CVT) 2024 - 33,000KM",Toyota,Avanza,2024,529000000,33000,Xăng,Số tự động,Cần Thơ,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8VL9,https://carpla.vn/xe/everest-20l-titanium-1-cau-2021-46000km-f8vl9,EVEREST 2.0L TITANIUM 1 CẦU-2021-46.000km,Ford,Everest,2021,950000000,46000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Xanh,2026-12-10
+carpla,F8XYR,https://carpla.vn/xe/ford-ranger-2021-f8xyr,"FORD RANGER 2021 - 65,000KM",Ford,Ranger,2021,995000000,65000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Xanh,2026-12-10
+carpla,F8UJK,https://carpla.vn/xe/toyota-raize-10turbo-2023-f8ujk,TOYOTA RAIZE 1.0TURBO 2023 - 30.500,Toyota,Raize,2023,499000000,30500,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,5,,Đen,2026-12-10
+carpla,F8WOZ,https://carpla.vn/xe/nissan-terra-e-2019-chay-38000km-mot-chu-tu-dau-f8woz,Nissan Terra E 2019 chạy 38.000km một chủ từ đầu,Nissan,Terra,2019,599000000,38000,Xăng,Số tự động,Thành phố Hà Nội,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8WNW,https://carpla.vn/xe/ford-territory-2024-40000km-f8wnw,FORD TERRITORY 2024 40.000KM,Ford,Territory,2024,730000000,40000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Trắng,2026-12-10
+carpla,F8XVH,https://carpla.vn/xe/ford-everest-2024-f8xvh,"FORD EVEREST 2024 - 41,000KM",Ford,Everest,2024,1422000000,41000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Nâu,2026-12-10
+carpla,F8UJ0,https://carpla.vn/xe/kia-carens-2023-15at-f8uj0,KIA CARENS 2023 1.5AT - 32.000KM,KIA,Carens,2023,589000000,32000,Xăng,Số tự động,Hà Nội,Việt Nam,MPV,5,,Trắng,2026-12-10
+carpla,F8VSR,https://carpla.vn/xe/toyota-corolla-cross-2021-f8vsr,TOYOTA COROLLA CROSS 2021 - 6 VẠN,Toyota,Corolla Cross,2022,745000000,60000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Trắng,2026-12-10
+carpla,F8XX7,https://carpla.vn/xe/ford-ranger-2023-f8xx7,"FORD RANGER 2023 - 63,500KM",Ford,Ranger,2023,730000000,63500,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Bạc,2026-12-10
+carpla,F8UCF,https://carpla.vn/xe/mitsubishi-xpander-cross-2023-f8ucf,MITSUBISHI XPANDER CROSS 2023 - 23.000KM,Mitsubishi,Xpander Cross,2023,619000000,23000,Xăng,Số tự động,Bình Thuận,Việt Nam,MPV,7,,Đen,2026-12-10
+carpla,F8XLI,https://carpla.vn/xe/toyota-vios-15e-mt-2020-f8xli,TOYOTA VIOS 1.5E MT 2020,Toyota,Vios,2020,363000000,55000,Xăng,Số sàn,Hà Nội,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8XCT,https://carpla.vn/xe/mitsubishi-xpander-2021-f8xct,"MITSUBISHI XPANDER 2021 - 29,945KM",Mitsubishi,Xpander,2021,505000000,29945,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8XVR,https://carpla.vn/xe/ford-ranger-2021-f8xvr,"FORD RANGER 2021 - 29,000KM",Ford,Ranger,2021,650000000,29000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Đen,2026-12-10
+carpla,F8XC3,https://carpla.vn/xe/mitsubishi-xpander-2024-f8xc3,"MITSUBISHI XPANDER 2024 - 21,162KM",Mitsubishi,Xpander,2024,500000000,21162,Xăng,Số sàn,Hồ Chí Minh,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8T94,https://carpla.vn/xe/nissan-navara-pro4x-2022-f8t94,NISSAN NAVARA PRO4X 2022 - 30.000KM,Nissan,Navara,2022,795000000,30000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8V80,https://carpla.vn/xe/toyota-vios-g-2020-cvt-f8v80,"TOYOTA VIOS G 2020 (CVT) - 79,000 Km",Toyota,Vios,2020,440000000,79000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8VY2,https://carpla.vn/xe/land-cruiser-lc-300-2021-f8vy2,LAND CRUISER LC 300 2021 - 155.000km,Toyota,Land Cruiser,2021,4500000000,155000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Đen,2026-12-10
+carpla,F8XTZ,https://carpla.vn/xe/ford-ranger-2021-f8xtz,"FORD RANGER 2021 - 69,000KM",Ford,Ranger,2021,615000000,69000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Đỏ,2026-12-10
+carpla,F8UAH,https://carpla.vn/xe/mitsubishi-attrage-mt-2023-f8uah,MITSUBISHI ATTRAGE (MT) 2023 - 32.600KM,Mitsubishi,Attrage,2023,348000000,32600,Xăng,Số sàn,Long An,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8V22,https://carpla.vn/xe/mazda-3-trang-premium-2021-f8v22,MAZDA 3 TRẮNG PREMIUM 2021 - 45.000 KM,Mazda,3,2021,565000000,45000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8V0W,https://carpla.vn/xe/honda-city-l-2021-f8v0w,HONDA CITY L 2021 - 36.284KM,Honda,City,2021,450000000,36284,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8VGA,https://carpla.vn/xe/toyota-vios-g-cvt-2024-f8vga,TOYOTA VIOS G (CVT) 2024 - 11.000 KM,Toyota,Vios,2024,535000000,11000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8XZI,https://carpla.vn/xe/toyota-corolla-altis-2023-f8xzi,TOYOTA COROLLA ALTIS 2023 - 41.600KM,Toyota,Corolla Altis,2023,675000000,41600,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8VX0,https://carpla.vn/xe/toyota-innova-e-2022-mt-f8vx0,TOYOTA INNOVA E 2022 (MT) - 61.000 KM,Toyota,Innova,2022,665000000,61000,Xăng,Số sàn,Cần Thơ,Việt Nam,MPV,8,,Đồng,2026-12-10
+carpla,F8WS8,https://carpla.vn/xe/carnival-22d-signature-2021-odo-76000km-f8ws8,Carnival 2.2D signature 2021 odo 76.000km,KIA,Carnival,2021,1099000000,76000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8WA2,https://carpla.vn/xe/kia-sendona-2018-trang-f8wa2,KIA SENDONA 2018 TRẮNG - 226275 KM,KIA,Sedona,2018,695000000,226275,Dầu,Số tự động,Hà Nội,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8W5I,https://carpla.vn/xe/honda-brio-2021-rs-f8w5i,"HONDA BRIO 2021 RS - 9,050KM",Honda,Brio,2021,370000000,9050,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Hatchback,5,,Cam,2026-12-10
+carpla,F8XHA,https://carpla.vn/xe/ford-ranger-2022-f8xha,FORD RANGER 2022 - 68.000KM,Ford,Ranger,2022,569000000,68000,Dầu,Số tự động,Cần Thơ,Việt Nam,Pickup,5,,Đỏ,2026-12-10
+carpla,F8XO9,https://carpla.vn/xe/ford-ranger-2020-f8xo9,"FORD RANGER 2020 - 41,000KM",Ford,Ranger,2020,565000000,41000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Xám,2026-12-10
+carpla,F8VI1,https://carpla.vn/xe/mitsubishi-attrage-12l-mt-2024-f8vi1,MITSUBISHI Attrage 1.2L MT 2024 - 680KM,Mitsubishi,Attrage,2024,358000000,680,Xăng,Số sàn,Hồ Chí Minh,Nhập khẩu,Sedan,5,1.2,Trắng,2026-12-10
+carpla,F8UJU,https://carpla.vn/xe/huyndai-elantra-16-dac-bit-2023-28000km-f8uju,HUYNDAI ELANTRA 1.6 ĐẶC BIỆT 2023- 28.000KM,Hyundai,Elantra,2023,615000000,28000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,1.6,Xám,2026-12-10
+carpla,F8WJJ,https://carpla.vn/xe/toyota-hilux-24g-4x2-2021-f8wjj,TOYOTA HILUX 2.4G 4X2 2021 - 80.070KM,Toyota,Hilux,2021,620000000,80070,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8XZ1,https://carpla.vn/xe/ford-ranger-2023-f8xz1,"FORD RANGER 2023 - 60,000KM",Ford,Ranger,2023,1030000000,60000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đỏ,2026-12-10
+carpla,F8VRM,https://carpla.vn/xe/toyota-hilux-24e-4x2-at-2019-f8vrm,TOYOTA HILUX 2.4E 4x2 (AT) 2019 - 113.000 KM,Toyota,Hilux,2019,568000000,113000,Xăng,Số tự động,Cần Thơ,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8VD3,https://carpla.vn/xe/toyota-fortuner-27at-1-cau-2017-120000km-f8vd3,TOYOTA FORTUNER 2.7AT 1 CẦU 2017- 120.000KM,Toyota,Fortuner,2017,695000000,120,Xăng,Số tự động,Hà Nội,Nhập khẩu,MPV,7,,Đen,2026-12-10
+carpla,F8XGR,https://carpla.vn/xe/toyota-vios-2022-f8xgr,"TOYOTA VIOS 2022 - 41,511KM",Toyota,Vios,2022,455000000,41511,Xăng,Số tự động,Tây Ninh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8UVU,https://carpla.vn/xe/mitsubishi-attrage-mt-2022-f8uvu,MITSUBISHI ATTRAGE MT 2022 - 41.614KM,Mitsubishi,Attrage,2022,320000000,41614,Xăng,Số sàn,Hồ Chí Minh,Nhập khẩu,Sedan,5,,Xám,2026-12-10
+carpla,F8UBL,https://carpla.vn/xe/ford-ranger-xls-4x2-at-2023-f8ubl,FORD RANGER XLS 4X2 (AT) 2023 - 11.000KM,Ford,Ranger,2023,668000000,11000,Dầu,Tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đỏ,2026-12-10
+carpla,F8U5M,https://carpla.vn/xe/explorer-2017-50000km-f8u5m,EXPLORER-2017-50.000KM,Ford,Explorer,2017,980000000,50000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8V0R,https://carpla.vn/xe/mazda-3-2018-d-f8v0r,MAZDA 3 2018 ĐỎ - 88.000 KM,Mazda,3,2018,438000000,88000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Đỏ,2026-12-10
+carpla,F8U75,https://carpla.vn/xe/hyundai-accent-at-2023-f8u75,HYUNDAI ACCENT AT 2023 - ODO 28.000 KM,Hyundai,Accent,2023,450000000,28000,Xăng,Số tự động,Đà Nẵng,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8WS3,https://carpla.vn/xe/lux-sa-ban-plus-sx-2020-odo-6v-km-f8ws3,Lux Sa bản Plus sx 2020 odo 6v km,Vinfast,Lux SA2 0,2020,585000000,60000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,7,,Đỏ,2026-12-10
+carpla,F8VI0,https://carpla.vn/xe/mitsubishi-xpander-premium-15l-2022-f8vi0,MITSUBISHI XPANDER PREMIUM 1.5L 2022 - 44.324KM,Mitsubishi,Xpander,2022,560000000,44323,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Bạc,2026-12-10
+carpla,F8X5B,https://carpla.vn/xe/ford-ranger-2023-f8x5b,FORD RANGER 2023 - 69.000KM,Ford,Ranger,2023,615000000,69000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Trắng,2026-12-10
+carpla,F8U8O,https://carpla.vn/xe/ranger-xls-at-2018-81000km-f8u8o,RANGER XLS AT-2018-81.000KM,Ford,Ranger,2018,538000000,81000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Xanh,2026-12-10
+carpla,F8XFH,https://carpla.vn/xe/mazda-3-15at-2019-f8xfh,MAZDA 3 1.5AT 2019 - 72.000KM,Mazda,3,2019,460000000,72000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8W69,https://carpla.vn/xe/mazda-cx-5-2024-f8w69,MAZDA CX-5 2024 - 20.500KM,Mazda,CX-5,2024,795000000,20500,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Xanh,2026-12-10
+carpla,F8V8L,https://carpla.vn/xe/outlander-premium-2022-f8v8l,OUTLANDER PREMIUM 2022 - SIÊU LƯỚT 3v8 XE ĐẸP CHÍNH HÃNG,Mitsubishi,Outlander,2022,750000000,38000,Xăng,Số tự động,Bình Thuận,Việt Nam,CUV,7,,Đen,2026-12-10
+carpla,F8VXN,https://carpla.vn/xe/toyota-fortuner-27at-4x2-2017-f8vxn,TOYOTA FORTUNER 2.7AT 4X2 2017 - 66.800KM,Toyota,Fortuner,2017,715000000,66800,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Bạc,2026-12-10
+carpla,F8VX2,https://carpla.vn/xe/toyota-corolla-cross-2024-f8vx2,TOYOTA COROLLA CROSS 2024 - 10.000 KM,Toyota,Corolla Cross,2024,810000000,10000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Xám,2026-12-10
+carpla,F8T9E,https://carpla.vn/xe/toyota-innova-2022-f8t9e,TOYOTA INNOVA 2022 - 104.100KM,Toyota,Innova,2022,705000000,104100,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8X10,https://carpla.vn/xe/ford-everest-2020-f8x10,"FORD EVEREST 2020 - 81,000KM",Ford,Everest,2020,825000000,81000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8U4W,https://carpla.vn/xe/ford-ecosport-15l-titanium-2017-f8u4w,FORD ECOSPORT 1.5L TITANIUM 2017 - 86.000KM,Ford,Ecosport,2017,385000000,86000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,1.5,Xám,2026-12-10
+carpla,F8UT5,https://carpla.vn/xe/mitsubishi-xpander-cross-2023-f8ut5,MITSUBISHI XPANDER CROSS 2023 - ODO 35.000 KM,Mitsubishi,Xpander Cross,2023,610000000,35000,Xăng,Số tự động,Đà Nẵng,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8T87,https://carpla.vn/xe/vinfast-lux-sa-20-2019-f8t87,VINFAST LUX SA 2.0 2019 - 106.000KM,Vinfast,Lux SA2.0,2019,645000000,106000,Xăng,Số tự động,Cần Thơ,Việt Nam,SUV,7,2.0,Trắng,2026-12-10
+carpla,F8VC6,https://carpla.vn/xe/toyota-landcruiser-prado-2018-f8vc6,TOYOTA LANDCRUISER PRADO 2018,Toyota,Land Cruiser Prado,2018,1920000000,120000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8T6O,https://carpla.vn/xe/mazda-2-15at-2023-f8t6o,MAZDA 2 1.5AT 2023 - 5.900KM,Mazda,2,2023,418000000,5900,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Sedan,5,,Đỏ,2026-12-10
+carpla,F8WB8,https://carpla.vn/xe/mitsubishi-attrage-12-mt-2023-f8wb8,Mitsubishi Attrage 1.2 MT 2023 - 39.768km,Mitsubishi,Attrage,2023,318000000,39768,Xăng,Số sàn,Hồ Chí Minh,Nhập khẩu,Sedan,5,1.2,Trắng,2026-12-10
+carpla,F8WX2,https://carpla.vn/xe/hyundai-creta-2024-d-f8wx2,HYUNDAI CRETA 2024 ĐỎ - 8000KM,Hyundai,Creta,2024,620000000,8000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,5,,Đỏ,2026-12-10
+carpla,F8VDI,https://carpla.vn/xe/ranger-wt-32-2017-85000km-f8vdi,RANGER WT 3.2-2017-85.000km,Ford,Ranger,2017,615000000,85000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,3.2,Trắng,2026-12-10
+carpla,F8XTS,https://carpla.vn/xe/honda-cr-v-2020-f8xts,"HONDA CR-V 2020 - 22,000KM",Honda,CR-V,2020,845000000,22000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,7,,Đỏ,2026-12-10
+carpla,F8U1Q,https://carpla.vn/xe/ford-everest-titanium-4x4-2022-f8u1q,FORD EVEREST TITANIUM 4X4 2022 - 93.50KM,Ford,Everest,2022,1239000000,93500,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Nâu,2026-12-10
+carpla,F8UOY,https://carpla.vn/xe/vinfast-lux-a20-premium-2021-f8uoy,VINFAST LUX A2.0 PREMIUM 2021 - ODO 45.500KM,Vinfast,Lux A2.0,2021,664000000,45500,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8XV7,https://carpla.vn/xe/toyota-innova-2018-f8xv7,TOYOTA INNOVA 2018 - 176.318KM,Toyota,Innova,2018,495000000,176318,Xăng,Số tự động,Tây Ninh,Việt Nam,MPV,8,,Bạc,2026-12-10
+carpla,F8WEH,https://carpla.vn/xe/nissan-navara-ve-2020-f8weh,NISSAN NAVARA VE 2020,Nissan,Navara,2020,549000000,68000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Xám,2026-12-10
+carpla,F8W92,https://carpla.vn/xe/mercedes-benz-glc-full-2018-f8w92,MERCEDES-BENZ GLC FULL 2018 - 80.000KM,Mercedes-Benz,GLC,2018,799000000,80000,Xăng,Số tự động,Thành phố Hà Nội,Nhập khẩu,SUV,5,,Đỏ,2026-12-10
+carpla,F8XK5,https://carpla.vn/xe/toyota-vios-e-mt-2021-f8xk5,"TOYOTA VIOS E (MT) 2021 - 198,000KM",Toyota,Vios,2021,345000000,198000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8UG1,https://carpla.vn/xe/toyota-innova-e-2016-mt-f8ug1,"TOYOTA INNOVA E 2016 (MT) - 113,000 KM",Toyota,Innova,2016,470000000,120000,Xăng,Số sàn,Cần Thơ,Việt Nam,MPV,8,,Đồng,2026-12-10
+carpla,F8XJ5,https://carpla.vn/xe/mazda-6-20-premium-2019-trang-f8xj5,"MAZDA 6 2.0 PREMIUM 2019 TRẮNG - 100,000KM",Mazda,6,2019,518000000,100000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,2.0,Trắng,2026-12-10
+carpla,F8XC7,https://carpla.vn/xe/mitsubishi-triton-2024-f8xc7,"MITSUBISHI TRITON 2024 - 15,000KM",Mitsubishi,Triton,2024,850000000,15000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,4,,Cam,2026-12-10
+carpla,F8X42,https://carpla.vn/xe/toyota-innova-2022-f8x42,"TOYOTA INNOVA 2022 - 48,180KM",Toyota,Innova,2022,549000000,48180,Xăng,Số sàn,Tây Ninh,Việt Nam,MPV,8,,Đồng,2026-12-10
+carpla,F8XTO,https://carpla.vn/xe/toyota-fortuner-2022-f8xto,TOYOTA FORTUNER 2022 - 150.000KM,Toyota,Fortuner,2022,938000000,150000,Dầu,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Nâu,2026-12-10
+carpla,F8WT3,https://carpla.vn/xe/hyundai-elantra-16-at-dac-biet-2023-f8wt3,Hyundai Elantra 1.6 AT đặc biệt 2023 - ODO: 38.000 km,Hyundai,Elantra,2023,587000000,38000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,1.6,Trắng,2026-12-10
+carpla,F8XSR,https://carpla.vn/xe/toyota-corolla-cross-2022-f8xsr,"TOYOTA COROLLA CROSS 2022 - 74,500KM",Toyota,Corolla Cross,2022,695000000,74500,Xăng,Số tự động,Tây Ninh,Nhập khẩu,SUV,5,,Xám,2026-12-10
+carpla,F8U80,https://carpla.vn/xe/toyota-avanza-premio-15g-at-2023-f8u80,TOYOTA AVANZA PREMIO 1.5G (AT) 2023 - 70.000 KM,Toyota,Avanza,2023,535000000,70000,Xăng,Số tự động,Cần Thơ,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8X3B,https://carpla.vn/xe/ford-ecosport-2024-f8x3b,"FORD ECOSPORT 2024 - 56,000KM",Ford,Ecosport,2024,745000000,56000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Nâu,2026-12-10
+carpla,F8W22,https://carpla.vn/xe/honda-brio-2021-f8w22,HONDA BRIO 2021 - 18.000KM,Honda,Brio,2021,375000000,18000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8XCU,https://carpla.vn/xe/mitsubishi-xpander-2019-f8xcu,"MITSUBISHI XPANDER 2019 - 87,000KM",Mitsubishi,Xpander,2019,440000000,87000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Đen,2026-12-10
+carpla,F8V71,https://carpla.vn/xe/toyota-corolla-cross-18g-2020-f8v71,TOYOTA COROLLA CROSS 1.8G 2020 - 7 VẠN,Toyota,Corolla Cross,2020,620000000,70000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Đỏ,2026-12-10
+carpla,F8XZQ,https://carpla.vn/xe/ford-everest-2019-f8xzq,"FORD EVEREST 2019 - 81,000KM",Ford,Everest,2019,775000000,81000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đỏ,2026-12-10
+carpla,F8T9T,https://carpla.vn/xe/ford-ecosport-titanium-2020-f8t9t,FORD ECOSPORT TITANIUM 2020 - 40.000KM,Ford,Ecosport,2020,450000000,40000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,Hatchback,5,,Đỏ,2026-12-10
+carpla,F8WTR,https://carpla.vn/xe/mitsubishi-outlander-2022-cvt-65000km-f8wtr,MITSUBISHI OUTLANDER 2022 CVT- 65.000KM,Mitsubishi,Outlander,2022,690000000,65000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,7,,Đen,2026-12-10
+carpla,F8XG7,https://carpla.vn/xe/toyota-fortuner-2021-f8xg7,TOYOTA FORTUNER 2021 - 131.900KM,Toyota,Fortuner,2021,869000000,131900,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8XRR,https://carpla.vn/xe/kia-k3-16l-premium-2024-f8xrr,KIA K3 1.6L Premium 2024 - 19.500KM,KIA,K3,2024,605000000,19500,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,1.6,Trắng,2026-12-10
+carpla,F8VH2,https://carpla.vn/xe/everest-20l-titanium-4x4-2018-89000km-f8vh2,EVEREST 2.0L Titanium (4x4)-2018-89.000km,Ford,Everest,2018,860000000,89000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Xám,2026-12-10
+carpla,F8XLU,https://carpla.vn/xe/ford-ranger-2023-f8xlu,"FORD RANGER 2023 - 82,000KM",Ford,Ranger,2023,715000000,82000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Đen,2026-12-10
+carpla,F8WMK,https://carpla.vn/xe/ford-everest-sport-2023-f8wmk,FORD EVEREST SPORT 2023 - 15.800 KM,Ford,Everest,2023,1133000000,15800,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Bạc,2026-12-10
+carpla,F8WVH,https://carpla.vn/xe/mitsubishi-xpander-cross-2023-f8wvh,MITSUBISHI XPANDER CROSS 2023 - 22.000KM,Mitsubishi,Xpander Cross,2023,560000000,22000,Xăng,Số tự động,Lâm Đồng,Nhập khẩu,SUV,7,,Cam,2026-12-10
+carpla,F8WDP,https://carpla.vn/xe/ford-ranger-xls-at-2021-68000km-f8wdp,FORD RANGER XLS AT 2021 68.000KM,Ford,Ranger,2021,585000000,68000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Xanh,2026-12-10
+carpla,F8XZ7,https://carpla.vn/xe/ford-ranger-2022-f8xz7,"FORD RANGER 2022 - 39,000KM",Ford,Ranger,2022,575000000,39000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Đen,2026-12-10
+carpla,F8VFP,https://carpla.vn/xe/toyota-vios-e-mt-2021-f8vfp,TOYOTA VIOS E (MT) 2021 - 45.000 KM,Toyota,Vios,2021,385000000,45000,Xăng,Số sàn,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8UU9,https://carpla.vn/xe/honda-city-rs-2021-32900km-f8uu9,HONDA CITY RS 2021-32.900Km,Honda,City,2021,459000000,32900,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8W9T,https://carpla.vn/xe/mitsubishi-triton-2022-f8w9t,MITSUBISHI TRITON 2022 - TẦM GIÁ 500 TRIỆU,Mitsubishi,Triton,2022,535000000,66300,Dầu,Số tự động,Bình Thuận,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8VHY,https://carpla.vn/xe/ford-ranger-xlt-4x4-2023-f8vhy,FORD RANGER XLT 4X4 2023 - 37.000KM,Ford,Ranger,2023,775000000,37000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Nâu,2026-12-10
+carpla,F8XOY,https://carpla.vn/xe/ford-ranger-2020-f8xoy,"FORD RANGER 2020 - 85,000KM",Ford,Ranger,2020,730000000,85000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đen,2026-12-10
+carpla,F8WD1,https://carpla.vn/xe/mitsubishi-xforce-2024-f8wd1,MITSUBISHI XFORCE  2024 - 9.600KM,Mitsubishi,Xforce,2024,540000000,9600,Xăng,Số tự động,Lâm Đồng,Nhập khẩu,SUV,5,,Trắng,2026-12-10
+carpla,F8UBV,https://carpla.vn/xe/ford-ranger-wt-20l-4x4-2022-f8ubv,FORD RANGER WT 2.0L (4x4) 2022 - 59.000KM,Ford,Ranger,2022,775000000,59000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,2.0,Xám,2026-12-10
+carpla,F8V0F,https://carpla.vn/xe/ford-everest-titanium-4x2-2018-f8v0f,"FORD EVEREST TITANIUM 4X2 2018 - 65,000KM",Ford,Everest,2018,840000000,65000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8X1P,https://carpla.vn/xe/ford-ranger-2023-f8x1p,"FORD RANGER 2023 - 27,000KM",Ford,Ranger,2023,785000000,27000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Xám,2026-12-10
+carpla,F8XNB,https://carpla.vn/xe/mitsubishi-xpander-cross-2023-f8xnb,MITSUBISHI XPANDER CROSS 2023,Mitsubishi,Xpander Cross,2023,585000000,300000,Xăng,Số tự động,Bình Thuận,Nhập khẩu,MPV,7,,Cam,2026-12-10
+carpla,F8V0V,https://carpla.vn/xe/ford-territory-titanium-2023-f8v0v,FORD TERRITORY TITANIUM 2023 - 20.000KM,Ford,Territory,2023,779000000,220000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Đen,2026-12-10
+carpla,F8V4I,https://carpla.vn/xe/mitsubishi-pajero-sport-gls-2023-24d-4x2-trang-odo-26000km-f8v4i,MITSUBISHI PAJERO SPORT GLS 2023 2.4D 4X2 TRẮNG ODO 26000KM,Mitsubishi,Pajero Sport,2023,920000000,26000,Dầu,Số tự động,Nghệ An,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8UF8,https://carpla.vn/xe/toyota-innova-e-2016-mt-f8uf8,TOYOTA INNOVA E 2016 (MT) - 164.000 KM,Toyota,Innova,2016,450000000,164000,Xăng,Số sàn,Cần Thơ,Việt Nam,MPV,8,,Đồng,2026-12-10
+carpla,F8X33,https://carpla.vn/xe/ford-ranger-2024-f8x33,"FORD RANGER 2024 - 15,000KM",Ford,Ranger,2024,635000000,15000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Cam,2026-12-10
+carpla,F8U6A,https://carpla.vn/xe/hyundai-accent-ath-2024-f8u6a,HYUNDAI ACCENT ATH 2024 - ODO 55.000KM,Hyundai,Accent,2024,496000000,55000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Đỏ,2026-12-10
+carpla,F8WLO,https://carpla.vn/xe/vf8-eco-catl-2023-f8wlo,VF8 ECO CATL 2023 - Odo: 68.000km,Vinfast,VF8,2023,730000000,68000,Điện,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Đen,2026-12-10
+carpla,F8WTO,https://carpla.vn/xe/hyundai-accent-14-at-2023-46186-km-f8wto,HYUNDAI ACCENT 1.4 AT 2023- 46.186 KM,Hyundai,Accent,2023,445000000,46186,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,Sedan,5,1.4,Trắng,2026-12-10
+carpla,F8WRT,https://carpla.vn/xe/mazda-3-ban-15at-luxury-2020-f8wrt,Mazda 3 bản 1.5AT luxury 2020,Mazda,3,2020,539000000,38000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,Sedan,5,,Xanh,2026-12-10
+carpla,F8W91,https://carpla.vn/xe/volkswagen-t-cross-luxury-2023-f8w91,VOLKSWAGEN T-CROSS LUXURY 2023 - 12.000KM,Volkswagen,T-Cross,2023,768000000,12000,Xăng,Số tự động,Thành phố Hà Nội,Nhập khẩu,SUV,5,,Vàng,2026-12-10
+carpla,F8UXY,https://carpla.vn/xe/mitsubishi-xpander-premium-2024-f8uxy,MITSUBISHI XPANDER PREMIUM 2024 - ODO 3.000 KM,Mitsubishi,Xpander,2024,599000000,3000,Xăng,Số tự động,Đà Nẵng,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8XIH,https://carpla.vn/xe/ford-ranger-20l-at-2023-f8xih,FORD RANGER 2.0L AT 2023 - 65.000KM,Ford,Ranger,2023,625000000,65000,Dầu,Số tự động,Cần Thơ,Việt Nam,Pickup,5,2.0,Đỏ,2026-12-10
+carpla,F8XRV,https://carpla.vn/xe/toyota-vios-2021-f8xrv,"TOYOTA VIOS 2021 - 98,000KM",Toyota,Vios,2021,420000000,98000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Nâu,2026-12-10
+carpla,F8XF0,https://carpla.vn/xe/ford-ranger-2022-f8xf0,FORD RANGER 2022 - 70.900KM,Ford,Ranger,2022,628000000,70900,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Xanh,2026-12-10
+carpla,F8VSV,https://carpla.vn/xe/everest-20l-sport-2021-85000km-f8vsv,EVEREST 2.0L SPORT 2021 85.000KM,Ford,Everest,2021,865000000,85000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Xám,2026-12-10
+carpla,F8UXM,https://carpla.vn/xe/everest-20l-titanium-4x2-2022-f8uxm,EVEREST 2.0L TITANIUM (4x2) 2022 - 25.000KM,Ford,Everest,2022,1190000000,25000,Dầu,Số tự động,Tây Ninh,Nhập khẩu,SUV,7,2.0,Đỏ,2026-12-10
+carpla,F8XYP,https://carpla.vn/xe/toyota-raize-2024-f8xyp,TOYOTA RAIZE 2024 - 30.119KM,Toyota,Raize,2024,495000000,30119,Xăng,Số tự động,Tây Ninh,Nhập khẩu,SUV,5,,Đỏ,2026-12-10
+carpla,F8WHI,https://carpla.vn/xe/kia-k3-premium-2022-d-f8whi,"KIA K3 PREMIUM 2022 ĐỎ - 32,000KM",KIA,K3,2022,555000000,32000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Đỏ,2026-12-10
+carpla,F8V2V,https://carpla.vn/xe/everest-sport-20l-2021-31000km-f8v2v,EVEREST SPORT 2.0l 2021 31.000km,Ford,Ranger,2021,895000000,31000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,2.0,Trắng,2026-12-10
+carpla,F8W3J,https://carpla.vn/xe/toyota-avanza-2022-f8w3j,"TOYOTA AVANZA 2022 - 69,048KM",Toyota,Avanza,2022,425000000,69048,Xăng,Số sàn,Tây Ninh,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8VPT,https://carpla.vn/xe/ranger-wt-20l-4x4-2019-59000km-f8vpt,RANGER WT 2.0L (4x4)-2019-59.000km,Ford,Ranger,2019,665000000,59000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,2.0,Cam,2026-12-10
+carpla,F8UO8,https://carpla.vn/xe/vinfast-fadil-base-14l-2020-f8uo8,VINFAST FADIL BASE 1.4L 2020 - 38.000KM,Vinfast,Fadil,2020,299000000,38000,Xăng,Số tự động,Hà Nội,Việt Nam,Hatchback,5,1.4,Xanh,2026-12-10
+carpla,F8U85,https://carpla.vn/xe/mitsubishi-xpander-at-2020-f8u85,MITSUBISHI XPANDER AT 2020 - 71.500KM,Mitsubishi,Xpander,2020,499000000,71500,Xăng,Số tự động,Bình Thuận,Nhập khẩu,MPV,7,,Bạc,2026-12-10
+carpla,F8XN1,https://carpla.vn/xe/ford-ranger-2021-f8xn1,"FORD RANGER 2021 - 93,000KM",Ford,Ranger,2021,655000000,93000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Bạc,2026-12-10
+carpla,F8UC6,https://carpla.vn/xe/toyota-vios-g-2023-f8uc6,TOYOTA VIOS G 2023 - 46.800KM,Toyota,Vios,2023,498000000,46800,Xăng,Số tự động,Đà Nẵng,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8VF1,https://carpla.vn/xe/ranger-wt-20l-4x4-2022-30000km-f8vf1,RANGER WT 2.0l (4x4)-2022-30.000km,Ford,Ranger,2022,785000000,30000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,2.0,Cam,2026-12-10
+carpla,F8VV1,https://carpla.vn/xe/mitsubishi-triton-glx-2024-2v-23391km-f8vv1,MITSUBISHI TRITON GLX 2024 2v- 23.391km,Mitsubishi,Triton,2024,620000000000,23391,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Trắng,2026-12-10
+carpla,F8UJF,https://carpla.vn/xe/toyota-corolla-altis-18-hev-2022-f8ujf,TOYOTA COROLLA ALTIS 1.8 HEV 2022 - 48.000KM,Toyota,Corolla Altis,2022,775000000,48000,Hybrid,Số tự động,Hà Nội,Nhập khẩu,Sedan,5,1.8,Trắng,2026-12-10
+carpla,F8T9L,https://carpla.vn/xe/ford-everest-titanium-4x4-at-2022-f8t9l,FORD EVEREST TITANIUM 4x4 (AT) 2022 - 65.000KM,Ford,Everest,2022,1345000000,65000,Dầu,Tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đỏ,2026-12-10
+carpla,F8X0I,https://carpla.vn/xe/ford-everest-2020-f8x0i,"FORD EVEREST 2020 - 81,000KM",Ford,Everest,2020,805000000,81000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8UEO,https://carpla.vn/xe/ford-everest-sport-2021-f8ueo,FORD EVEREST SPORT 2021 - 39.000KM,Ford,Everest,2023,890000000,39000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8V31,https://carpla.vn/xe/toyota-wigo-12g-mt-2019-f8v31,TOYOTA WIGO 1.2G (MT) 2019 - 112.000 Km,Toyota,Wigo,2019,268000000,112000,Xăng,Số sàn,Cần Thơ,Nhập khẩu,Sedan,5,,Trắng,2026-12-10
+carpla,F8XA4,https://carpla.vn/xe/mitsubishi-xpander-2023-f8xa4,"MITSUBISHI XPANDER 2023 - 59,112KM",Mitsubishi,Xpander,2023,476000000,59112,Xăng,Số sàn,Bình Thuận,Việt Nam,MPV,7,,Trắng,2026-12-10
+carpla,F8V77,https://carpla.vn/xe/mitsubishi-xpander-cross-2024-trang-f8v77,MITSUBISHI XPANDER CROSS 2024 TRẮNG - 10000 KM,Mitsubishi,Xpander,2024,540000000,10000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8XJ4,https://carpla.vn/xe/honda-hr-v-g-2022-trang-f8xj4,"HONDA HR-V G 2022 TRẮNG - 64,000KM",Honda,HR-V,2022,615000000,64000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,5,,Trắng,2026-12-10
+carpla,F8XBQ,https://carpla.vn/xe/hyundai-santa-fe-premium-22dhtrac-2020-f8xbq,HYUNDAI SANTA FE PREMIUM 2.2DHTRAC 2020 - 78.000KM,Hyundai,Santa Fe,2020,860000000,78000,Dầu,Số tự động,Thành phố Hà Nội,Việt Nam,SUV,7,,Trắng,2026-12-10
+carpla,F8UAJ,https://carpla.vn/xe/mitsubishi-xpander-mt-2023-f8uaj,MITSUBISHI XPANDER (MT) 2023 - 27.000KM,Mitsubishi,Xpander,2023,475000000,27000,Xăng,Số sàn,Long An,Nhập khẩu,MPV,7,,Đen,2026-12-10
+carpla,F8UH2,https://carpla.vn/xe/hyundai-elantra-gls-20at-2019-f8uh2,HYUNDAI ELANTRA GLS 2.0AT 2019 - Odo 35.000km,Hyundai,Elantra,2019,486000000,35000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8V0U,https://carpla.vn/xe/hyundai-tucson-dac-biet-2023-trang-f8v0u,HYUNDAI TUCSON ĐẶC BIỆT 2023 TRẮNG - 29.000 KM,Hyundai,Tucson,2023,825000000,29000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,5,,Trắng,2026-12-10
+carpla,F8WJB,https://carpla.vn/xe/honda-city-15-cvt-2020-35xxx-km-f8wjb,HONDA CITY 1.5 CVT 2020 -35.xxx Km,Honda,City,2020,399000000,35,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,1.5,Xanh,2026-12-10
+carpla,F8W55,https://carpla.vn/xe/mitsubishi-xpander-2024-f8w55,MITSUBISHI XPANDER 2024 - 86.000KM,Mitsubishi,Xpander,2024,580000000,86000,Xăng,Số tự động,Quảng Nam,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8VEG,https://carpla.vn/xe/ford-ranger-xlt-4x4-nextgen-2022-f8veg,FORD RANGER XLT 4X4 NEXTGEN 2022 - 35.000KM,Ford,Ranger,2022,755000000,35000,Dầu,Số tự động,Hồ Chí Minh,Việt Nam,Pickup,5,,Xám,2026-12-10
+carpla,F8XZO,https://carpla.vn/xe/toyota-corolla-cross-2024-f8xzo,"TOYOTA COROLLA CROSS 2024 - 28,300KM",Toyota,Corolla Cross,2024,760000000,28300,Xăng,Số tự động,Tây Ninh,Nhập khẩu,SUV,5,,Đen,2026-12-10
+carpla,F8V0N,https://carpla.vn/xe/ford-ranger-xls-at-4x2-nhap-thai-2019-f8v0n,FORD RANGER XLS AT 4X2 NHẬP THÁI 2019 - 98.000KM,Ford,Ranger,2019,539000000,98000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,Pickup,5,,Đồng,2026-12-10
+carpla,F8XSL,https://carpla.vn/xe/mazda-3-2023-f8xsl,"MAZDA 3 2023 - 22,000KM",Mazda,3,2023,578000000,22000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,Sedan,5,,Đỏ,2026-12-10
+carpla,F8VAX,https://carpla.vn/xe/hyundai-accent-cao-cap-2024-f8vax,HYUNDAI ACCENT CAO CẤP 2024 - ĐEN,Hyundai,Accent,2024,569000000,100000,Xăng,Số tự động,Kon Tum,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8VCF,https://carpla.vn/xe/mitsubishi-pajero-sport-4x4-2023-f8vcf,MITSUBISHI PAJERO SPORT 4X4 2023 - 28.000km,Mitsubishi,Pajero Sport,2023,1050000000,28000,Dầu,Số tự động,Lâm Đồng,Nhập khẩu,SUV,7,,Trắng,2026-12-10
+carpla,F8X1Z,https://carpla.vn/xe/ford-everest-2024-f8x1z,"FORD EVEREST 2024 - 52,000KM",Ford,Everest,2024,1060000000,52000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đen,2026-12-10
+carpla,F8XHJ,https://carpla.vn/xe/hyundai-stargazer-2024-f8xhj,HYUNDAI STARGAZER 2024 - 26.151KM,Hyundai,Stargazer,2024,509000000,26151,Xăng,Số tự động,Cần Thơ,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8WKS,https://carpla.vn/xe/toyota-rush-15s-at-2021-f8wks,TOYOTA RUSH 1.5S AT 2021 - 29.000KM,Toyota,Rush,2021,520000000,29000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Đỏ,2026-12-10
+carpla,F8XY1,https://carpla.vn/xe/ford-explorer-2019-f8xy1,"FORD EXPLORER 2019 - 55,000KM",Ford,Explorer,2019,1080000000,55000,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Đỏ,2026-12-10
+carpla,F8VYJ,https://carpla.vn/xe/mitsubishi-xpander-at-15l-2020-f8vyj,Mitsubishi XPANDER AT 1.5L 2020 - 60.269 km,Mitsubishi,Xpander,2020,485000000,60269,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,1.5,Nâu,2026-12-10
+carpla,F8UI7,https://carpla.vn/xe/ford-ranger-xl-2022-f8ui7,FORD RANGER XL 2022 - 67.000KM,Ford,Ranger,2022,585000000,67000,Dầu,Số sàn,Bình Thuận,Việt Nam,Pickup,5,,Trắng,2026-12-10
+carpla,F8U6O,https://carpla.vn/xe/toyota-innova-e-mt-2019-f8u6o,TOYOTA INNOVA E (MT) 2019 - 228.000 Km,Toyota,Innova,2019,495000000,228000,Xăng,Số sàn,Cần Thơ,Nhập khẩu,MPV,8,,Bạc,2026-12-10
+carpla,F8UB5,https://carpla.vn/xe/mitsubishi-xpander-cross-2022-f8ub5,MITSUBISHI XPANDER CROSS  2022 - 50.000KM,Mitsubishi,Xpander Cross,2022,609000000,50000,Xăng,Số tự động,Bà Rịa - Vũng Tàu,Việt Nam,MPV,7,,Nâu,2026-12-10
+carpla,F8V6D,https://carpla.vn/xe/toyota-innova-20g-2019-f8v6d,TOYOTA INNOVA 2.0G 2019 - 60.800KM,Toyota,Innova,2019,619000000,60800,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,8,,Nâu,2026-12-10
+carpla,F8WBG,https://carpla.vn/xe/toyota-corolla-cross-2022-20000km-f8wbg,TOYOTA COROLLA CROSS 2022-20.000KM,Toyota,Corolla Cross,2022,730000000,20000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Xám,2026-12-10
+carpla,F8UCL,https://carpla.vn/xe/toyota-innova-20g-2021-f8ucl,TOYOTA INNOVA 2.0G 2021 - 46.000KM,Toyota,Innova,2021,695000000,46000,Xăng,Số tự động,Hà Nội,Nhập khẩu,MPV,8,,Bạc,2026-12-10
+carpla,F8XQ9,https://carpla.vn/xe/toyota-veloz-cross-2024-f8xq9,TOYOTA VELOZ CROSS 2024 - 60.000KM,Toyota,Veloz Cross,2024,580000000,60000,Xăng,Số tự động,Hà Nội,Nhập khẩu,SUV,7,,Bạc,2026-12-10
+carpla,F8WS1,https://carpla.vn/xe/lux-a-full-2019-di-56-van-f8ws1,"Lux a Full 2019 đi 5,6 vạn",Vinfast,Lux A2.0,2019,545000000,56000,Xăng,Số tự động,Thành phố Hà Nội,Việt Nam,Sedan,5,,Trắng,2026-12-10
+carpla,F8WNZ,https://carpla.vn/xe/ford-everest-titanium-1-cau-2022-48000km-f8wnz,FORD EVEREST TITANIUM 1 CẦU 2022 48.000KM,Ford,Everest,2022,1159000000,48000,Dầu,Số tự động,Hồ Chí Minh,Nhập khẩu,SUV,7,,Cam,2026-12-10
+carpla,F8VXE,https://carpla.vn/xe/mitsubishi-xpander-premium-2023-f8vxe,Mitsubishi Xpander Premium 2023 - 75308 km,Mitsubishi,Xpander,2023,560000000,75308,Xăng,Số tự động,Hồ Chí Minh,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8WPA,https://carpla.vn/xe/toyota-vios-g-2018-mau-d-f8wpa,TOYOTA VIOS G 2018 -MÀU ĐỎ,Toyota,Vios,2023,475000000,30000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Đỏ,2026-12-10
+carpla,F8V3E,https://carpla.vn/xe/mazda-cx-5-premium-2023-d-f8v3e,MAZDA CX-5 PREMIUM 2023 ĐỎ - 32.000 KM,Mazda,CX-5,2023,765000000,32000,Xăng,Số tự động,Hà Nội,Việt Nam,SUV,5,,Đỏ,2026-12-10
+carpla,F8T55,https://carpla.vn/xe/kia-carens-luxury-2023-f8t55,KIA CARENS LUXURY 2023 - 24.000KM,KIA,Carens,2023,649000000,24000,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,MPV,7,,Đỏ,2026-12-10
+carpla,F8UEL,https://carpla.vn/xe/toyota-vios-g-2024-f8uel,TOYOTA VIOS G 2024 - 6.000KM,Toyota,Vios,2024,520000000,6000,Xăng,Số tự động,Hà Nội,Việt Nam,Sedan,5,,Đen,2026-12-10
+carpla,F8W54,https://carpla.vn/xe/mitsubishi-xpander-2023-f8w54,MITSUBISHI XPANDER 2023 - 21.000KM,Mitsubishi,Xpander,2023,560000000,21000,Xăng,Số tự động,Quảng Nam,Nhập khẩu,MPV,7,,Trắng,2026-12-10
+carpla,F8VSE,https://carpla.vn/xe/ford-territory-titanium-x-2023-15500km-f8vse,FORD TERRITORY TITANIUM X 2023 -15.500KM,Ford,Territory,2023,845000000,15500,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,SUV,5,,Trắng,2026-12-10
+carpla,F8V2A,https://carpla.vn/xe/xpander-mt-2023-f8v2a,XPANDER MT 2023 - ODO 46.000 KM,Mitsubishi,Xpander,2023,465000000,44000,Xăng,Số sàn,Đà Nẵng,Việt Nam,MPV,7,,Bạc,2026-12-10
+carpla,F8VZP,https://carpla.vn/xe/toyota-raize-10-cvt-2024-f8vzp,TOYOTA RAIZE 1.0 CVT 2024 - 2700 KM,Toyota,Raize,2024,520000000,2700,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,1.0,Đỏ,2026-12-10
+carpla,F8UJB,https://carpla.vn/xe/ford-ranger-wildtrak-4x4-at-2021-f8ujb,FORD RANGER WILDTRAK 4X4 AT 2021 - 80.000KM,Ford,Ranger,2021,710000000,80000,Dầu,Số tự động,Hải Dương,Việt Nam,Pickup,5,,Xám,2026-12-10
+carpla,F8VFY,https://carpla.vn/xe/territory-titanium-x-2023-9800km-f8vfy,TERRITORY TITANIUM X-2023-9.800KM,Ford,Territory,2023,860000000,9800,Xăng,Số tự động,Hồ Chí Minh,Việt Nam,CUV,5,,Đỏ,2026-12-10
+carpla,F8VN8,https://carpla.vn/xe/toyota-yaris-cross-2024-f8vn8,TOYOTA YARIS CROSS 2024 - 7000 KM,Toyota,Yaris Cross,2024,670000000,7000,Xăng,Số tự động,Hà Nội,Nhập khẩu,CUV,5,,Trắng,2026-12-10
+carpla,F8XK1,https://carpla.vn/xe/toyota-vios-g-cvt-2021-f8xk1,"TOYOTA VIOS G (CVT) 2021 - 27,000KM",Toyota,Vios,2021,465000000,27000,Xăng,Số tự động,Cần Thơ,Việt Nam,Sedan,5,,Đen,2026-12-10
