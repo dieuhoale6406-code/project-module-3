@@ -1,4 +1,4 @@
-"""Kiểm tra luồng gửi form qua Streamlit: giá dự đoán, khoảng giá, biểu đồ top features và xử lý lỗi."""
+"""Kiểm tra luồng gửi form qua Streamlit: giá dự đoán, khoảng giá, biểu đồ SHAP và xử lý lỗi."""
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -52,7 +52,10 @@ def test_predict_displays_price_interval_and_chart(monkeypatch):
         },
         "top_features": [
             {"feature": "car_age", "contribution": -0.15},
-            {"feature": "brand", "contribution": 0.09},
+            {"feature": "model", "contribution": 0.12},
+            {"feature": "km", "contribution": -0.08},
+            {"feature": "origin", "contribution": 0.06},
+            {"feature": "city", "contribution": 0.03},
         ],
     }
     monkeypatch.setattr(requests, "post", Mock(return_value=prediction))
@@ -60,8 +63,7 @@ def test_predict_displays_price_interval_and_chart(monkeypatch):
     page.button[0].click().run()
     assert not page.exception
     assert page.metric[0].value == "450 triệu VND"
-    assert page.metric[1].value == "405 – 495 triệu VND"
-    assert any("±10.0%" in c.value for c in page.caption)
+    assert any("405 – 495 triệu" in m.value and "±10.0%" in m.value for m in page.markdown)
 
 
 def test_predict_shows_info_when_top_features_empty(monkeypatch):
@@ -82,5 +84,5 @@ def test_predict_shows_info_when_top_features_empty(monkeypatch):
     page.button[0].click().run()
     assert not page.exception
     assert page.metric[0].value == "520 triệu VND"
-    assert page.metric[1].value == "442 – 598 triệu VND"
+    assert any("442 – 598 triệu" in m.value for m in page.markdown)
     assert page.info
