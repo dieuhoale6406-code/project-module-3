@@ -1,4 +1,4 @@
-"""Kiểm tra luồng gửi form qua Streamlit: giá dự đoán, khoảng giá, biểu đồ SHAP và xử lý lỗi."""
+"""Kiểm tra 3 tab Streamlit: Định giá xe (giá, khoảng giá, SHAP, model_loaded=false), Thị trường và Mô hình."""
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -9,14 +9,14 @@ AppTest = pytest.importorskip("streamlit.testing.v1").AppTest
 APP = Path(__file__).resolve().parents[1] / "frontend" / "app.py"
 
 
-def _mock_health():
+def _mock_health(model_loaded: bool = True):
     health = Mock()
-    health.json.return_value = {"status": "ok", "model_loaded": True}
+    health.json.return_value = {"status": "ok", "model_loaded": model_loaded}
     return health
 
 
 def test_predict_timeout_is_shown_in_form(monkeypatch):
-    monkeypatch.setattr(requests, "get", Mock(return_value=_mock_health()))
+    monkeypatch.setattr(requests, "get", Mock(return_value=_mock_health(True)))
     monkeypatch.setattr(requests, "post", Mock(side_effect=requests.Timeout("timeout")))
     page = AppTest.from_file(str(APP), default_timeout=30).run()
     page.button[0].click().run()
@@ -24,9 +24,22 @@ def test_predict_timeout_is_shown_in_form(monkeypatch):
     assert page.error
 
 
+def test_model_not_loaded_shows_info_instead_of_error(monkeypatch):
+    monkeypatch.setattr(requests, "get", Mock(return_value=_mock_health(False)))
+    post_mock = Mock()
+    monkeypatch.setattr(requests, "post", post_mock)
+    page = AppTest.from_file(str(APP), default_timeout=30).run()
+    page.button[0].click().run()
+    assert not page.exception
+    assert not page.error
+    assert page.info
+    post_mock.assert_not_called()
+
+
 def test_predict_displays_feature_contributions(monkeypatch):
-    monkeypatch.setattr(requests, "get", Mock(return_value=_mock_health()))
+    monkeypatch.setattr(requests, "get", Mock(return_value=_mock_health(True)))
     prediction = Mock()
+    prediction.status_code = 200
     prediction.json.return_value = {
         "prediction": 450_000_000,
         "confidence": None,
@@ -40,8 +53,9 @@ def test_predict_displays_feature_contributions(monkeypatch):
 
 
 def test_predict_displays_price_interval_and_chart(monkeypatch):
-    monkeypatch.setattr(requests, "get", Mock(return_value=_mock_health()))
+    monkeypatch.setattr(requests, "get", Mock(return_value=_mock_health(True)))
     prediction = Mock()
+    prediction.status_code = 200
     prediction.json.return_value = {
         "prediction": 450_000_000,
         "confidence": {
@@ -67,8 +81,9 @@ def test_predict_displays_price_interval_and_chart(monkeypatch):
 
 
 def test_predict_shows_info_when_top_features_empty(monkeypatch):
-    monkeypatch.setattr(requests, "get", Mock(return_value=_mock_health()))
+    monkeypatch.setattr(requests, "get", Mock(return_value=_mock_health(True)))
     prediction = Mock()
+    prediction.status_code = 200
     prediction.json.return_value = {
         "prediction": 520_000_000,
         "confidence": {
