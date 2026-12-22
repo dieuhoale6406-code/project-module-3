@@ -27,6 +27,7 @@ from sklearn.metrics import (
 from sklearn.model_selection import GroupKFold
 
 from src.preprocessing import HIGH_CARD_CAT_COLS, LOW_CARD_CAT_COLS, NUMERIC_COLS
+from src.splitting import check_group_split
 
 N_SPLITS = 5                      # GroupKFold 5 fold, chia theo group_id (tin nghi trùng cùng 1 fold)
 METRICS = ["mape", "mae", "rmse", "r2"]
@@ -36,12 +37,16 @@ FEATURES = {
 }
 
 
-def evaluate(model, X: pd.DataFrame, y: pd.Series, groups: pd.Series, name: str) -> pd.DataFrame:
+def evaluate(model, X: pd.DataFrame, y: pd.Series, groups: pd.Series, name: str,
+             *, save: bool = True, count_negative: bool = False,
+             crawled_at: pd.Series | None = None) -> pd.DataFrame:
     """Chỉ truyền phần train từ split_by_car, giữ nguyên thứ tự và index.
 
     Mô hình học log giá cần trả dự đoán theo VND (TransformedTargetRegressor).
     CSV gồm trung bình và độ lệch chuẩn tổng thể của 5 fold, cùng trọng số.
     MAPE tính theo %, MAE và RMSE theo VND, R² không có đơn vị.
+    Truyền riêng crawled_at nếu pipeline cần tính tuổi xe từ dữ liệu thô.
+    Dùng save=False cho thí nghiệm riêng, count_negative để đếm dự đoán âm ngoài fold.
     """
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
         raise ValueError("name chỉ nhận chữ, số, dấu gạch ngang và gạch dưới.")
@@ -50,6 +55,10 @@ def evaluate(model, X: pd.DataFrame, y: pd.Series, groups: pd.Series, name: str)
     unknown = X.columns.difference(FEATURES)
     if len(unknown):
         raise ValueError(f"Cột không thuộc danh sách đặc trưng đầu vào: {unknown.tolist()}")
+    if crawled_at is not None:
+        if not X.index.equals(crawled_at.index):
+            raise ValueError("crawled_at và X phải có cùng index theo cùng thứ tự.")
+        X = X.assign(crawled_at=crawled_at)
     if y.isna().any() or not np.isfinite(y).all() or (y <= 0).any():
         raise ValueError("price_vnd phải là số dương hữu hạn để tính MAPE.")
 
@@ -58,11 +67,15 @@ def evaluate(model, X: pd.DataFrame, y: pd.Series, groups: pd.Series, name: str)
         raise ValueError(f"Cần ít nhất {N_SPLITS} nhóm và mọi dòng phải có group_id.")
 
     scores = []
+    negative_count = 0
     for train, valid in GroupKFold(n_splits=N_SPLITS).split(X, y, groups):
+        check_group_split(groups, train, valid)
         if len(valid) < 2:
             raise ValueError("Mỗi fold cần ít nhất hai tin để tính R².")
         pipeline = clone(model).fit(X.iloc[train], y.iloc[train])
         predicted = pipeline.predict(X.iloc[valid])
+        if count_negative:
+            negative_count += int(np.count_nonzero(np.asarray(predicted) < 0))
         actual = y.iloc[valid]
         scores.append([
             100 * mean_absolute_percentage_error(actual, predicted),
@@ -75,7 +88,10 @@ def evaluate(model, X: pd.DataFrame, y: pd.Series, groups: pd.Series, name: str)
     for metric, values in zip(METRICS, np.asarray(scores).T):
         row[f"{metric}_mean"] = values.mean()
         row[f"{metric}_std"] = values.std()
+    if count_negative:
+        row["negative_count"] = negative_count
     result = pd.DataFrame([row])
-    CV_DIR.mkdir(parents=True, exist_ok=True)
-    result.to_csv(CV_DIR / f"{name}.csv", index=False)
+    if save:
+        CV_DIR.mkdir(parents=True, exist_ok=True)
+        result.to_csv(CV_DIR / f"{name}.csv", index=False)
     return result

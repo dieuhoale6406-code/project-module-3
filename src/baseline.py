@@ -25,11 +25,8 @@ def baseline_features(frame: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"car_age": age, "km": frame["km"], "brand": frame["brand"]})
 
 
-def run_baselines(frame: pd.DataFrame) -> pd.DataFrame:
-    """Chấm cả hai mô hình trên cùng các nhóm xe, không sử dụng tập test."""
-    train, _ = split_by_car(frame)
-    X = baseline_features(train)
-    y, groups = train["price_vnd"], train["group_id"]
+def build_linear_baseline():
+    """Giữ nguyên mốc tuyến tính ba đặc trưng để đối chiếu các thí nghiệm."""
     numeric = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
     brand = make_pipeline(
         SimpleImputer(strategy="constant", fill_value="unknown"),
@@ -39,9 +36,17 @@ def run_baselines(frame: pd.DataFrame) -> pd.DataFrame:
         ("numeric", numeric, ["car_age", "km"]),
         ("brand", brand, ["brand"]),
     ])
+    return make_pipeline(preprocess, LinearRegression())
+
+
+def run_baselines(frame: pd.DataFrame) -> pd.DataFrame:
+    """Chấm cả hai mô hình trên cùng các nhóm xe, không sử dụng tập test."""
+    train, _ = split_by_car(frame)
+    X = baseline_features(train)
+    y, groups = train["price_vnd"], train["group_id"]
     models = {
         "dummy_median": DummyRegressor(strategy="median"),
-        "linear_regression": make_pipeline(preprocess, LinearRegression()),
+        "linear_regression": build_linear_baseline(),
     }
     return pd.concat(
         [evaluate(model, X, y, groups, name=name) for name, model in models.items()],

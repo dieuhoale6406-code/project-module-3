@@ -17,9 +17,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from data.collection.common import COMMON_FIELDS
-from data.collection.crawl_bonbanh import LEGACY_FIELDS, listing_parts
-
 RAW_DIR = Path("data/raw")
 OUT_PATH = Path("data/processed/cars_merged.csv")
 
@@ -74,6 +71,9 @@ def model_key(model: str | None) -> str | None:
 # ---------------------------------------------------------------- đọc
 def load_raw(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
     """Đọc mọi data/raw/*_raw.csv và nối lại (cột source cho biết tin từ đâu)."""
+    # Backend chỉ dùng chuẩn hóa, không cần cài thư viện của crawler.
+    from data.collection.crawl_bonbanh import LEGACY_FIELDS, listing_parts
+
     files = sorted(Path(raw_dir).glob("*_raw.csv"))
     if not files:
         raise FileNotFoundError(f"Không có file *_raw.csv trong {raw_dir}")
@@ -113,7 +113,7 @@ def _transmission(value) -> str | None:
 
 def _origin(value) -> str | None:
     k = _key(value)
-    if not k or k in {"khac", "dang cap nhat", "khong ro", "-"}:
+    if not k or k in {"khac", "dang cap nhat", "khong ro", "unknown", "n/a", "?", "-"}:
         return None
     if any(s in k for s in ("trong nuoc", "lap rap", "viet nam")):
         return "trong nước"
@@ -147,7 +147,7 @@ def _observed_year(df: pd.DataFrame, current_year: int | None) -> int | pd.Serie
     """Áp dụng quy tắc theo năm thu thập từng tin để chạy lại ổn định qua các năm."""
     if current_year is not None:
         return current_year
-    observed = pd.to_datetime(df.get("crawled_at"), errors="coerce")
+    observed = pd.to_datetime(df.get("crawled_at"), format="mixed", errors="coerce")
     if observed is None or observed.isna().any():
         raise ValueError("Cần crawled_at hợp lệ hoặc chỉ định current_year cho lô dữ liệu cũ.")
     return observed.dt.year
@@ -300,6 +300,8 @@ def build_merged(raw_dir: Path = RAW_DIR, current_year: int | None = None, log: 
     Giữ các bản đăng nghi cùng một xe ở cùng phía khi chia train và test.
     `log` (tuỳ chọn) nhận (tên bước, số dòng theo nguồn) sau mỗi bước.
     """
+    from data.collection.common import COMMON_FIELDS
+
     raw_dir = Path(raw_dir)
     steps = [
         ("load", lambda _: load_raw(raw_dir)),

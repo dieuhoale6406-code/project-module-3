@@ -5,6 +5,7 @@ Sau khi thay best_model.joblib, khởi động lại tiến trình để dùng p
 model_loaded giúp giao diện phân biệt API đang chạy và mô hình đã sẵn sàng.
 Tên trường từ CarInput trở thành tên cột đầu vào của pipeline đã lưu.
 Một request tương ứng với một hàng xe, nên lấy dự đoán đầu tiên theo VND.
+Từ chối dự đoán ngoài miền giá của dữ liệu v1 (50 triệu đến 20 tỷ VND).
 
 Chạy (từ thư mục gốc dự án):  uvicorn backend.main:app --reload --port 8000
 """
@@ -15,6 +16,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 
 from backend.schemas import CarInput, PredictionOutput
+from data.merge_sources import PRICE_MAX, PRICE_MIN
 
 MODEL_PATH = Path(__file__).parent / "model" / "best_model.joblib"
 
@@ -41,5 +43,7 @@ def predict(item: CarInput):
     X = pd.DataFrame([{name: float("nan") if value is None else value
                        for name, value in fields.items()}])
     y = float(MODEL.predict(X)[0])
+    if not PRICE_MIN <= y <= PRICE_MAX:
+        raise HTTPException(status_code=500, detail="Mô hình trả về giá ngoài phạm vi 50 triệu đến 20 tỷ VND.")
     # TODO(nhóm): thay bằng SHAP local explanation (05_Explainability) -> top 5 feature.
     return PredictionOutput(prediction=y, confidence=None, top_features=[])
