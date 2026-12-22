@@ -48,6 +48,22 @@ def test_unknown_origin_is_not_an_import():
     assert car_features(pd.DataFrame([CAR]).assign(origin="unknown")).origin.item() == "unknown"
 
 
+@pytest.mark.parametrize("dtype", ["string", "object"])
+def test_nullable_origin_keeps_missing_values_distinct_from_imports(dtype):
+    origin = pd.Series([pd.NA, None, np.nan, "Nhập khẩu"], dtype=dtype)
+    cars = pd.DataFrame([CAR] * 4).assign(origin=origin)
+    assert car_features(cars).origin.tolist() == ["unknown"] * 3 + ["nhập khẩu"]
+
+
+@pytest.mark.parametrize("column", ["fuel", "transmission", "origin", "body_type"])
+def test_all_missing_nullable_strings_can_be_encoded(column):
+    cars = pd.DataFrame([CAR] * 3)
+    cars[column] = pd.Series([pd.NA, None, np.nan], dtype="string")
+    assert car_features(cars)[column].tolist() == ["unknown"] * 3
+    encoded = build_car_preprocessor().fit_transform(cars)
+    assert np.isfinite(encoded.data).all()
+
+
 def test_guard_rejects_one_car_in_both_partitions():
     with pytest.raises(ValueError, match="group_id"):
         splitting.check_group_split(pd.Series(["a", "b", "a"]), [0, 1], [2])

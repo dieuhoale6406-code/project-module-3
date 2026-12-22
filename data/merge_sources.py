@@ -48,7 +48,7 @@ def _ascii(text: str) -> str:
 
 def _key(value) -> str | None:
     """Khoá so khớp: không dấu, chữ thường, gọn khoảng trắng."""
-    if value is None or (isinstance(value, float) and np.isnan(value)):
+    if pd.isna(value):
         return None
     text = " ".join(_ascii(str(value)).lower().split())
     return text or None

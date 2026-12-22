@@ -29,8 +29,9 @@ def car_features(frame: pd.DataFrame, *, annual_km: bool = False) -> pd.DataFram
         raise ValueError("Năm sản xuất không hợp lệ hoặc vượt quá năm quan sát.")
     out["car_age"] = observed - out.year
     out["model"] = out.model.map(model_key)
+    # Cột toàn giá trị thiếu có thể mang kiểu null của Arrow sau bước map.
+    out[CATEGORIES] = out[CATEGORIES].astype("string").fillna("unknown")
     out.loc[out.fuel == "điện", "engine_l"] = np.nan
-    out[CATEGORIES] = out[CATEGORIES].fillna("unknown")
     columns = ["car_age", *SPECS, *CATEGORIES]
     if annual_km:
         # Xe cùng năm sản xuất được tính như một năm, tránh chia cho 0.
