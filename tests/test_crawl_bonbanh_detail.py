@@ -38,6 +38,18 @@ def test_parse_detail_page_electric_car_has_no_engine_size():
     assert d["origin"] == "Lắp ráp trong nước"
 
 
+def test_posted_at_is_from_the_ad_note_independent_of_production_year():
+    note = '<div class="notes"> Đăng ngày \n 24/12/2026 . Xem 5 lượt </div>'
+    details = parse_detail_page(note + DIESEL)
+    assert details["posted_at"] == "2026-12-24"
+    assert details["year"] == 2025
+
+
+@pytest.mark.parametrize("value", ["Cập nhật ngày 24/12/2026", "Đăng ngày 31/02/2026", "Hôm nay"])
+def test_ignore_update_dates_and_invalid_posted_dates(value):
+    assert "posted_at" not in parse_detail_page(f'<div class="notes">{value}</div>')
+
+
 def test_parse_detail_page_skips_blank_or_unknown_values():
     html = """<div id="mail_parent"><label>Kiểu dáng:</label><span class="inp">-</span></div>
               <div id="mail_parent"><label>Số chỗ ngồi:</label><span class="inp"></span></div>
@@ -95,6 +107,16 @@ def test_crawl_without_detail_does_not_request_detail_pages(tmp_path, monkeypatc
     monkeypatch.setattr(crawl_bonbanh, "polite_get", lambda url, **kw: calls.append(url) or fake(url))
     crawl_bonbanh.crawl(pages=1, out=tmp_path / "x.csv", delay=(0, 0), detail=False)
     assert calls == [crawl_bonbanh.BASE_URL.format(page=1)]
+
+
+@pytest.mark.parametrize("status", [401, 403, 429])
+def test_stop_on_detail_access_denial(tmp_path, monkeypatch, status):
+    def fake(url, **kwargs):
+        return _Resp(LISTING) if "page," in url else _Resp("", status)
+
+    monkeypatch.setattr(crawl_bonbanh, "polite_get", fake)
+    with pytest.raises(requests.HTTPError):
+        crawl_bonbanh.crawl(pages=1, out=tmp_path / "blocked.csv")
 
 
 def test_rerun_skips_detail_requests_for_listings_already_saved(tmp_path, monkeypatch):

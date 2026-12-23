@@ -25,6 +25,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from data.collection.common import append_rows, polite_get
+from data.collection.posted import parse_posted_at
 
 SOURCE = "bonbanh"
 BASE_URL = "https://bonbanh.com/oto-cu-da-qua-su-dung/page,{page}"
@@ -134,9 +135,14 @@ def _parse_engine(value: str) -> dict:
 
 
 def parse_detail_page(html: str) -> dict:
-    """Đọc bảng thông số ở trang chi tiết. Chỉ trả về các ô có giá trị (không có None)."""
+    """Đọc ngày đăng và bảng thông số ở trang chi tiết. Chỉ trả về các ô có giá trị."""
     soup = BeautifulSoup(html, "lxml")
     details: dict = {}
+    for note in soup.select(".notes"):
+        match = re.search(r"\bĐăng ngày\s+(\d{1,2}/\d{1,2}/\d{4})\b", note.get_text(" ", strip=True), re.I)
+        if match and (posted := parse_posted_at(match[1])):
+            details["posted_at"] = posted
+            break
     for row in soup.select("#mail_parent"):
         label_node, value_node = row.select_one("label"), row.select_one(".inp")
         if not (label_node and value_node):
@@ -196,7 +202,7 @@ def _get_listing(url: str, delay: tuple[float, float], attempts: int = 3):
 
 
 def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0), detail: bool = True,
-          target: int | None = None) -> int:
+          target: int | None = None, *, start_page: int = 1) -> int:
     """Cào tối đa `pages` trang danh sách (+ trang chi tiết nếu detail=True).
 
     Ghi nối CSV sau mỗi trang (dừng giữa chừng không mất dữ liệu), bỏ trùng theo listing_id.
@@ -204,11 +210,11 @@ def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0), detail
     (tin được đẩy lên đầu), nên có trang toàn tin đã lấy (+0): bình thường, chạy tiếp.
     Trả về số dòng mới đã ghi.
     """
-    if pages < 1:
-        raise ValueError("--pages phải là số nguyên dương")
+    if pages < 1 or start_page < 1:
+        raise ValueError("--pages và --start-page phải là số nguyên dương")
     known = _existing_ids(out)
     total = 0
-    for page in range(1, pages + 1):
+    for page in range(start_page, start_page + pages):
         resp = _get_listing(BASE_URL.format(page=page), delay)
         if resp is None:
             print(f"dừng ở trang {page}: không tải được sau nhiều lần thử; dữ liệu đã ghi vẫn giữ.")
@@ -221,6 +227,12 @@ def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0), detail
             for i, row in enumerate(new_rows):
                 try:
                     d = polite_get(row["url"], delay=delay)
+                except requests.RequestException as exc:
+                    print(f"  bỏ qua trang chi tiết {row['listing_id']}: {exc}")
+                    continue
+                if d.status_code in (401, 403, 429):
+                    d.raise_for_status()
+                try:
                     d.raise_for_status()
                     new_rows[i] = merge_detail(row, parse_detail_page(d.text))
                 except requests.RequestException as exc:
@@ -234,11 +246,17 @@ def crawl(pages: int, out: Path, delay: tuple[float, float] = (1.5, 3.0), detail
     return total
 
 
-if __name__ == "__main__":
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--pages", type=int, default=5, help="Số trang danh sách tối đa")
+    ap.add_argument("--start-page", type=int, default=1, help="Trang đầu trong lượt chạy này")
     ap.add_argument("--target", type=int, default=None, help="Dừng khi đã ghi mới đủ số dòng này")
-    ap.add_argument("--out", type=Path, default=Path("data/raw/bonbanh_raw.csv"))
+    ap.add_argument("--out", type=Path, default=Path("data/v2/raw/bonbanh_raw.csv"))
     ap.add_argument("--no-detail", action="store_true", help="Chỉ cào trang danh sách (nhanh hơn ~20 lần)")
-    args = ap.parse_args()
-    crawl(args.pages, args.out, detail=not args.no_detail, target=args.target)
+    args = ap.parse_args(argv)
+    crawl(args.pages, args.out, detail=not args.no_detail, target=args.target,
+          start_page=args.start_page)
+
+
+if __name__ == "__main__":
+    main()

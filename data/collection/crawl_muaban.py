@@ -5,12 +5,13 @@ Ghi chú nguồn:
     -> vào trang chi tiết (parse_detail_page) để lấy hãng, dòng xe, năm, số km, hộp số,
     nhiên liệu, kiểu dáng, số chỗ, xuất xứ. Muaban KHÔNG có màu, dung tích động cơ: để trống.
     Tỉnh/thành lấy từ locations_display (fallback từ location).
+    posted_at là ngày công bố publish_at, có thể thay đổi khi tin được đăng lại.
 
 KHÔNG lưu tên/số điện thoại/địa chỉ người bán.
 Viết test parser trước (lưu HTML mẫu vào tests/fixtures/muaban_listing_sample.html).
 
 Chạy (từ thư mục gốc dự án):
-    python -m data.collection.crawl_muaban --pages 50 --out data/raw/muaban_raw.csv
+    python -m data.collection.crawl_muaban --pages 50 --out data/v2/raw/muaban_raw.csv
 """
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from data.collection.common import append_rows, polite_get
+from data.collection.posted import parse_posted_at
 
 SOURCE = "muaban"
 BASE_URL = "https://muaban.net"
@@ -143,6 +145,7 @@ def parse_listing_page(html: str) -> list[dict]:
             "title": str(title).strip(),
             "price_vnd": int(price) if isinstance(price, (int, float)) and price > 0 else None,
             "city": _extract_city(item),
+            "posted_at": parse_posted_at(item.get("publish_at")),
         })
     return rows
 
@@ -150,13 +153,12 @@ def parse_listing_page(html: str) -> list[dict]:
 def parse_detail_page(html: str) -> dict:
     """Trích thông số kỹ thuật từ trang chi tiết tin Muaban."""
     data = _extract_next_data(html)
-    params = (
-        data.get("props", {})
-        .get("pageProps", {})
-        .get("classified", {})
-        .get("parameters", [])
-    )
+    classified = data.get("props", {}).get("pageProps", {}).get("classified") or {}
+    params = classified.get("parameters") or []
     result: dict = {}
+    # Giữ ngày từ danh sách nếu chi tiết không có thời điểm công bố hợp lệ.
+    if published := parse_posted_at(classified.get("publish_at")):
+        result["posted_at"] = published
     for param in params:
         label = str(param.get("label") or "").strip()
         field = _PARAM_MAP.get(label)
@@ -175,11 +177,11 @@ def _get_with_retry(
     retry_wait: tuple[float, float] = (5.0, 10.0),
     max_retries: int = 5,
 ) -> requests.Response | None:
-    """Gọi polite_get; nếu rớt mạng hoặc HTTP 429/5xx thì chờ 5–10s và thử lại tối đa `max_retries` lần."""
+    """Chỉ thử lại khi rớt mạng hoặc HTTP 5xx. Dừng khi nguồn giới hạn truy cập."""
     for attempt in range(1, max_retries + 1):
         try:
             resp = polite_get(url, delay=delay)
-            if resp.status_code == 429 or resp.status_code >= 500:
+            if resp.status_code >= 500:
                 if attempt >= max_retries:
                     print(f"[bỏ qua] HTTP {resp.status_code} tại {url} sau {max_retries} lần thử.")
                     return resp
@@ -203,8 +205,11 @@ def crawl(
     out: Path,
     delay: tuple[float, float] = (1.5, 3.0),
     target: int | None = None,
+    *, start_page: int = 1,
 ) -> int:
     """Cào `pages` trang danh sách và vào trang chi tiết cho tin mới, ghi nối vào CSV."""
+    if pages < 1 or start_page < 1:
+        raise ValueError("--pages và --start-page phải là số nguyên dương")
     seen: set[str] = set()
     existing_rows = 0
     if out.exists():
@@ -219,7 +224,7 @@ def crawl(
         return 0
 
     total = 0
-    for page in range(1, pages + 1):
+    for page in range(start_page, start_page + pages):
         resp = _get_with_retry(START_URL.format(page=page), delay=delay)
         if resp is None or resp.status_code != 200:
             code = resp.status_code if resp is not None else "ConnectionError"
@@ -243,6 +248,9 @@ def crawl(
             detail_resp = _get_with_retry(row["url"], delay=delay)
             if detail_resp is None:
                 continue
+            if detail_resp.status_code in (401, 403, 429):
+                print(f"page {page}: HTTP {detail_resp.status_code} tại trang chi tiết, dừng.")
+                return total + append_rows(out, batch)
             if detail_resp.status_code == 200:
                 row.update(parse_detail_page(detail_resp.text))
             seen.add(row["listing_id"])
@@ -264,10 +272,15 @@ def crawl(
     return total
 
 
-if __name__ == "__main__":
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--pages", type=int, default=5)
-    ap.add_argument("--out", type=Path, default=Path("data/raw/muaban_raw.csv"))
+    ap.add_argument("--start-page", type=int, default=1, help="Trang đầu trong lượt chạy này")
+    ap.add_argument("--out", type=Path, default=Path("data/v2/raw/muaban_raw.csv"))
     ap.add_argument("--target", type=int, default=None, help="Dừng khi file CSV đạt đủ số dòng")
-    args = ap.parse_args()
-    crawl(args.pages, args.out, target=args.target)
+    args = ap.parse_args(argv)
+    crawl(args.pages, args.out, target=args.target, start_page=args.start_page)
+
+
+if __name__ == "__main__":
+    main()

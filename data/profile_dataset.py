@@ -1,4 +1,5 @@
-"""Generate the v1 dictionary and quality report from the verified merged CSV."""
+"""Generate a dictionary and quality report from a verified merged CSV."""
+import argparse
 from pathlib import Path
 
 import pandas as pd
@@ -28,6 +29,7 @@ COLUMNS = {
     "drivetrain": ("Chuỗi", "Hệ dẫn động", "FWD", "Mô tả", "Giữ giá trị nguồn cung cấp."),
     "interior_color": ("Chuỗi", "Màu nội thất", "kem", "Mô tả", "Chuyển chữ thường, bỏ dấu."),
     "doors": ("Số nguyên", "Số cửa (cửa)", "4", "Mô tả", "Chuyển sang số, giữ thiếu."),
+    "posted_at": ("Ngày", "Ngày đăng do nguồn công bố", "2026-12-09", "Thời điểm", "Giờ Việt Nam. Bỏ trống nếu thiếu, sai ngày, trước năm sản xuất hoặc sau ngày thu thập."),
     "crawled_at": ("Ngày", "Ngày thu thập", "2026-12-09", "Thời điểm", "Dùng năm quan sát để tính tuổi xe."),
     "new_price_vnd": ("Số", "Giá xe mới (VND)", "Trống", "Dự phòng", "V1 không dùng bảng giá mới. Loại khỏi X."),
     "new_price_level": ("Phân loại", "Cấp ghép giá mới", "none", "Dự phòng", "V1 dùng none. Loại khỏi X."),
@@ -53,6 +55,10 @@ def missing(series):
     return f"{series.isna().mean():.2%}".replace(".", ",")
 
 
+def version(df):
+    return "v2" if "posted_at" in df else "v1"
+
+
 def data_dictionary(df):
     unknown = set(df.columns) - COLUMNS.keys()
     if unknown:
@@ -63,16 +69,49 @@ def data_dictionary(df):
         coverage = ", ".join(sources) or "Không có"
         if col in {"new_price_level", "group_id"}:
             coverage = "Tạo khi gộp"
-        rows.append([f"`{col}`", *COLUMNS[col], missing(df[col]), coverage])
+        *description, rule = COLUMNS[col]
+        if version(df) == "v2":
+            rule = rule.replace("V1", "V2")
+            if col == "crawled_at":
+                rule = "Kiểm tra thời điểm thu thập. Không điền thay ngày đăng."
+        rows.append([f"`{col}`", *description, rule, missing(df[col]), coverage])
     headers = ["Cột", "Kiểu", "Ý nghĩa", "Ví dụ", "Vai trò", "Quy tắc", "Thiếu", "Nguồn có giá trị"]
     return (
         f"# Data dictionary · Ô tô cũ Việt Nam\n\n"
-        f"Mỗi dòng là một tin rao. [CSV v1](processed/cars_merged.csv) có {len(df)} tin và {len(df.columns)} cột. "
+        f"Mỗi dòng là một tin rao. [CSV {version(df)}](processed/cars_merged.csv) có {len(df)} tin và {len(df.columns)} cột. "
         "Các ví dụ nhằm giải thích định dạng. Kiểu dữ liệu mô tả ý nghĩa của cột trong nghiệp vụ.\n\n"
         + table(headers, rows)
         + "\n\nTỷ lệ thiếu tính trên tất cả tin sau làm sạch. Một nguồn được liệt kê khi có ít nhất một giá trị. "
         "Xem [báo cáo chất lượng](data_quality_report.md) để đối chiếu theo nguồn.\n"
     )
+
+
+def _percentiles(values):
+    if not values.notna().any():
+        return "—"
+    return " / ".join(f"{value:.0f}" for value in values.quantile([0.1, 0.5, 0.9]))
+
+
+def _source_coverage(df):
+    coverage, distributions = [], []
+    for source, rows in [*df.groupby("source", sort=True), ("**Tổng**", df)]:
+        models = rows[["brand", "model"]].dropna().copy()
+        models["model"] = models.model.map(merge_sources.model_key)
+        published = rows.posted_at.count()
+        rate = f"{published / len(rows):.2%}".replace(".", ",")
+        coverage.append([source, len(rows), rows.group_id.nunique(), rows.brand.nunique(),
+                         len(models.dropna().drop_duplicates()), published, rate])
+        distributions.append([source, _percentiles(rows.year),
+                              _percentiles(rows.price_vnd / 1e6), _percentiles(rows.km)])
+    return [
+        "## Độ phủ sau lọc và loại trùng",
+        table(["Nguồn", "Tin", "Nhóm xe", "Hãng", "Cặp hãng–dòng", "Có ngày đăng", "Độ phủ"], coverage),
+        "Tổng đếm lại trên toàn bộ dữ liệu vì nhiều nguồn có thể cùng một nhóm xe, hãng hoặc dòng. "
+        "Độ phủ là tỷ lệ tin có ngày đăng hợp lệ trong từng nguồn.",
+        "Các mốc P10 / P50 / P90 dưới đây chỉ dùng để kiểm tra phạm vi mẫu. "
+        "Tính trên giá trị có dữ liệu và làm tròn đến số nguyên. Dấu — chỉ cột thiếu hoàn toàn.",
+        table(["Nguồn", "Năm sản xuất", "Giá rao (triệu VND)", "Số km"], distributions),
+    ]
 
 
 def quality_report(df, log, reasons):
@@ -97,7 +136,7 @@ def quality_report(df, log, reasons):
     group_sizes = df["group_id"].value_counts()
     sections = [
         "# Chất lượng dữ liệu · Ô tô cũ Việt Nam",
-        "## Từ tin thô đến dữ liệu v1",
+        f"## Từ tin thô đến dữ liệu {version(df)}",
         table(["Nguồn", "Tin thô", "Loại khi lọc", "Loại trùng", "Giữ lại"], counts),
         "Mỗi tin bị lọc được tính một lần theo lý do đầu tiên trong mã gộp. "
         "Bước loại trùng tiếp theo chỉ xét cặp `source` và `listing_id`.",
@@ -113,9 +152,10 @@ def quality_report(df, log, reasons):
         "Một tin có thể thiếu nhiều thuộc tính và vẫn được giữ. "
         "Xem [data dictionary](data_dictionary.md) để tra quy tắc cho từng trường.",
         table(["Trường", "Toàn bộ", *sorted(kept)], rates),
+        *(_source_coverage(df) if {"posted_at", "year", "price_vnd", "km", "brand", "model"} <= set(df) else []),
         "## Giới hạn sử dụng",
         "Giá rao có thể khác giá giao dịch. Crawler Carpla chỉ lấy xe đến đời 2024. "
-        "Độ phủ thuộc tính khác nhau theo nguồn. V1 chưa ghép bảng giá mới. "
+        f"Độ phủ thuộc tính khác nhau theo nguồn. {version(df).upper()} chưa ghép bảng giá mới. "
         "Các thống kê này phục vụ kiểm tra dữ liệu. Chỉ dùng tập train để phân tích và chọn mô hình.",
     ]
     return "\n\n".join(sections) + "\n"
@@ -139,4 +179,6 @@ def generate(data_dir: Path):
 
 
 if __name__ == "__main__":
-    generate(Path(__file__).resolve().parent)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parent)
+    generate(parser.parse_args().data_dir)

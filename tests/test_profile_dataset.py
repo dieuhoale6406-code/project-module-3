@@ -29,6 +29,30 @@ def test_profile_uses_source_denominators_and_keeps_empty_columns(sample):
     assert "private example" not in report
 
 
+def test_v2_dictionary_and_report_track_publication_coverage(sample):
+    df = sample.assign(posted_at=["2024-01-01", None, "2024-02-01"])
+    log = [(step, {"total": 3, "bonbanh": 2, "muaban": 1}) for step in ("load", "filter", "dedupe")]
+    assert "CSV v2" in profile.data_dictionary(df)
+    report = profile.quality_report(df, log, {})
+    assert "v2" in report and "V1" not in report
+    assert "| `posted_at` | 33,33% | 50,00% | 0,00% |" in report
+
+
+def test_v2_source_summary_uses_valid_counts_and_independent_groups():
+    df = pd.DataFrame({
+        "source": ["a", "a", "b"], "group_id": ["g", "g", "g"],
+        "brand": ["toyota", "toyota", "ford"], "model": ["vios"] * 3,
+        "posted_at": ["2025-02-01", None, None], "year": [2010, 2010, 2010],
+        "price_vnd": [100e6, 100e6, 100e6], "km": [10000, None, None],
+    })
+    log = [(step, {"total": 3, "a": 2, "b": 1}) for step in ("load", "filter", "dedupe")]
+    report = profile.quality_report(df, log, {})
+    assert "| a | 2 | 1 | 1 | 1 | 1 | 50,00% |" in report
+    assert "| **Tổng** | 3 | 1 | 2 | 2 | 1 | 33,33% |" in report
+    assert "| b | 2010 / 2010 / 2010 | 100 / 100 / 100 | — |" in report
+    assert "P10" in report
+
+
 def test_dictionary_is_exhaustive_without_exposing_raw_text(sample):
     document = profile.data_dictionary(sample)
     rows = [line for line in document.splitlines() if line.startswith("| `")]

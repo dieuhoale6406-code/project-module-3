@@ -23,7 +23,7 @@ REQUIRED_FIELDS = [
 # Cột tùy chọn: nguồn không có thì để trống (NaN), KHÔNG tự đoán.
 OPTIONAL_FIELDS = [
     "city", "origin", "body_type", "seats", "engine_l", "color",
-    "drivetrain", "interior_color", "doors",
+    "drivetrain", "interior_color", "doors", "posted_at",
 ]
 COMMON_FIELDS = REQUIRED_FIELDS + OPTIONAL_FIELDS + ["crawled_at"]
 

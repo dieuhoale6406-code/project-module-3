@@ -226,12 +226,27 @@ def test_build_merged_end_to_end(tmp_path):
     assert [step for step, _ in log] == ["load", "normalize", "filter", "dedupe", "new_price", "group_id"]
 
 
+def test_v2_keeps_cars_with_unreliable_publication_dates(tmp_path):
+    dates = ["2024-03-01", None, "2019-05-01", "2025-05-02", "2024-02-30"]
+    append_rows(tmp_path / "bonbanh_raw.csv", [
+        dict(source="bonbanh", listing_id=str(i), brand="Toyota", model="Vios",
+             title="Toyota Vios", year=2020, price_vnd=450_000_000, km=50000,
+             posted_at=date, crawled_at="2025-05-01")
+        for i, date in enumerate(dates)
+    ])
+    out = ms.build_merged(tmp_path)
+    assert out.columns.tolist() == COMMON_FIELDS + ["new_price_vnd", "new_price_level", "group_id"]
+    assert len(out) == 5
+    assert out.posted_at.dropna().tolist() == ["2024-03-01"]
+
+
 def test_four_source_build_is_reproducible_and_split_preserves_groups():
     raw_dir = Path(__file__).resolve().parents[1] / "data" / "raw"
     raw = ms.load_raw(raw_dir)
     out = ms.build_merged(raw_dir)
     pd.testing.assert_frame_equal(out, ms.build_merged(raw_dir))
-    assert out.columns.tolist() == COMMON_FIELDS + ["new_price_vnd", "new_price_level", "group_id"]
+    v1_fields = [field for field in COMMON_FIELDS if field != "posted_at"]
+    assert out.columns.tolist() == v1_fields + ["new_price_vnd", "new_price_level", "group_id"]
     assert set(out.source) == {"bonbanh", "carpla", "muaban", "otocomvn"}
     assert not out.duplicated(["source", "listing_id"]).any()
     assert out[["group_id", "year", "listing_id", "price_vnd"]].notna().all().all()

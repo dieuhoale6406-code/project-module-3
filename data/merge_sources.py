@@ -184,6 +184,13 @@ def normalize_values(df: pd.DataFrame, current_year: int | None = None) -> pd.Da
         if col in out:
             out[col] = out[col].map(_key)
     out.loc[(out.year < YEAR_MIN) | (out.year > year_now), "year"] = np.nan
+    if "posted_at" in out:
+        posted = pd.to_datetime(out.posted_at, format="%Y-%m-%d", errors="coerce")
+        valid = posted.dt.year.between(out.year, year_now)
+        if "crawled_at" in out:
+            collected = pd.to_datetime(out.crawled_at, format="mixed", errors="coerce")
+            valid &= posted <= collected
+        out["posted_at"] = posted.where(valid).dt.strftime("%Y-%m-%d")
     stale_zero = (out.km == 0) & (out.year < year_now - 1)
     out.loc[stale_zero | (out.km > KM_MAX) | (out.km < 0), "km"] = np.nan
     return out
@@ -319,11 +326,13 @@ def build_merged(raw_dir: Path = RAW_DIR, current_year: int | None = None, log: 
     return df[first + [c for c in df.columns if c not in first]].reset_index(drop=True)
 
 
-if __name__ == "__main__":
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw-dir", type=Path, default=RAW_DIR)
-    ap.add_argument("--out", type=Path, default=OUT_PATH)
-    args = ap.parse_args()
+    ap.add_argument("--out", type=Path)
+    args = ap.parse_args(argv)
+    if args.out is None:
+        args.out = args.raw_dir.parent / "processed" / OUT_PATH.name
     steps: list = []
     merged = build_merged(args.raw_dir, log=steps)
     print(pd.DataFrame({name: counts for name, counts in steps}).fillna(0).astype(int).T.to_string())
@@ -332,3 +341,7 @@ if __name__ == "__main__":
     args.out.parent.mkdir(parents=True, exist_ok=True)
     merged.to_csv(args.out, index=False)
     print(f"{len(merged)} dòng -> {args.out}")
+
+
+if __name__ == "__main__":
+    main()
