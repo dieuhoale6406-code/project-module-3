@@ -134,6 +134,10 @@ def quality_report(df, log, reasons):
         for col in df
     ]
     group_sizes = df["group_id"].value_counts()
+    sample_note = (
+        "Carpla lọc URL có năm 2005–2024. Năm sản xuất ở trang chi tiết có thể khác."
+        if "posted_at" in df else "Crawler Carpla chỉ lấy xe đến đời 2024."
+    )
     sections = [
         "# Chất lượng dữ liệu · Ô tô cũ Việt Nam",
         f"## Từ tin thô đến dữ liệu {version(df)}",
@@ -154,7 +158,7 @@ def quality_report(df, log, reasons):
         table(["Trường", "Toàn bộ", *sorted(kept)], rates),
         *(_source_coverage(df) if {"posted_at", "year", "price_vnd", "km", "brand", "model"} <= set(df) else []),
         "## Giới hạn sử dụng",
-        "Giá rao có thể khác giá giao dịch. Crawler Carpla chỉ lấy xe đến đời 2024. "
+        f"Giá rao có thể khác giá giao dịch. {sample_note} "
         f"Độ phủ thuộc tính khác nhau theo nguồn. {version(df).upper()} chưa ghép bảng giá mới. "
         "Các thống kê này phục vụ kiểm tra dữ liệu. Chỉ dùng tập train để phân tích và chọn mô hình.",
     ]

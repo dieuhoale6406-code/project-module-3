@@ -205,11 +205,14 @@ def crawl(
     out: Path,
     delay: tuple[float, float] = (1.5, 3.0),
     target: int | None = None,
-    *, start_page: int = 1,
+    *, start_page: int = 1, categories: list[str] | None = None,
 ) -> int:
     """Cào `pages` trang danh sách và vào trang chi tiết cho tin mới, ghi nối vào CSV."""
     if pages < 1 or start_page < 1:
         raise ValueError("--pages và --start-page phải là số nguyên dương")
+    active = dict.fromkeys(categories or [""])
+    if categories and any(not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) for slug in active):
+        raise ValueError("Tên mục bán xe không hợp lệ")
     seen: set[str] = set()
     existing_rows = 0
     if out.exists():
@@ -224,8 +227,13 @@ def crawl(
         return 0
 
     total = 0
-    for page in range(start_page, start_page + pages):
-        resp = _get_with_retry(START_URL.format(page=page), delay=delay)
+    # Luân phiên từng trang của các mục công khai, dùng chung tập mã đã tải.
+    queue = ((page, slug) for page in range(start_page, start_page + pages)
+             for slug in list(active))
+    for page, slug in queue:
+        url = (f"{BASE_URL}/o-to/ban-o-to-{slug}?page={page}" if slug
+               else START_URL.format(page=page))
+        resp = _get_with_retry(url, delay=delay)
         if resp is None or resp.status_code != 200:
             code = resp.status_code if resp is not None else "ConnectionError"
             print(f"page {page}: {code}, dừng.")
@@ -236,8 +244,11 @@ def crawl(
                 raise ValueError(
                     f"page {page}: thiếu __NEXT_DATA__ hoặc classified.items (có thể bị chặn hoặc đổi cấu trúc HTML)"
                 )
-            print(f"page {page}: hết dữ liệu, dừng.")
-            break
+            print(f"{url}: hết dữ liệu.")
+            del active[slug]
+            if not active:
+                break
+            continue
 
         batch: list[dict] = []
         for row in listings:
@@ -265,7 +276,7 @@ def crawl(
 
         added = append_rows(out, batch)
         total += added
-        print(f"page {page}: +{added} (tổng mới {total}, tổng file {existing_rows + total})")
+        print(f"{slug} page {page}: +{added} (tổng mới {total}, tổng file {existing_rows + total})")
         if target is not None and existing_rows + total >= target:
             print(f"Đã đạt mục tiêu {target} dòng, dừng.")
             break
@@ -276,10 +287,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--pages", type=int, default=5)
     ap.add_argument("--start-page", type=int, default=1, help="Trang đầu trong lượt chạy này")
+    ap.add_argument("--category", action="append",
+                    help="Hậu tố của liên kết ban-o-to- trên trang, có thể lặp lại để luân phiên các mục")
     ap.add_argument("--out", type=Path, default=Path("data/v2/raw/muaban_raw.csv"))
     ap.add_argument("--target", type=int, default=None, help="Dừng khi file CSV đạt đủ số dòng")
     args = ap.parse_args(argv)
-    crawl(args.pages, args.out, target=args.target, start_page=args.start_page)
+    crawl(args.pages, args.out, target=args.target, start_page=args.start_page,
+          categories=args.category)
 
 
 if __name__ == "__main__":

@@ -34,6 +34,30 @@ def test_start_page_skips_saved_detail_and_preserves_first_record(crawler, tmp_p
         assert len(list(csv.DictReader(f))) == 1 + added
 
 
+def test_muaban_rotates_categories_and_never_downloads_an_ad_twice(tmp_path, monkeypatch):
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(url)
+        return SimpleNamespace(status_code=200, text=url)
+
+    monkeypatch.setattr(mua, "polite_get", get)
+    monkeypatch.setattr(mua, "parse_listing_page", lambda url: [
+        dict(listing_id=key, title="Xe", url="/detail-" + key)
+        for key in ("same", url.split("-")[-1])
+    ])
+    monkeypatch.setattr(mua, "parse_detail_page", lambda html: {})
+    assert mua.crawl(5, tmp_path / "ads.csv", target=4, categories=["bmw", "ford"]) == 4
+    assert calls.count("/detail-same") == 1
+    assert [url for url in calls if "ban-o-to-" in url] == [
+        "https://muaban.net/o-to/ban-o-to-bmw?page=1",
+        "https://muaban.net/o-to/ban-o-to-ford?page=1",
+        "https://muaban.net/o-to/ban-o-to-bmw?page=2",
+    ]
+    with pytest.raises(ValueError):
+        mua.crawl(1, tmp_path / "bad.csv", categories=["../dashboard/"])
+
+
 def test_carpla_does_not_fetch_old_url_or_repeat_sitemap_entry(tmp_path, monkeypatch):
     out = tmp_path / "rows.csv"
     append_rows(out, [dict(source="carpla", listing_id="x", url="old")])

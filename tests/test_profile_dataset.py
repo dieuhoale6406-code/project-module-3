@@ -35,6 +35,7 @@ def test_v2_dictionary_and_report_track_publication_coverage(sample):
     assert "CSV v2" in profile.data_dictionary(df)
     report = profile.quality_report(df, log, {})
     assert "v2" in report and "V1" not in report
+    assert "lọc URL" in report
     assert "| `posted_at` | 33,33% | 50,00% | 0,00% |" in report
 
 
