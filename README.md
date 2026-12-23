@@ -85,14 +85,24 @@ print(len(train_df), len(test_df))  # 2760 694
 |---|---|---|---|
 | 1 | Baseline gồm DummyRegressor (trung vị) và LinearRegression | Diệu Hòa | `results/cv/dummy_median.csv`, `results/cv/linear_regression.csv` |
 | 2 | Ridge Regression | Xuân Vũ | `results/cv/ridge.csv` |
-| 3 | Random Forest | Tuấn Đạt | `results/cv/random_forest.csv` |
+| 3 | Random Forest | Diệu Hòa | `results/cv/random_forest.csv` |
 | 4 | LightGBM | Trường Vũ | `results/cv/lightgbm.csv` |
 
-1. Tạo đặc trưng trong [src/features.py](src/features.py) và tiền xử lý trong [src/preprocessing.py](src/preprocessing.py) để có thể dùng lại khi triển khai. Mỗi người làm notebook riêng trong `notebooks/models/`.
-2. Dùng cùng [hàm evaluate](src/evaluate.py) với GroupKFold 5 fold trên tập train. Ghi trung bình và độ lệch chuẩn của MAPE (%), MAE (VND), RMSE (VND) và R². Mỗi phương pháp ghi một CSV riêng.
-3. [04_Modeling.ipynb](notebooks/04_Modeling.ipynb) tổng hợp điểm, chọn một ứng viên theo MAPE và tinh chỉnh bằng CV. Lưu bảng so sánh và cấu hình đã chọn vào `results/`.
+1. Dùng [bộ xử lý đầu vào hiện có](src/car_inputs.py) trong pipeline của từng ứng viên. Mỗi người làm notebook riêng trong `notebooks/models/`. Khi thống nhất bộ xử lý mới, chạy lại các ứng viên.
+2. Dùng chung [evaluate](src/evaluate.py) trên train theo GroupKFold 5 fold. Giữ nguyên index gốc và tên phương pháp trong bảng. Mỗi lần gọi sẽ lưu cả CSV tổng hợp và `results/cv/folds/<name>.csv`. Đưa cả hai file vào PR.
+3. [04_Modeling.ipynb](notebooks/04_Modeling.ipynb) đối chiếu nhóm, dòng, nhãn và các điểm từng fold. Chỉ xếp hạng ba ứng viên theo MAPE khi đủ cả năm kết quả hợp lệ. Kiểm tra mã tiền xử lý trước khi tinh chỉnh.
 4. Sau khi chốt cấu hình, [src/train.py](src/train.py) huấn luyện lại trên toàn bộ train, đánh giá test đúng một lần và lưu `backend/model/best_model.joblib` cùng `results/test_metrics.json`.
 5. [05_Explainability.ipynb](notebooks/05_Explainability.ipynb) trình bày SHAP toàn cục, giải thích cho ít nhất một xe và phân tích sai số theo nhóm.
+
+### Chạy lại các kết quả hiện có
+
+```powershell
+python -m src.baseline
+python -m src.random_forest
+python -m src.compare_models
+```
+
+Xem [notebook Random Forest](notebooks/models/04_random_forest.ipynb), [bảng so sánh](results/cv_results.csv) và [báo cáo rà leakage và thực nghiệm](report/model_evaluation.md). MAPE theo %, MAE và RMSE theo VND. Chạy lại lệnh so sánh khi có thêm điểm. Nếu chỉ có CSV tổng hợp cũ, chạy lại phương pháp đó bằng `evaluate` để xuất chi tiết từng fold.
 
 ## Rà nhóm xe và thử hồi quy tuyến tính mở rộng
 
@@ -125,12 +135,11 @@ streamlit run frontend/app.py
 
 | Thành viên | Phụ trách | Phần báo cáo |
 |---|---|---|
-| Diệu Hòa | Gộp dữ liệu, data dictionary, kiểm tra chất lượng, GitHub, CV, baseline và review leakage | Experiments & Results, Conclusion & Limitations |
-| Xuân Vũ | Preprocessing, Feature Engineering, Ridge và SHAP | Methodology, giải thích mô hình |
-| Trường Vũ | LightGBM, FastAPI, Streamlit, tích hợp và nộp bài | Introduction, ghép bài |
-| Tuấn Đạt | EDA, Random Forest, tuning, đánh giá test, phân tích sai số và kiểm thử ứng dụng | Related Work, Abstract, phân tích sai số |
+| Diệu Hòa | Dữ liệu, GitHub, CV, baseline, Random Forest, rà leakage, so sánh, đánh giá cuối và kiểm thử demo | Experiments & Results, Conclusion & Limitations |
+| Xuân Vũ | EDA, tiền xử lý, tạo và chọn đặc trưng, Ridge, SHAP và phân tích sai số | Methodology, giải thích mô hình và sai số |
+| Trường Vũ | LightGBM, tuning, FastAPI, Streamlit, tích hợp và nộp bài | Introduction, Related Work, Abstract, ghép bài |
 
-Xem [Timeline 4 người](https://docs.google.com/spreadsheets/d/1KOt-GQL7wwbte9N_7E7QbzDsAaenU6Obq3YaT94N2VY/edit?gid=26121404#gid=26121404) và [tài liệu đề tài](https://docs.google.com/document/d/1JrJCGz0Vc0IRAeZJh9wCr1WNIojhvUxF4q1pKZg2Pog/edit).
+Xem [Timeline](https://docs.google.com/spreadsheets/d/1KOt-GQL7wwbte9N_7E7QbzDsAaenU6Obq3YaT94N2VY/edit?gid=696013183#gid=696013183) và [tài liệu đề tài](https://docs.google.com/document/d/1JrJCGz0Vc0IRAeZJh9wCr1WNIojhvUxF4q1pKZg2Pog/edit).
 
 | Hạn | Đầu ra |
 |---|---|
