@@ -94,6 +94,24 @@ print(len(train_df), len(test_df))  # 2760 694
 4. Sau khi chốt cấu hình, [src/train.py](src/train.py) huấn luyện lại trên toàn bộ train, đánh giá test đúng một lần và lưu `backend/model/best_model.joblib` cùng `results/test_metrics.json`.
 5. [05_Explainability.ipynb](notebooks/05_Explainability.ipynb) trình bày SHAP toàn cục, giải thích cho ít nhất một xe và phân tích sai số theo nhóm.
 
+## Rà nhóm xe và thử hồi quy tuyến tính mở rộng
+
+Chạy từ thư mục gốc. Hai lệnh chỉ phân tích phần train của v1 sau khi gọi `split_by_car`.
+
+```powershell
+python -m data.audit_groups --out results/group_review.csv
+python -m src.linear_experiment
+```
+
+- [Rà nhóm](data/audit_groups.py) liệt kê nhóm có thông số mâu thuẫn, nhóm nối bắc cầu vượt ngưỡng ghép trực tiếp và tin đơn thiếu km. Các cờ giúp chọn tin để đối chiếu. Mã giữ nguyên khóa nhóm, không xóa tin hoặc tự nhận diện xe theo giá mới.
+- [Thử nghiệm](src/linear_experiment.py) dùng cùng 5 fold trên 2.760 tin train. [Bảng kết quả](results/linear_experiment.csv) tách riêng khỏi hai mốc gốc trong `results/cv`. MAPE dùng %, MAE và RMSE dùng VND. `negative_count` đếm giá âm trên các phần validation, mỗi tin được đếm một lần.
+- [Bộ xử lý](src/car_inputs.py) nhận tên cột như `CarInput`. Khi học từ CSV, truyền thêm `crawled_at` để tính tuổi theo năm thu thập. Khi người dùng gửi xe qua API, tính tuổi theo năm hiện tại. Tuổi theo đời xe và km/năm chỉ là xấp xỉ. Không dùng giá xe mới, giá rao, URL hay mã nhóm làm biến đầu vào.
+- Dùng `make_pipeline(build_car_preprocessor(), estimator)` để thử cùng cách biến đổi với mô hình khác. Khi gọi `evaluate`, truyền bảng thông số thô `train[CAR_COLUMNS]` và tham số riêng `crawled_at=train["crawled_at"]`. Giữ `group_id` bên ngoài bảng đặc trưng. Tên dòng xe được chuẩn hóa trước khi mã hóa. Median, cờ thiếu và các bộ mã hóa nằm trong pipeline từng fold.
+
+Học log giá cùng thông số bổ sung giảm MAPE từ 56,76% xuống 17,22% trong CV. Thêm km/năm cho MAPE 17,12% nhưng làm RMSE tăng từ 516,27 lên 543,90 triệu đồng. Đây là kết quả thử nghiệm trên train, chưa chốt mô hình. CV tính đủ mọi dự đoán, kể cả giá bất hợp lý. API từ chối giá ngoài phạm vi lọc của v1 (50 triệu đến 20 tỷ đồng). Lệnh thử nghiệm không tạo `best_model.joblib`.
+
+Khi báo cáo, ghi nhận tập test v1 đã từng được chấm thăm dò trong bước chọn đặc trưng. Chỉ dùng CV trên train để chọn và tinh chỉnh. Muốn đánh giá trên dữ liệu hoàn toàn chưa xem, cần một lô tin mới, độc lập theo nhóm xe, sau khi khóa cấu hình.
+
 ## Ứng dụng
 
 Sau khi có pipeline đã lưu, chạy hai lệnh dưới đây trong hai terminal riêng từ thư mục gốc. Backend phải import được các hàm tạo đặc trưng trong `src/` khi nạp mô hình. Kiểm tra `/health` trước khi gọi `/predict`.
