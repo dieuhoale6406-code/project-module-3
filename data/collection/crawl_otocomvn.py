@@ -7,6 +7,7 @@ Chạy từ thư mục gốc dự án:
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import random
 import re
@@ -18,11 +19,13 @@ from bs4 import BeautifulSoup
 from requests import RequestException
 
 from data.collection.common import append_rows, polite_get
+from data.collection.posted import parse_posted_at
 
 SOURCE = "otocomvn"
 BASE_URL = "https://oto.com.vn/mua-ban-xe"
 START_URL = BASE_URL + "/p{page}"
 LOG = logging.getLogger(__name__)
+AD_TYPES = ("Car", "Vehicle", "Product", "Offer", "ClassifiedAd")
 
 
 def _number(text: str | None) -> int | None:
@@ -95,6 +98,45 @@ def extract_engine_l(title: str) -> float | None:
     return float(match.group(1).replace(",", ".")) if match else None
 
 
+def _publication_day(node, *, detail: bool = False) -> str | None:
+    """Chỉ lấy ngày công bố rõ ràng của tin. Không dùng ngày ảnh hay ngày cập nhật."""
+    if day := parse_posted_at(node.get("data-posted-at")):
+        return day
+    for tag in node.select(
+        '[data-posted-at], time[pubdate], meta[property="article:published_time"], '
+        '[itemprop="datePosted"], [itemprop="datePublished"]'
+    ):
+        if detail and tag.find_parent(class_="item-car"):
+            continue  # tin khác được gợi ý trên trang chi tiết
+        scope = tag.find_parent(attrs={"itemtype": True})
+        if scope and scope["itemtype"].rstrip("/").rsplit("/", 1)[-1] not in AD_TYPES:
+            continue
+        raw = tag.get("data-posted-at") or tag.get("datetime") or tag.get("content")
+        if day := parse_posted_at(raw or tag.get_text(strip=True)):
+            return day
+    if not detail:
+        return None
+
+    # Có thể có nhiều đối tượng JSON-LD. Không duyệt danh sách tin liên quan.
+    days = set()
+    for script in node.select('script[type="application/ld+json"]'):
+        if script.find_parent(class_="item-car"):
+            continue
+        try:
+            data = json.loads(script.string or "")
+        except ValueError:
+            continue
+        items = data.get("@graph", [data]) if isinstance(data, dict) else data
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict) or item.get("@type") not in AD_TYPES:
+                continue
+            if day := parse_posted_at(item.get("datePosted") or item.get("datePublished")):
+                days.add(day)
+    return days.pop() if len(days) == 1 else None
+
+
 def parse_listing_page(html: str) -> list[dict]:
     """Trích các trường có trên thẻ tin rao; chi tiết sẽ bổ sung thuộc tính xe."""
     soup = BeautifulSoup(html, "html.parser")
@@ -117,6 +159,7 @@ def parse_listing_page(html: str) -> list[dict]:
         rows.append({
             "source": SOURCE,
             "listing_id": listing_id,
+            "posted_at": _publication_day(card),
             "url": urljoin(BASE_URL, link.get("href", "")),
             "title": title,
             "brand": brand,
@@ -136,12 +179,17 @@ def parse_detail_page(html: str) -> dict:
     """Đọc thông số trong mục 'Tình trạng xe' của trang chi tiết."""
     soup = BeautifulSoup(html, "html.parser")
     details: dict[str, object] = {}
+    if posted := _publication_day(soup, detail=True):
+        details["posted_at"] = posted
     labels = {
         "Năm SX": "year", "Nhiên liệu": "fuel", "Kiểu dáng": "body_type",
         "Km đã đi": "km", "Hộp số": "transmission", "Xuất xứ": "origin",
         "Tỉnh thành": "city",
+        "Ngày đăng": "posted_at", "Ngày đăng tin": "posted_at",
     }
     for item in soup.select(".box-info-detail li"):
+        if item.find_parent(class_="item-car"):
+            continue
         label = item.select_one("label")
         if not label:
             continue
@@ -149,7 +197,10 @@ def parse_detail_page(html: str) -> dict:
         if not key:
             continue
         value = item.get_text(" ", strip=True)[len(label.get_text(" ", strip=True)):].strip()
-        if key == "year":
+        if key == "posted_at":
+            if posted := parse_posted_at(value):
+                details[key] = posted
+        elif key == "year":
             details[key] = _number(value)
         elif key == "km":
             details[key] = _number(value)
@@ -167,7 +218,7 @@ def _get(url: str):
     for attempt in range(3):
         try:
             response = polite_get(url)
-            if response.status_code in (403, 429):
+            if response.status_code in (401, 403, 429):
                 raise PermissionError(f"Oto.com.vn từ chối request (HTTP {response.status_code}); dừng crawler.")
             response.raise_for_status()
             # Server hiện có thể khai báo sai charset ISO-8859-1.
@@ -245,12 +296,16 @@ def crawl(target: int, out: Path, max_pages: int = 200) -> int:
     return total
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pages", type=int, default=100, help="Số trang danh sách tối đa")
-    parser.add_argument("--target", type=int, default=800, help="Số bản ghi mới hợp lệ cần thu thập")
-    parser.add_argument("--out", type=Path, default=Path("data/raw/otocomvn_raw.csv"))
-    args = parser.parse_args()
+    parser.add_argument("--target", type=int, default=800, help="Mục tiêu tổng số tin hợp lệ trong CSV")
+    parser.add_argument("--out", type=Path, default=Path("data/v2/raw/otocomvn_raw.csv"))
+    args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    count = crawl(args.target, args.out, args.pages)
-    LOG.info("Kết thúc: ghi mới %d bản ghi vào %s", count, args.out)
+    crawl(args.target, args.out, args.pages)
+    LOG.info("Kết thúc thu thập vào %s", args.out)
+
+
+if __name__ == "__main__":
+    main()
