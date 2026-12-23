@@ -15,19 +15,34 @@ SPECS = ["km", "engine_l", "seats"]
 CAR_COLUMNS = ["year", *SPECS, *CATEGORIES]
 
 
+def listing_age(frame: pd.DataFrame) -> pd.Series:
+    """V2 chỉ tính tuổi khi xác nhận được ngày đăng. V1 dùng năm thu thập."""
+    collected = pd.to_datetime(frame["crawled_at"], format="mixed")
+    age = collected.dt.year - frame["year"]
+    if age.isna().any() or (age < 0).any():
+        raise ValueError("Kiểm tra crawled_at và year trước khi tính tuổi xe.")
+    if "posted_at" not in frame:
+        return age
+    posted = pd.to_datetime(frame["posted_at"], format="%Y-%m-%d", errors="coerce")
+    years = posted.dt.year - frame["year"]
+    return years.where((posted <= collected) & (years >= 0))
+
+
 def car_features(frame: pd.DataFrame, *, annual_km: bool = False) -> pd.DataFrame:
-    """Tính tuổi ở ngày thu thập. API không có cột crawled_at dùng năm hiện tại."""
+    """Tin rao dùng listing_age. Yêu cầu dự đoán mới qua API dùng năm hiện tại."""
     raw = frame.reindex(columns=CAR_COLUMNS)
     if "crawled_at" in frame:
         raw["crawled_at"] = frame["crawled_at"]
-        observed = pd.to_datetime(raw["crawled_at"], format="mixed").dt.year
         out = normalize_values(raw)
     else:
         observed = date.today().year
         out = normalize_values(raw, current_year=observed)
     if out.year.isna().any():
         raise ValueError("Năm sản xuất không hợp lệ hoặc vượt quá năm quan sát.")
-    out["car_age"] = observed - out.year
+    if "crawled_at" in frame:
+        out["car_age"] = listing_age(frame.assign(year=out.year))
+    else:
+        out["car_age"] = observed - out.year
     out["model"] = out.model.map(model_key)
     # Cột toàn giá trị thiếu có thể mang kiểu null của Arrow sau bước map.
     out[CATEGORIES] = out[CATEGORIES].astype("string").fillna("unknown")
@@ -52,7 +67,7 @@ def build_car_preprocessor(*, annual_km: bool = False):
         numbers.append("km_per_year")
     encode = ColumnTransformer([
         ("numeric", numeric, numbers),
-        ("missing", MissingIndicator(features="all"), SPECS),
+        ("missing", MissingIndicator(features="all"), [*SPECS, "car_age"]),
         ("model", OneHotEncoder(min_frequency=3, handle_unknown="infrequent_if_exist"), ["model"]),
         ("labels", OneHotEncoder(handle_unknown="ignore"), [c for c in CATEGORIES if c != "model"]),
     ], sparse_threshold=1.0)
