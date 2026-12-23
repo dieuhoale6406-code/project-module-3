@@ -1,5 +1,18 @@
 # Pipeline tiền xử lý dữ liệu
 
+Phạm vi của tài liệu là bản xuất CSV thăm dò v1. Khi so sánh các mô hình, bắt đầu từ các dòng xe thô và học các bước tiền xử lý trên phần train của từng fold. Không dùng các CSV đã fit trên toàn bộ train để chia CV tiếp.
+
+## Nơi chỉnh mã
+
+| Việc cần sửa | Mã Python | Notebook chạy thử |
+|---|---|---|
+| Các biến theo km, dung tích và xuất xứ | [add_features](../../src/features.py) | [Tạo biến](feature_engineering.ipynb) |
+| Chia nhóm | [split_by_car](../../src/splitting.py) | Cả hai notebook tiền xử lý |
+| Xem cờ IQR, điền thiếu, mã hóa cho CSV | [inspect_outliers và encode_export_frames](build_processor.py) | [Tiền xử lý thăm dò](preprocessing_for_feature_importance.ipynb) và [xuất CSV](preprocessing.ipynb) |
+| Rừng thăm dò, gom độ quan trọng theo biến và danh sách 16 biến | [rank_features và SELECTED_COLUMNS](../../src/feature_selection.py) | [Xếp hạng trên train](feature_selection.ipynb) |
+
+Thứ tự chạy từ dữ liệu gộp là tạo biến, tiền xử lý thăm dò, xếp hạng trên train, rồi xuất CSV. Danh sách 16 biến được khai báo thủ công. Việc loại dòng theo cờ IQR vẫn nằm ở từng notebook để có thể đối chiếu phương án giữ lại các xe hợp lệ. Các file `random_forest_feature_importance_metrics.*` và `feature_importance_27_attributes.csv` là kết quả cũ, không được cập nhật khi chạy lại quy trình này.
+
 
 ## Luồng xử lý
 

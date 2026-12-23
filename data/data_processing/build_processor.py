@@ -124,3 +124,80 @@ def build_processor(use_standard_scaler: bool = True) -> ColumnTransformer:
 def build_preprocessor(use_standard_scaler: bool = True) -> ColumnTransformer:
     """Tên tương thích với quy ước ``src.preprocessing`` của dự án."""
     return build_processor(use_standard_scaler=use_standard_scaler)
+
+
+def inspect_outliers(train: pd.DataFrame):
+    """Tính ngưỡng IQR trên train. Trả cờ theo index để notebook tự quyết định lọc."""
+    numeric = train.select_dtypes(include="number").drop(columns="is_imported", errors="ignore")
+    if numeric.empty:
+        raise ValueError("Không tìm thấy cột số để kiểm tra IQR.")
+    mask = pd.Series(False, index=train.index)
+    thresholds, details = [], []
+    for col, values in numeric.items():
+        finite = values.replace([np.inf, -np.inf], np.nan).dropna()
+        q1, q3 = finite.quantile([0.25, 0.75])
+        iqr = q3 - q1
+        low, high = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+        extremes = finite[(finite < low) | (finite > high)]
+        bounds = {"Ngưỡng dưới": low, "Ngưỡng trên": high}
+        thresholds.append({"Cột": col, "Q1": q1, "Q3": q3, "IQR": iqr,
+                           **bounds, "Số outlier": len(extremes)})
+        details.extend({"Index dòng": idx, "Cột": col, "Giá trị outlier": value, **bounds}
+                       for idx, value in extremes.items())
+        mask |= values.notna() & ((values < low) | (values > high) | ~np.isfinite(values))
+    return pd.DataFrame(thresholds), mask, details
+
+
+def encode_export_frames(train: pd.DataFrame, other: pd.DataFrame, *, onehot_order=()):
+    """Quy trình xuất CSV thăm dò của hai notebook. Chỉ học thống kê từ train.
+
+    Đầu vào là các cột đặc trưng đã chọn sau chuẩn hóa chữ. Với CV, phải
+    học lại các phép biến đổi trong mỗi fold, không chia tiếp CSV đã mã hóa.
+    """
+    if not train.columns.equals(other.columns) or not train.columns.is_unique:
+        raise ValueError("Cần cùng danh sách cột đầu vào, không trùng tên.")
+    if (DROP_COLUMNS - {"source"}) & set(train):
+        raise ValueError("Cần tách nhãn, nhóm và định danh trước khi mã hóa.")
+    left, right = train.copy(), other.copy()
+    median = [c for c in ["engine_l", "km", "seats", "doors"] if c in left]
+    unknown = [c for c in ["color", "origin", "body_type", "drivetrain"] if c in left]
+    freq = [c for c in ["model", "city"] if c in left]
+    imputer = SimpleImputer(strategy="median", keep_empty_features=True)
+    if median:
+        left[median] = imputer.fit_transform(left[median])
+        right[median] = imputer.transform(right[median])
+    for frame in (left, right):
+        if "is_imported" in frame:
+            frame["is_imported"] = frame["is_imported"].astype("string")
+    text = left.select_dtypes(include=["object", "string", "category"]).columns.tolist()
+    for c in text:
+        for frame in (left, right):
+            frame[c] = frame[c].astype("string").fillna("unknown" if c in unknown else "__missing__")
+    mappings = {}
+    for c in freq:
+        mappings[c] = left[c].value_counts(normalize=True).to_dict()
+        for frame in (left, right):
+            frame[c] = frame[c].map(mappings[c]).fillna(0.0).astype(float)
+    onehot = [c for c in onehot_order if c in text and c not in freq]
+    onehot += [c for c in text if c not in freq and c not in onehot]
+    encoder = OneHotEncoder(handle_unknown="ignore", sparse_output=False)
+    if onehot:
+        encoder.fit(left[onehot])
+    names = encoder.get_feature_names_out(onehot).tolist() if onehot else []
+    numeric = [c for c in left if c not in text and c not in freq]
+
+    def assemble(frame):
+        result = frame[numeric + freq]
+        if onehot:
+            indicators = pd.DataFrame(encoder.transform(frame[onehot]), index=frame.index, columns=names)
+            result = pd.concat([result, indicators], axis=1)
+        if not result.columns.is_unique or result.isna().any().any():
+            raise ValueError("Cột trùng hoặc còn giá trị thiếu sau mã hóa.")
+        return result
+
+    metadata = {
+        "median_imputer": imputer, "median_columns": median, "unknown_columns": unknown,
+        "onehot_encoder": encoder, "onehot_columns": onehot, "onehot_feature_names": names,
+        "frequency_mapping": mappings, "frequency_columns": freq,
+    }
+    return assemble(left), assemble(right), metadata

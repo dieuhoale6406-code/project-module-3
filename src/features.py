@@ -11,8 +11,25 @@ LUXURY_BRANDS = {"mercedes-benz", "bmw", "audi", "lexus", "porsche", "land-rover
 
 
 def add_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Nhận DataFrame thô (cột theo backend/schemas.py), trả về bản sao có thêm:
-    car_age, km_per_year, is_luxury, is_imported. Tuổi xe dựa vào năm quan sát
-    của tin. Giá niêm yết new_price_vnd có thể ghép từ bảng tra độc lập.
-    """
-    raise NotImplementedError("TODO: tạo đặc trưng, xem notebooks/03_Feature_Engineering")
+    """Ba biến thăm dò của notebook, giữ quy tắc cũ để đối chiếu CSV v1."""
+    df = df.copy()
+    km = pd.to_numeric(df['km'], errors='coerce')
+    df['km_category'] = pd.Series(pd.NA, index=df.index, dtype='string')
+    df.loc[km < 20_000, 'km_category'] = 'very low'
+    df.loc[(km >= 20_000) & (km < 50_000), 'km_category'] = 'low'
+    df.loc[(km >= 50_000) & (km < 100_000), 'km_category'] = 'medium'
+    df.loc[(km >= 100_000) & (km <= 150_000), 'km_category'] = 'high'
+    df.loc[km > 150_000, 'km_category'] = 'very high'
+
+    engine_l = pd.to_numeric(df['engine_l'], errors='coerce')
+    df['engine_category'] = pd.Series(pd.NA, index=df.index, dtype='string')
+    df.loc[engine_l < 1.0, 'engine_category'] = 'small'
+    df.loc[(engine_l >= 1.0) & (engine_l < 1.5), 'engine_category'] = 'compact'
+    df.loc[(engine_l >= 1.5) & (engine_l < 2.0), 'engine_category'] = 'medium'
+    df.loc[(engine_l >= 2.0) & (engine_l <= 3.0), 'engine_category'] = 'large'
+    df.loc[engine_l > 3.0, 'engine_category'] = 'very large'
+
+    # Bản v1 gán cả xuất xứ thiếu vào 0. Cần rà lại khi chọn biến.
+    origin_normalized = df['origin'].astype('string').str.strip().str.casefold()
+    df['is_imported'] = origin_normalized.eq('nhập khẩu').fillna(False).astype('int8')
+    return df
