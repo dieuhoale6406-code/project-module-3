@@ -4,6 +4,14 @@ Dự án cuối Module 3 của nhóm DUT AI dự đoán **giá rao bán bằng V
 
 ## Dữ liệu v2
 
+Trên nhánh `local/ml-v2`, xem [báo cáo mô hình và hướng dẫn chạy](results/v2/README.md). Ba lệnh dưới chỉ ghi vào `results/v2/`.
+
+```powershell
+python -m src.leakage_review
+python -m src.compare_models
+python -m src.sample_size
+```
+
 Đợt 24/12/2026 có [6.063 tin hợp lệ](data/v2/processed/cars_merged.csv) trong 5.297 nhóm xe ước tính. Bonbanh, Carpla và Muaban đã thu thập lại. Oto.com.vn bị ngắt kết nối. Có 5.222 tin có ngày đăng hợp lệ. Dữ liệu và điểm v1 vẫn giữ ở đường dẫn cũ.
 
 [Hướng dẫn v2](data/v2/README.md) mô tả đợt thu thập mới, độ phủ ngày đăng và cách tái tạo CSV.
