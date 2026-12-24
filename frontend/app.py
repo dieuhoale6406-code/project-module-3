@@ -1,17 +1,18 @@
 """Streamlit UI: Định giá ô tô cũ (3 tab: Định giá xe, Thị trường, Mô hình).
 
-- Tab 1 (Định giá xe): Form nhập xe -> gọi POST /predict -> hiển thị giá, khoảng giá,
-  và biểu đồ 5 yếu tố ảnh hưởng (SHAP cục bộ).
+- Tab 1 (Định giá xe): Form nhập xe đồng bộ miền hợp lệ với Backend -> gọi POST /predict
+  -> hiển thị giá, khoảng giá tham khảo, cảnh báo dummy model và biểu đồ SHAP cục bộ.
 - Tab 2 (Thị trường): Đọc data/processed/cars_merged.csv (cache với st.cache_data),
-  bộ lọc hãng/năm/tỉnh và 4 biểu đồ EDA.
-- Tab 3 (Mô hình): Đọc results/cv_results.csv, results/before_after.csv,
-  results/test_metrics.json và hình SHAP toàn cục (cache với st.cache_data).
+  bộ lọc hãng/năm/tỉnh và 4 biểu đồ EDA (tuổi xe tính theo năm crawl).
+- Tab 3 (Mô hình): Đọc kết quả thực tế từ results/cv/*.csv (mape_mean, mae_mean, rmse_mean, r2_mean),
+  results/linear_experiment.csv, results/before_after.csv, results/test_metrics.json
+  và giữ chỗ phần SHAP toàn cục để tích hợp sau.
 
 Chạy:  streamlit run frontend/app.py   (Backend chạy trước ở cổng 8000)
 """
 from __future__ import annotations
 
-import datetime
+from datetime import date
 import json
 import os
 from pathlib import Path
@@ -26,8 +27,9 @@ API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MERGED_DATA_PATH = PROJECT_ROOT / "data" / "processed" / "cars_merged.csv"
 RESULTS_DIR = PROJECT_ROOT / "results"
+CV_DIR = RESULTS_DIR / "cv"
+LINEAR_EXP_PATH = RESULTS_DIR / "linear_experiment.csv"
 TEST_METRICS_PATH = RESULTS_DIR / "test_metrics.json"
-CV_RESULTS_PATH = RESULTS_DIR / "cv_results.csv"
 BEFORE_AFTER_PATH = RESULTS_DIR / "before_after.csv"
 
 FB_FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
@@ -46,6 +48,20 @@ FEATURE_LABELS = {
     "seats": "seats (Số chỗ)",
     "city": "city (Tỉnh/thành)",
     "body_type": "body_type (Kiểu dáng)",
+}
+
+FIELD_LABELS_VI = {
+    "brand": "Hãng xe",
+    "model": "Dòng xe",
+    "year": "Năm sản xuất",
+    "km": "Số km đã đi",
+    "origin": "Xuất xứ",
+    "transmission": "Hộp số",
+    "fuel": "Nhiên liệu",
+    "engine_l": "Dung tích (L)",
+    "seats": "Số chỗ",
+    "city": "Tỉnh/thành",
+    "body_type": "Kiểu dáng",
 }
 
 BASE_CSS = f"""
@@ -99,7 +115,7 @@ def format_millions(vnd: float) -> str:
 
 
 def format_interval_line(confidence: dict) -> str:
-    """Tạo dòng khoảng giá tham khảo theo sai số."""
+    """Tạo dòng khoảng giá tham khảo theo nguồn sai số."""
     low_m = float(confidence["low"]) / 1e6
     high_m = float(confidence["high"]) / 1e6
     method = confidence.get("method")
@@ -107,11 +123,104 @@ def format_interval_line(confidence: dict) -> str:
     if method == "quantile":
         detail = "theo quantile model"
     elif isinstance(margin_pct, (int, float)):
-        suffix = "mặc định" if method == "default_mape" else "trên tập test/CV"
-        detail = f"theo sai số ±{margin_pct * 100:.1f}% {suffix}"
+        pct = margin_pct * 100
+        if method in ("demo_default", "default_mape"):
+            detail = f"theo biên độ demo mặc định ±{pct:.1f}%"
+        elif method == "test_mape":
+            detail = f"theo sai số ±{pct:.1f}% trên tập test"
+        else:
+            detail = f"theo sai số ±{pct:.1f}% GroupKFold CV"
     else:
-        detail = "theo sai số trên tập test"
+        detail = "theo sai số đánh giá"
     return f"Khoảng tham khảo: **{low_m:,.0f} – {high_m:,.0f} triệu** ({detail})"
+
+
+def format_api_error(response: requests.Response) -> str:
+    """Chuyển lỗi HTTP (đặc biệt 422 Pydantic validation) sang thông báo tiếng Việt thân thiện."""
+    status = response.status_code
+    try:
+        payload = response.json()
+    except ValueError:
+        return f"Yêu cầu không thành công (mã lỗi {status}). Vui lòng kiểm tra lại thông tin đã nhập."
+
+    detail = payload.get("detail") if isinstance(payload, dict) else None
+    if status == 422 and isinstance(detail, list):
+        messages: list[str] = []
+        for err in detail:
+            if not isinstance(err, dict):
+                continue
+            loc = err.get("loc") or []
+            field_key = str(loc[-1]) if loc else ""
+            field_label = FIELD_LABELS_VI.get(field_key, field_key or "Trường dữ liệu")
+            err_type = str(err.get("type", ""))
+            msg = str(err.get("msg", "")).removeprefix("Value error, ")
+            ctx = err.get("ctx") or {}
+
+            if err_type == "string_too_short":
+                reason = "không được để trống"
+            elif err_type == "greater_than_equal":
+                reason = f"phải từ {ctx.get('ge')} trở lên"
+            elif err_type == "less_than_equal":
+                reason = f"không được vượt quá {ctx.get('le')}"
+            elif "parsing" in err_type:
+                reason = "phải là giá trị số hợp lệ"
+            else:
+                reason = msg or "giá trị không hợp lệ"
+            messages.append(f"**{field_label}**: {reason}")
+        if messages:
+            return "Thông tin xe chưa hợp lệ — " + "; ".join(messages) + "."
+        return "Thông tin xe nhập vào chưa hợp lệ. Vui lòng kiểm tra lại các trường."
+
+    if isinstance(detail, str) and detail.strip():
+        return detail.strip()
+    return f"Không thể xử lý dự đoán (mã lỗi {status}). Vui lòng kiểm tra lại dữ liệu."
+
+
+def compute_age_median_table(df: pd.DataFrame) -> pd.DataFrame:
+    """Tính giá trung vị (triệu VND) theo tuổi xe tại năm thu thập (crawled_at)."""
+    if not {"year", "price_vnd"}.issubset(df.columns):
+        return pd.DataFrame(columns=["car_age", "price_m"])
+    cols = ["year", "price_vnd"] + (["crawled_at"] if "crawled_at" in df.columns else [])
+    age_df = df[cols].copy()
+    age_df["year"] = pd.to_numeric(age_df["year"], errors="coerce")
+    age_df["price_m"] = pd.to_numeric(age_df["price_vnd"], errors="coerce") / 1e6
+    if "crawled_at" in age_df.columns:
+        crawl_years = pd.to_datetime(age_df["crawled_at"], format="mixed", errors="coerce").dt.year
+        age_df["crawl_year"] = crawl_years.fillna(date.today().year)
+    else:
+        age_df["crawl_year"] = date.today().year
+
+    age_df = age_df.dropna(subset=["year", "price_m", "crawl_year"])
+    if age_df.empty:
+        return pd.DataFrame(columns=["car_age", "price_m"])
+    age_df["car_age"] = age_df["crawl_year"].astype(int) - age_df["year"].astype(int)
+    age_df = age_df[age_df["car_age"] >= 0]
+    if age_df.empty:
+        return pd.DataFrame(columns=["car_age", "price_m"])
+    return age_df.groupby("car_age", as_index=False)["price_m"].median()
+
+
+def format_cv_summary_table(df: pd.DataFrame) -> pd.DataFrame:
+    """Định dạng bảng kết quả GroupKFold CV (mape_mean, mae_mean, rmse_mean, r2_mean) dễ đọc."""
+    out = pd.DataFrame()
+    if "name" in df.columns:
+        out["Mô hình"] = df["name"]
+    if "mape_mean" in df.columns:
+        if "mape_std" in df.columns:
+            out["MAPE (%)"] = df.apply(
+                lambda r: f"{r['mape_mean']:.2f} ± {r['mape_std']:.2f}", axis=1
+            )
+        else:
+            out["MAPE (%)"] = df["mape_mean"].map(lambda v: f"{v:.2f}")
+    if "mae_mean" in df.columns:
+        out["MAE (triệu VND)"] = (df["mae_mean"] / 1e6).map(lambda v: f"{v:,.1f}")
+    if "rmse_mean" in df.columns:
+        out["RMSE (triệu VND)"] = (df["rmse_mean"] / 1e6).map(lambda v: f"{v:,.1f}")
+    if "r2_mean" in df.columns:
+        out["R²"] = df["r2_mean"].map(lambda v: f"{v:.4f}")
+    if "negative_count" in df.columns:
+        out["Số dự đoán âm"] = df["negative_count"].astype(int)
+    return out if not out.empty else df
 
 
 @st.cache_data(show_spinner=False)
@@ -121,6 +230,30 @@ def load_csv_cached(path_str: str) -> pd.DataFrame | None:
     if not path.exists():
         return None
     return pd.read_csv(path)
+
+
+@st.cache_data(show_spinner=False)
+def load_cv_directory_cached(cv_dir_str: str) -> pd.DataFrame | None:
+    """Gộp tất cả các file kết quả mô hình trong results/cv/*.csv và sắp xếp theo mape_mean."""
+    cv_dir = Path(cv_dir_str)
+    if not cv_dir.is_dir():
+        return None
+    frames: list[pd.DataFrame] = []
+    for csv_file in sorted(cv_dir.glob("*.csv")):
+        try:
+            part = pd.read_csv(csv_file)
+            if not part.empty:
+                if "name" not in part.columns:
+                    part.insert(0, "name", csv_file.stem)
+                frames.append(part)
+        except (OSError, ValueError):
+            continue
+    if not frames:
+        return None
+    merged = pd.concat(frames, ignore_index=True)
+    if "mape_mean" in merged.columns:
+        merged = merged.sort_values("mape_mean", ascending=True, ignore_index=True)
+    return merged
 
 
 @st.cache_data(show_spinner=False)
@@ -224,7 +357,6 @@ def render_market_tab(dark_mode: bool = False) -> None:
                 {"Nguồn dữ liệu": "Oto.com.vn", "URL": "oto.com.vn"},
                 {"Nguồn dữ liệu": "Carpla", "URL": "carpla.vn"},
                 {"Nguồn dữ liệu": "Muaban", "URL": "muaban.net"},
-                {"Nguồn dữ liệu": "Chợ Tốt Xe", "URL": "xe.chotot.com (API)"},
             ]
         )
         st.dataframe(sources, hide_index=True, width="stretch")
@@ -271,33 +403,26 @@ def render_market_tab(dark_mode: bool = False) -> None:
     r1c1, r1c2 = st.columns(2, gap="large")
     r2c1, r2c2 = st.columns(2, gap="large")
 
-    # 1. Giá theo tuổi xe
+    # 1. Giá theo tuổi xe (tính theo năm crawl)
     with r1c1:
-        st.markdown("##### 1. Giá trung vị theo tuổi xe")
-        if {"year", "price_vnd"}.issubset(filtered.columns):
-            age_df = filtered[["year", "price_vnd"]].copy()
-            age_df["year"] = pd.to_numeric(age_df["year"], errors="coerce")
-            age_df["price_m"] = pd.to_numeric(age_df["price_vnd"], errors="coerce") / 1e6
-            age_df = age_df.dropna()
-            if not age_df.empty:
-                ref_year = max(datetime.date.today().year, int(age_df["year"].max()))
-                age_df["car_age"] = (ref_year - age_df["year"]).clip(lower=0)
-                by_age = age_df.groupby("car_age", as_index=False)["price_m"].median()
-                c_age = style_altair_chart(
-                    alt.Chart(by_age)
-                    .mark_line(point=True, color=bar_color)
-                    .encode(
-                        x=alt.X("car_age:Q", title="Tuổi xe (năm)"),
-                        y=alt.Y("price_m:Q", title="Giá trung vị (triệu VND)"),
-                        tooltip=[
-                            alt.Tooltip("car_age:Q", title="Tuổi xe"),
-                            alt.Tooltip("price_m:Q", title="Giá trung vị (triệu)", format=",.0f"),
-                        ],
-                    )
-                    .properties(height=260),
-                    dark_mode,
+        st.markdown("##### 1. Giá trung vị theo tuổi xe (tại năm thu thập)")
+        by_age = compute_age_median_table(filtered)
+        if not by_age.empty:
+            c_age = style_altair_chart(
+                alt.Chart(by_age)
+                .mark_line(point=True, color=bar_color)
+                .encode(
+                    x=alt.X("car_age:Q", title="Tuổi xe tại thời điểm thu thập (năm)"),
+                    y=alt.Y("price_m:Q", title="Giá trung vị (triệu VND)"),
+                    tooltip=[
+                        alt.Tooltip("car_age:Q", title="Tuổi xe"),
+                        alt.Tooltip("price_m:Q", title="Giá trung vị (triệu)", format=",.0f"),
+                    ],
                 )
-                st.altair_chart(c_age, width="stretch")
+                .properties(height=260),
+                dark_mode,
+            )
+            st.altair_chart(c_age, width="stretch")
 
     # 2. Giá trung vị theo hãng
     with r1c2:
@@ -383,78 +508,116 @@ def render_market_tab(dark_mode: bool = False) -> None:
 
 
 def render_model_tab(health: dict | None, dark_mode: bool = False) -> None:
-    """Tab 3 — Mô hình: bảng CV, MAPE trước/sau tinh chỉnh, test_metrics và SHAP toàn cục."""
+    """Tab 3 — Mô hình: đọc kết quả thực tế từ results/cv/*.csv, linear_experiment.csv,
+    test_metrics.json, before_after.csv và giữ phần SHAP toàn cục để tích hợp sau."""
     bar_color = "#1877f2"
-    st.markdown("#### Chỉ số đánh giá trên tập test (`results/test_metrics.json`)")
+
     metrics = load_json_cached(str(TEST_METRICS_PATH))
     if metrics:
+        st.markdown("#### Kết quả đánh giá trên tập test cuối (`results/test_metrics.json`)")
         cols = st.columns(min(4, max(1, len(metrics))))
         for col, (key, val) in zip(cols, list(metrics.items())[:4]):
             formatted = f"{val:,.4f}" if isinstance(val, float) else str(val)
             col.metric(key.upper(), formatted)
-    else:
-        st.info("Chưa có `results/test_metrics.json` (hiện đang dùng mô hình tạm hoặc chưa huấn luyện cuối).")
 
-    c_left, c_right = st.columns(2, gap="large")
-
-    with c_left:
-        st.markdown("#### So sánh các mô hình (`results/cv_results.csv`)")
-        cv_df = load_csv_cached(str(CV_RESULTS_PATH))
-        if cv_df is not None and not cv_df.empty:
-            st.dataframe(cv_df, hide_index=True, width="stretch")
-        else:
-            st.info("Chưa có `results/cv_results.csv` (bảng so sánh MAPE, MAE, R² giữa các mô hình).")
-
-    with c_right:
-        st.markdown("#### MAPE trước & sau tinh chỉnh (`results/before_after.csv`)")
-        ba_df = load_csv_cached(str(BEFORE_AFTER_PATH))
-        if ba_df is not None and not ba_df.empty:
-            st.dataframe(ba_df, hide_index=True, width="stretch")
-            mape_cols = [c for c in ba_df.columns if "mape" in c.lower()]
-            label_cols = [c for c in ba_df.columns if c not in mape_cols]
-            if mape_cols and label_cols:
-                chart_ba = style_altair_chart(
-                    alt.Chart(ba_df)
+    st.markdown("#### So sánh các mô hình trên 5-fold GroupKFold (`results/cv/*.csv`)")
+    cv_df = load_cv_directory_cached(str(CV_DIR))
+    if cv_df is not None and not cv_df.empty:
+        c_table, c_chart = st.columns([1.3, 1.0], gap="large")
+        with c_table:
+            st.dataframe(format_cv_summary_table(cv_df), hide_index=True, width="stretch")
+        with c_chart:
+            if {"name", "mape_mean"}.issubset(cv_df.columns):
+                chart_cv = style_altair_chart(
+                    alt.Chart(cv_df)
                     .mark_bar(color=bar_color, cornerRadiusEnd=3)
                     .encode(
-                        x=alt.X(f"{label_cols[0]}:N", title=None),
-                        y=alt.Y(f"{mape_cols[0]}:Q", title=mape_cols[0]),
+                        x=alt.X("mape_mean:Q", title="MAPE trung bình (%)"),
+                        y=alt.Y("name:N", sort="x", title=None),
+                        tooltip=[
+                            alt.Tooltip("name:N", title="Mô hình"),
+                            alt.Tooltip("mape_mean:Q", title="MAPE (%)", format=".2f"),
+                        ],
                     )
-                    .properties(height=220),
+                    .properties(height=max(160, len(cv_df) * 44)),
                     dark_mode,
                 )
-                st.altair_chart(chart_ba, width="stretch")
-        else:
-            st.info("Chưa có `results/before_after.csv` (so sánh MAPE trước/sau tuning).")
+                st.altair_chart(chart_cv, width="stretch")
+    else:
+        st.info("Chưa có kết quả đánh giá trong `results/cv/`.")
 
-    st.markdown("#### Giải thích toàn cục (SHAP)")
+    lin_df = load_csv_cached(str(LINEAR_EXP_PATH))
+    if lin_df is not None and not lin_df.empty:
+        st.markdown("#### Thử nghiệm đặc trưng & biến đổi log(giá) (`results/linear_experiment.csv`)")
+        c_ltable, c_lchart = st.columns([1.3, 1.0], gap="large")
+        with c_ltable:
+            st.dataframe(format_cv_summary_table(lin_df), hide_index=True, width="stretch")
+        with c_lchart:
+            if {"name", "mape_mean"}.issubset(lin_df.columns):
+                chart_lin = style_altair_chart(
+                    alt.Chart(lin_df)
+                    .mark_bar(color=bar_color, cornerRadiusEnd=3)
+                    .encode(
+                        x=alt.X("mape_mean:Q", title="MAPE trung bình (%)"),
+                        y=alt.Y("name:N", sort="x", title=None),
+                        tooltip=[
+                            alt.Tooltip("name:N", title="Cấu hình"),
+                            alt.Tooltip("mape_mean:Q", title="MAPE (%)", format=".2f"),
+                        ],
+                    )
+                    .properties(height=max(180, len(lin_df) * 42)),
+                    dark_mode,
+                )
+                st.altair_chart(chart_lin, width="stretch")
+
+    ba_df = load_csv_cached(str(BEFORE_AFTER_PATH))
+    if ba_df is not None and not ba_df.empty:
+        st.markdown("#### Trước & sau tinh chỉnh tham số (`results/before_after.csv`)")
+        st.dataframe(ba_df, hide_index=True, width="stretch")
+
+    st.markdown("#### Giải thích mô hình toàn cục (SHAP)")
     shap_images = find_global_shap_images(str(RESULTS_DIR))
     if shap_images:
         for img_path in shap_images:
             st.image(img_path, caption=Path(img_path).name, width="stretch")
     else:
-        st.info("Chưa có hình SHAP toàn cục trong thư mục `results/` (tạo từ `notebooks/05_Explainability.ipynb`).")
+        st.info(
+            "Phần biểu đồ SHAP toàn cục đang được giữ chỗ để tích hợp sau khi hoàn thiện "
+            "`notebooks/05_Explainability.ipynb` và `src/explain.py`."
+        )
 
     if health:
-        st.caption(f"Trạng thái Backend: {health['status']} · model_loaded = {health['model_loaded']}")
+        source_note = health.get("model_source") or ("loaded" if health.get("model_loaded") else "none")
+        st.caption(
+            f"Trạng thái Backend: {health['status']} · model_loaded = {health['model_loaded']} · model_source = {source_note}"
+        )
 
 
 st.set_page_config(page_title="Định giá ô tô cũ", page_icon="🚗", layout="wide")
 st.markdown(BASE_CSS, unsafe_allow_html=True)
 
 dark_mode = is_dark_theme()
+current_year = date.today().year
 health, health_err = fetch_health()
 model_ready = bool(health and health.get("model_loaded"))
+using_dummy_model = bool(
+    health and (health.get("is_dummy") is True or health.get("model_source") == "dummy_model")
+)
 
 st.title("Định giá ô tô cũ")
 st.markdown(
-    '<p class="app-subtitle">Dữ liệu tự thu thập từ 5 trang rao bán xe cũ</p>',
+    '<p class="app-subtitle">Dữ liệu tự thu thập từ 4 trang rao bán xe cũ</p>',
     unsafe_allow_html=True,
 )
 if health_err:
     st.error(health_err)
 elif health and not model_ready:
     st.info("Backend đang hoạt động nhưng mô hình chưa được nạp (`model_loaded = false`).")
+elif using_dummy_model:
+    st.warning(
+        "Đang sử dụng mô hình giả (DummyRegressor) để chạy thử giao diện — "
+        "kết quả dự đoán hiện chỉ mang tính minh hoạ."
+    )
 
 tab_predict, tab_market, tab_model = st.tabs(["Định giá xe", "Thị trường", "Mô hình"])
 
@@ -466,36 +629,47 @@ with tab_predict:
             c1, c2 = st.columns(2)
             brand = c1.text_input("Hãng", "toyota")
             model = c2.text_input("Dòng xe", "Vios")
-            year = c1.number_input("Năm sản xuất", 1990, 2030, 2019)
-            km = c2.number_input("Số km", 0, 2_000_000, 65_000, step=1_000)
+            year = c1.number_input("Năm sản xuất", 1990, current_year, min(2019, current_year))
+            km = c2.number_input("Số km đã đi", 0, 1_000_000, 65_000, step=1_000)
             transmission = c1.selectbox("Hộp số", ["Số tự động", "Số tay"])
             fuel = c2.selectbox("Nhiên liệu", ["xăng", "dầu", "hybrid", "điện"])
             origin = c1.selectbox(
                 "Xuất xứ",
                 ["Lắp ráp trong nước", "Nhập khẩu"],
-                index=0,
+                index=None,
+                placeholder="Bỏ trống nếu không rõ",
             )
-            city = c2.text_input("Tỉnh/thành", "Đà Nẵng").strip() or None
+            city = c2.text_input(
+                "Tỉnh/thành",
+                value="",
+                placeholder="VD: Đà Nẵng, Hà Nội (tuỳ chọn)",
+            ).strip() or None
 
             with st.expander("Thông số bổ sung (tuỳ chọn)"):
                 e1, e2, e3 = st.columns(3)
                 engine_l = e1.number_input(
-                    "Dung tích (L)", 0.0, 10.0, value=None, step=0.1,
+                    "Dung tích (L)",
+                    0.0,
+                    10.0,
+                    value=None,
+                    step=0.1,
                     help="Tự bỏ qua nếu là xe điện",
                 )
-                seats = e2.number_input("Số chỗ", 2, 50, value=None)
+                seats = e2.number_input("Số chỗ", 2, 9, value=None)
                 body_type = e3.text_input("Kiểu dáng", placeholder="Sedan, SUV...").strip() or None
 
             submitted = st.form_submit_button("Dự đoán giá", type="primary", width="stretch")
 
     with col_result:
         if submitted:
-            if health and not model_ready:
+            if not brand.strip() or not model.strip():
+                st.warning("Vui lòng nhập đầy đủ **Hãng** và **Dòng xe** trước khi dự đoán.")
+            elif health and not model_ready:
                 st.info("Mô hình chưa được nạp trên Backend (`model_loaded = false`), chưa thể dự đoán giá.")
             else:
                 payload = dict(
-                    brand=brand,
-                    model=model,
+                    brand=brand.strip(),
+                    model=model.strip(),
                     year=year,
                     km=km,
                     origin=origin,
@@ -512,11 +686,11 @@ with tab_predict:
                     if r.status_code == 503:
                         st.info("Mô hình chưa được nạp trên Backend, vui lòng thử lại sau.")
                         out = None
+                    elif not r.ok:
+                        st.error(format_api_error(r))
+                        out = None
                     else:
-                        r.raise_for_status()
                         out = r.json()
-                except requests.HTTPError as exc:
-                    st.error(f"Lỗi {exc.response.status_code}: {exc.response.text}")
                 except requests.exceptions.JSONDecodeError:
                     st.error("Backend trả về kết quả không hợp lệ.")
                 except requests.RequestException:
@@ -527,18 +701,24 @@ with tab_predict:
                             prediction_vnd = float(out["prediction"])
                             confidence = out.get("confidence")
                             contributions = out.get("top_features") or []
+                            pred_is_dummy = bool(
+                                out.get("is_dummy") is True
+                                or out.get("model_source") == "dummy_model"
+                            )
                         except (KeyError, TypeError, ValueError):
                             st.error("Backend trả về kết quả không hợp lệ.")
                         else:
                             st.metric("Giá dự đoán", format_millions(prediction_vnd))
                             if isinstance(confidence, dict) and "low" in confidence and "high" in confidence:
                                 st.markdown(format_interval_line(confidence))
+                            if pred_is_dummy and not using_dummy_model:
+                                st.caption("Lưu ý: Kết quả trên được tạo từ mô hình giả (DummyRegressor).")
 
                             st.markdown("**Yếu tố ảnh hưởng nhiều nhất (SHAP)**")
                             if contributions:
                                 render_shap_chart(contributions, dark_mode=dark_mode)
                             else:
-                                st.info("Chưa có dữ liệu giải thích SHAP cho mô hình hiện tại.")
+                                st.info("Chưa có dữ liệu giải thích SHAP cục bộ (sẽ tích hợp cùng mô hình chính thức).")
         else:
             st.markdown("##### Giá dự đoán")
             st.caption(

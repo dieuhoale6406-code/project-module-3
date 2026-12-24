@@ -6,7 +6,7 @@ from data.collection import crawl_chotot
 
 
 def sample(**fields):
-    return {
+    return {    
         "list_id": 42, "category": 2010, "condition_ad": 1,
         "carbrand_name": "Ford", "carmodel_name": "Everest", "mfdate": 2018,
         "price": 589000000, "mileage": 18, "mileage_v2": 88000, "fuel": 2,

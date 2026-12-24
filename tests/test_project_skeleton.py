@@ -53,3 +53,16 @@ def test_append_rows_writes_header_and_skips_duplicates(tmp_path):
         reader = csv.DictReader(f)
         assert reader.fieldnames == COMMON_FIELDS
         assert [r["listing_id"] for r in reader] == ["1", "2", "3"]
+
+
+def test_common_fields_have_detail_columns_and_old_csv_still_appendable(tmp_path):
+    """Cột mới (dẫn động, màu nội thất, số cửa) không được làm hỏng CSV đã cào bằng lược đồ cũ."""
+    from data.collection.common import COMMON_FIELDS, append_rows
+    for col in ["drivetrain", "interior_color", "doors"]:
+        assert col in COMMON_FIELDS
+    old_header = [c for c in COMMON_FIELDS if c not in ("drivetrain", "interior_color", "doors")]
+    out = tmp_path / "old_raw.csv"
+    out.write_text(",".join(old_header) + "\n", encoding="utf-8")
+    assert append_rows(out, [{"source": "x", "listing_id": "1", "drivetrain": "FWD"}]) == 1
+    with out.open(encoding="utf-8") as f:
+        assert csv.DictReader(f).fieldnames == old_header
