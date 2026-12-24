@@ -1,12 +1,21 @@
-"""Pydantic schema cho /health và /predict. Sửa danh sách field nếu nhóm đổi đề tài/feature."""
-from typing import Optional
+"""Pydantic schema cho /health và /predict, đồng bộ miền giá trị với data/merge_sources.py."""
+from datetime import date
+from typing import Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+ModelSource = Literal["best_model", "dummy_model"]
 
 
 class HealthResponse(BaseModel):
     status: str = Field(..., examples=["ok"])
-    model_loaded: bool = Field(..., description="True nếu đã nạp được mô hình (thật hoặc giả)")
+    model_loaded: bool = Field(..., description="True nếu đã nạp được mô hình (thật hoặc dummy)")
+    model_source: Optional[ModelSource] = Field(
+        None, description="Nguồn mô hình đang nạp: 'best_model', 'dummy_model', hoặc None"
+    )
+    is_dummy: bool = Field(
+        False, description="True nếu API đang dùng mô hình giả (DummyRegressor)"
+    )
 
 
 class CarInput(BaseModel):
@@ -14,15 +23,22 @@ class CarInput(BaseModel):
 
     brand: str = Field(..., examples=["toyota"])
     model: str = Field(..., examples=["Vios"])
-    year: int = Field(..., ge=1990, le=2030)
-    km: int = Field(..., ge=0, le=2_000_000)
+    year: int = Field(..., ge=1990)
+    km: int = Field(..., ge=0, le=1_000_000)
     origin: str | None = Field(None, examples=["Lắp ráp trong nước"])
     transmission: str = Field(..., examples=["Số tự động"])
     fuel: str = Field(..., examples=["xăng"])
     engine_l: Optional[float] = Field(None, ge=0, le=10)
-    seats: int | None = Field(None, ge=2, le=50)
+    seats: int | None = Field(None, ge=2, le=9)
     city: str | None = Field(None, examples=["Đà Nẵng"])
     body_type: str | None = Field(None, examples=["Sedan"])
+
+    @field_validator("year")
+    @classmethod
+    def valid_year(cls, year: int) -> int:
+        if year > date.today().year:
+            raise ValueError("Năm sản xuất không được vượt quá năm hiện tại.")
+        return year
 
     @field_validator("brand", "fuel")
     @classmethod
@@ -43,7 +59,8 @@ class PriceInterval(BaseModel):
         None, ge=0, description="Biên độ sai số tương đối theo MAPE (ví dụ 0.15 = ±15%)"
     )
     method: str = Field(
-        "mape", description="Phương pháp tính khoảng giá (mape, quantile, default_mape)"
+        "cv_mape",
+        description="Nguồn tính khoảng giá: test_mape, cv_mape, quantile, hoặc demo_default",
     )
 
 
@@ -53,10 +70,16 @@ class FeatureContribution(BaseModel):
 
 
 class PredictionOutput(BaseModel):
-    prediction: float = Field(..., ge=0, description="Giá dự đoán (VND)")
+    prediction: float = Field(..., description="Giá dự đoán (VND)")
     confidence: Optional[PriceInterval] = Field(
-        None, description="Khoảng giá tham khảo (± MAPE CV hoặc quantile model)"
+        None, description="Khoảng giá tham khảo (± MAPE hoặc quantile model)"
     )
     top_features: list[FeatureContribution] = Field(
         default_factory=list, description="Top đặc trưng ảnh hưởng lớn nhất (SHAP)"
+    )
+    model_source: Optional[ModelSource] = Field(
+        None, description="Nguồn mô hình đã dự đoán: 'best_model' hoặc 'dummy_model'"
+    )
+    is_dummy: bool = Field(
+        False, description="True nếu kết quả đến từ mô hình giả (DummyRegressor)"
     )
