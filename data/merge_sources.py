@@ -17,9 +17,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from data.collection.common import COMMON_FIELDS
-from data.collection.crawl_bonbanh import LEGACY_FIELDS, listing_parts
-
 RAW_DIR = Path("data/raw")
 OUT_PATH = Path("data/processed/cars_merged.csv")
 
@@ -51,7 +48,7 @@ def _ascii(text: str) -> str:
 
 def _key(value) -> str | None:
     """Khoá so khớp: không dấu, chữ thường, gọn khoảng trắng."""
-    if value is None or (isinstance(value, float) and np.isnan(value)):
+    if pd.isna(value):
         return None
     text = " ".join(_ascii(str(value)).lower().split())
     return text or None
@@ -74,6 +71,9 @@ def model_key(model: str | None) -> str | None:
 # ---------------------------------------------------------------- đọc
 def load_raw(raw_dir: Path = RAW_DIR) -> pd.DataFrame:
     """Đọc mọi data/raw/*_raw.csv và nối lại (cột source cho biết tin từ đâu)."""
+    # Backend chỉ dùng chuẩn hóa, không cần cài thư viện của crawler.
+    from data.collection.crawl_bonbanh import LEGACY_FIELDS, listing_parts
+
     files = sorted(Path(raw_dir).glob("*_raw.csv"))
     if not files:
         raise FileNotFoundError(f"Không có file *_raw.csv trong {raw_dir}")
@@ -113,7 +113,7 @@ def _transmission(value) -> str | None:
 
 def _origin(value) -> str | None:
     k = _key(value)
-    if not k or k in {"khac", "dang cap nhat", "khong ro", "-"}:
+    if not k or k in {"khac", "dang cap nhat", "khong ro", "unknown", "n/a", "?", "-"}:
         return None
     if any(s in k for s in ("trong nuoc", "lap rap", "viet nam")):
         return "trong nước"
@@ -147,7 +147,7 @@ def _observed_year(df: pd.DataFrame, current_year: int | None) -> int | pd.Serie
     """Áp dụng quy tắc theo năm thu thập từng tin để chạy lại ổn định qua các năm."""
     if current_year is not None:
         return current_year
-    observed = pd.to_datetime(df.get("crawled_at"), errors="coerce")
+    observed = pd.to_datetime(df.get("crawled_at"), format="mixed", errors="coerce")
     if observed is None or observed.isna().any():
         raise ValueError("Cần crawled_at hợp lệ hoặc chỉ định current_year cho lô dữ liệu cũ.")
     return observed.dt.year
@@ -184,6 +184,13 @@ def normalize_values(df: pd.DataFrame, current_year: int | None = None) -> pd.Da
         if col in out:
             out[col] = out[col].map(_key)
     out.loc[(out.year < YEAR_MIN) | (out.year > year_now), "year"] = np.nan
+    if "posted_at" in out:
+        posted = pd.to_datetime(out.posted_at, format="%Y-%m-%d", errors="coerce")
+        valid = posted.dt.year.between(out.year, year_now)
+        if "crawled_at" in out:
+            collected = pd.to_datetime(out.crawled_at, format="mixed", errors="coerce")
+            valid &= posted <= collected
+        out["posted_at"] = posted.where(valid).dt.strftime("%Y-%m-%d")
     stale_zero = (out.km == 0) & (out.year < year_now - 1)
     out.loc[stale_zero | (out.km > KM_MAX) | (out.km < 0), "km"] = np.nan
     return out
@@ -300,6 +307,8 @@ def build_merged(raw_dir: Path = RAW_DIR, current_year: int | None = None, log: 
     Giữ các bản đăng nghi cùng một xe ở cùng phía khi chia train và test.
     `log` (tuỳ chọn) nhận (tên bước, số dòng theo nguồn) sau mỗi bước.
     """
+    from data.collection.common import COMMON_FIELDS
+
     raw_dir = Path(raw_dir)
     steps = [
         ("load", lambda _: load_raw(raw_dir)),
@@ -317,11 +326,13 @@ def build_merged(raw_dir: Path = RAW_DIR, current_year: int | None = None, log: 
     return df[first + [c for c in df.columns if c not in first]].reset_index(drop=True)
 
 
-if __name__ == "__main__":
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw-dir", type=Path, default=RAW_DIR)
-    ap.add_argument("--out", type=Path, default=OUT_PATH)
-    args = ap.parse_args()
+    ap.add_argument("--out", type=Path)
+    args = ap.parse_args(argv)
+    if args.out is None:
+        args.out = args.raw_dir.parent / "processed" / OUT_PATH.name
     steps: list = []
     merged = build_merged(args.raw_dir, log=steps)
     print(pd.DataFrame({name: counts for name, counts in steps}).fillna(0).astype(int).T.to_string())
@@ -330,3 +341,7 @@ if __name__ == "__main__":
     args.out.parent.mkdir(parents=True, exist_ok=True)
     merged.to_csv(args.out, index=False)
     print(f"{len(merged)} dòng -> {args.out}")
+
+
+if __name__ == "__main__":
+    main()

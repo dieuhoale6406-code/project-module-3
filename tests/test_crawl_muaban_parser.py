@@ -53,6 +53,40 @@ def test_parse_detail_page_empty_html():
     assert parse_detail_page("<html><body></body></html>") == {}
 
 
+def test_posted_at_uses_publish_time_in_vietnam_and_keeps_model_year():
+    stamp = '"publish_at": "2026-12-24T00:00:02.136688+07:00", "created_at": "2026-12-18",'
+    listing = LISTING_FIXTURE.read_text(encoding="utf-8").replace('"id": 71386305', stamp + '"id": 71386305')
+    detail = DETAIL_FIXTURE.read_text(encoding="utf-8").replace('"id": 71386305', stamp + '"id": 71386305')
+    assert parse_listing_page(listing)[0]["posted_at"] == "2026-12-24"
+    specs = parse_detail_page(detail)
+    assert specs["posted_at"] == "2026-12-24"
+    assert specs["year"] == 2022
+
+
+def test_missing_publication_does_not_use_other_dates_or_overwrite_listing():
+    sample = DETAIL_FIXTURE.read_text(encoding="utf-8")
+    detail = sample.replace('"parameters":', '"publish_display":"1 giờ trước", "service_start":"2026-12-18", "updated":"2026-12-20", "parameters":')
+    assert "posted_at" not in parse_detail_page(detail)
+
+
+def test_stop_at_detail_access_denial(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from data.collection import crawl_muaban
+
+    calls = []
+
+    def fake_get(url, delay):
+        calls.append(url)
+        if len(calls) == 1:
+            return SimpleNamespace(status_code=200, text=LISTING_FIXTURE.read_text(encoding="utf-8"))
+        return SimpleNamespace(status_code=429, text="")
+
+    monkeypatch.setattr(crawl_muaban, "polite_get", fake_get)
+    monkeypatch.setattr(crawl_muaban.time, "sleep", lambda _: None)
+    assert crawl_muaban.crawl(2, tmp_path / "denied.csv") == 0
+    assert len(calls) == 2
+
+
 def test_crawl_retries_on_network_drop(tmp_path, monkeypatch):
     from types import SimpleNamespace
     import requests

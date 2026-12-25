@@ -9,9 +9,9 @@ Ghi chú nguồn:
       <script>self.__next_f.push(...)</script> dưới khóa "car" (không cần Playwright).
     - Bảo mật: Tuyệt đối không lưu tên đại lý/người bán, SĐT (phoneNumber) hay địa chỉ chi tiết
       (fullAddress); chỉ lấy tên tỉnh/thành phố (province.label).
-git 
+
 Chạy (từ thư mục gốc dự án):
-    python -m data.collection.crawl_carpla --pages 50 --out data/raw/carpla_raw.csv
+    python -m data.collection.crawl_carpla --target 850 --out data/v2/raw/carpla_raw.csv
 """
 from __future__ import annotations
 
@@ -22,13 +22,14 @@ import logging
 import re
 import random
 import time
-import xml.etree.ElementTree as ET
+from datetime import datetime
 from pathlib import Path
 
 import requests
-from bs4 import BeautifulSoup 
+from bs4 import BeautifulSoup
 
 from data.collection.common import REQUIRED_FIELDS, append_rows, polite_get
+from data.collection.posted import VIETNAM
 
 SOURCE = "carpla"
 START_URL = "https://carpla.vn/sitemap_product.xml"
@@ -70,11 +71,11 @@ def parse_listing_page(xml_text: str) -> list[dict]:
     """Đọc file sitemap_product.xml và lọc lấy danh sách URL xe cũ (2005–2024)."""
     if not xml_text:
         return []
-    soup = BeautifulSoup(xml_text, "html.parser")
+    soup = BeautifulSoup(xml_text, "xml" if "<?xml" in xml_text else "html.parser")
     rows: list[dict] = []
     for loc in soup.find_all("loc"):
         url = loc.get_text(strip=True)
-        if "/xe/" not in url:
+        if not url.startswith("https://carpla.vn/xe/") or "?" in url:
             continue
         slug = url.rsplit("/xe/", 1)[-1]
         if _is_valid_used_slug(slug):
@@ -155,6 +156,17 @@ def _infer_brand(raw_brand: str, model: str, title: str) -> str:
             return brand_name
     return ""
 
+
+def _posted_date(value) -> str | None:
+    """postedAt là lịch sử đăng tin theo giây Unix. Chọn lần đăng gần nhất."""
+    stamps = value if isinstance(value, list) else [value]
+    now = datetime.now(VIETNAM).timestamp()
+    valid = [t for t in stamps if isinstance(t, (int, float)) and 946684800 <= t <= now]
+    if not valid:
+        return None
+    return datetime.fromtimestamp(max(valid), VIETNAM).date().isoformat()
+
+
 def parse_detail_page(html: str, url: str) -> dict | None:
     """Phân tích HTML trang chi tiết Carpla thành 1 dòng dữ liệu chuẩn COMMON_FIELDS."""
     car = _extract_car_json(html)
@@ -195,6 +207,7 @@ def parse_detail_page(html: str, url: str) -> dict | None:
         "brand": brand,
         "model": model,
         "year": additional.get("year"),
+        "posted_at": _posted_date(car.get("postedAt")),
         "price_vnd": car.get("price"),
         "km": km,
         "fuel": ((additional.get("fuel") or {}).get("type") or "").strip(),
@@ -214,11 +227,11 @@ def _get_with_retry(url: str, max_tries: int = 3) -> requests.Response:
     for attempt in range(1, max_tries + 1):
         try:
             resp = polite_get(url)
-            if resp.status_code == 403:
-                raise RuntimeError(f"Bị chặn 403 Forbidden tại {url}")
+            if resp.status_code in (401, 403, 429):
+                raise RuntimeError(f"HTTP {resp.status_code} tại {url}")
             if any(m in resp.text.lower() for m in _CAPTCHA_MARKERS):
                 raise RuntimeError(f"Gặp CAPTCHA tại {url}")
-            if resp.status_code in (429, 500, 502, 503, 504):
+            if resp.status_code in (500, 502, 503, 504) and attempt < max_tries:
                 LOG.warning("HTTP %s tại %s (lần %d), nghỉ 5s...", resp.status_code, url, attempt)
                 time.sleep(5)
                 continue
@@ -257,7 +270,7 @@ def crawl(target: int, out_path: Path) -> int:
     LOG.info("Đang tải sitemap từ %s ...", START_URL)
     sitemap_resp = _get_with_retry(START_URL)
     candidates = parse_listing_page(sitemap_resp.text)
-    pending_urls = [item["url"] for item in candidates if item["url"] not in seen_urls]
+    pending_urls = list(dict.fromkeys(item["url"] for item in candidates if item["url"] not in seen_urls))
     random.shuffle(pending_urls)  # Xáo trộn để lấy đa dạng các đời xe & hãng xe
     LOG.info("Tìm thấy %d URL xe cũ hợp lệ (%d URL chưa cào).", len(candidates), len(pending_urls))
 
@@ -266,7 +279,7 @@ def crawl(target: int, out_path: Path) -> int:
             break
         try:
             resp = _get_with_retry(url)
-        except Exception as exc:
+        except requests.RequestException as exc:
             LOG.warning("Bỏ qua %s do lỗi: %s", url, exc)
             continue
 
@@ -288,7 +301,7 @@ def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     parser = argparse.ArgumentParser(description="Crawl dữ liệu ô tô cũ trên Carpla.vn")
     parser.add_argument("--target", type=int, default=800, help="Số lượng xe sạch mục tiêu (mặc định: 800)")
-    parser.add_argument("--out", type=Path, default=Path("data/raw/carpla_raw.csv"), help="Đường dẫn file CSV đầu ra")
+    parser.add_argument("--out", type=Path, default=Path("data/v2/raw/carpla_raw.csv"), help="Đường dẫn file CSV đầu ra")
     args = parser.parse_args(argv)
     crawl(target=args.target, out_path=args.out)
 

@@ -10,6 +10,7 @@ Phần giải thích xuất hiện khi API trả về đóng góp cho chiếc xe
 Chạy:  streamlit run frontend/app.py   (Backend phải chạy trước ở cổng 8000)
 """
 import os
+from datetime import date
 
 import requests
 import streamlit as st
@@ -33,13 +34,13 @@ with st.form("car"):
     c1, c2 = st.columns(2)
     brand = c1.text_input("Hãng (slug)", "toyota")
     model = c2.text_input("Dòng xe", "Vios")
-    year = c1.number_input("Năm sản xuất", 1990, 2030, 2019)
-    km = c2.number_input("Số km đã đi", 0, 2_000_000, 60_000, step=1_000)
+    year = c1.number_input("Năm sản xuất", 1990, date.today().year, 2019)
+    km = c2.number_input("Số km đã đi", 0, 1_000_000, 60_000, step=1_000)
     origin = c1.selectbox("Xuất xứ", ["Lắp ráp trong nước", "Nhập khẩu"], index=None)
     transmission = c2.selectbox("Hộp số", ["Số tự động", "Số tay"])
     fuel = c1.selectbox("Nhiên liệu", ["xăng", "dầu", "hybrid", "điện"])
     engine_l = c2.number_input("Dung tích (L)", 0.0, 10.0, value=None, step=0.1)
-    seats = c1.number_input("Số chỗ", 2, 50, value=None)
+    seats = c1.number_input("Số chỗ", 2, 9, value=None)
     city = c2.text_input("Tỉnh/Thành").strip() or None
     body_type = c1.text_input("Kiểu dáng (ví dụ Sedan, SUV)").strip() or None
     submitted = st.form_submit_button("Dự đoán giá")

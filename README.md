@@ -2,6 +2,15 @@
 
 Dự án cuối Module 3 của nhóm DUT AI dự đoán **giá rao bán bằng VND** từ thông tin xe. Giá giao dịch thực tế có thể khác giá rao. Nhóm so sánh hai baseline với Ridge Regression, Random Forest và LightGBM, sau đó chọn một ứng viên để tinh chỉnh.
 
+## Dữ liệu v2
+
+Đợt 24/12/2026 có [6.063 tin hợp lệ](data/v2/processed/cars_merged.csv) trong 5.297 nhóm xe ước tính. Bonbanh, Carpla và Muaban đã thu thập lại. Oto.com.vn bị ngắt kết nối. Có 5.222 tin có ngày đăng hợp lệ. Dữ liệu và điểm v1 vẫn giữ ở đường dẫn cũ.
+
+[Hướng dẫn v2](data/v2/README.md) mô tả đợt thu thập mới, độ phủ ngày đăng và cách tái tạo CSV.
+`year` là năm sản xuất. `posted_at` là ngày đăng do nguồn công bố, có thể là lần đăng lại.
+`crawled_at` là ngày lấy dữ liệu. Khi có ngày đăng hợp lệ, tuổi xe lúc rao bán xấp xỉ bằng năm đăng trừ năm sản xuất.
+Giữ riêng dữ liệu và kết quả theo phiên bản. Chia tập lại trên toàn bộ bản đã gộp trước khi làm EDA phục vụ mô hình.
+
 ## Dữ liệu v1
 
 | Nguồn | Người thu thập | Số tin thô | Điểm bắt đầu |
@@ -36,6 +45,18 @@ flowchart LR
 ```
 
 Các notebook trong [notebooks](notebooks/) mô tả từng bước phân tích. Mã tái sử dụng nằm ở [src](src/), kiểm thử ở [tests](tests/), điểm đánh giá ở [results/cv](results/cv/) và báo cáo cuối ở [report](report/).
+
+| Công việc | File trong `src/` | Notebook trình bày |
+|---|---|---|
+| Chia nhóm, tiền xử lý | `splitting.py`, `preprocessing.py` | 01, 02 |
+| Tạo và chọn đặc trưng | `features.py`, `feature_selection.py` (đang ở PR #11) | 03 |
+| Hai mốc baseline | `baseline.py` | 04 |
+| Ba mô hình ứng viên | `ridge.py`, `random_forest.py`, `lightgbm.py` | 04 |
+| Kiểm tra rò rỉ, chấm CV và so sánh | `leakage_review.py`, `evaluate.py`, `compare_models.py` | 04 |
+| Tinh chỉnh và huấn luyện cuối | `tuning.py`, `train.py` | 04 |
+| Giải thích dự đoán và phân tích sai số | `explain.py`, `error_analysis.py` | 05 |
+
+Các file chỉ có chú thích là khung chờ triển khai. Giữ mã thử nghiệm trong notebook, đưa hàm dùng chung vào các file trên. `car_inputs.py` phục vụ thử nghiệm hiện có cho đến khi tích hợp pipeline chung.
 
 ## Tái tạo dữ liệu
 
@@ -88,11 +109,29 @@ print(len(train_df), len(test_df))  # 2760 694
 | 3 | Random Forest | Tuấn Đạt | `results/cv/random_forest.csv` |
 | 4 | LightGBM | Trường Vũ | `results/cv/lightgbm.csv` |
 
-1. Tạo đặc trưng trong [src/features.py](src/features.py) và tiền xử lý trong [src/preprocessing.py](src/preprocessing.py) để có thể dùng lại khi triển khai. Mỗi người làm notebook riêng trong `notebooks/models/`.
+1. Tạo đặc trưng trong [src/features.py](src/features.py) và tiền xử lý trong [src/preprocessing.py](src/preprocessing.py) để có thể dùng lại khi triển khai. Notebook riêng trong `notebooks/models/` chỉ cần khi có thử nghiệm cần minh họa.
 2. Dùng cùng [hàm evaluate](src/evaluate.py) với GroupKFold 5 fold trên tập train. Ghi trung bình và độ lệch chuẩn của MAPE (%), MAE (VND), RMSE (VND) và R². Mỗi phương pháp ghi một CSV riêng.
 3. [04_Modeling.ipynb](notebooks/04_Modeling.ipynb) tổng hợp điểm, chọn một ứng viên theo MAPE và tinh chỉnh bằng CV. Lưu bảng so sánh và cấu hình đã chọn vào `results/`.
 4. Sau khi chốt cấu hình, [src/train.py](src/train.py) huấn luyện lại trên toàn bộ train, đánh giá test đúng một lần và lưu `backend/model/best_model.joblib` cùng `results/test_metrics.json`.
 5. [05_Explainability.ipynb](notebooks/05_Explainability.ipynb) trình bày SHAP toàn cục, giải thích cho ít nhất một xe và phân tích sai số theo nhóm.
+
+## Rà nhóm xe và thử hồi quy tuyến tính mở rộng
+
+Chạy từ thư mục gốc. Hai lệnh chỉ phân tích phần train của v1 sau khi gọi `split_by_car`.
+
+```powershell
+python -m data.audit_groups --out results/group_review.csv
+python -m src.linear_experiment
+```
+
+- [Rà nhóm](data/audit_groups.py) liệt kê nhóm có thông số mâu thuẫn, nhóm nối bắc cầu vượt ngưỡng ghép trực tiếp và tin đơn thiếu km. Các cờ giúp chọn tin để đối chiếu. Mã giữ nguyên khóa nhóm, không xóa tin hoặc tự nhận diện xe theo giá mới.
+- [Thử nghiệm](src/linear_experiment.py) dùng cùng 5 fold trên 2.760 tin train. [Bảng kết quả](results/linear_experiment.csv) tách riêng khỏi hai mốc gốc trong `results/cv`. MAPE dùng %, MAE và RMSE dùng VND. `negative_count` đếm giá âm trên các phần validation, mỗi tin được đếm một lần.
+- [Bộ xử lý](src/car_inputs.py) nhận tên cột như `CarInput`. Khi học từ CSV, truyền thêm `crawled_at` để tính tuổi theo năm thu thập. Khi người dùng gửi xe qua API, tính tuổi theo năm hiện tại. Tuổi theo đời xe và km/năm chỉ là xấp xỉ. Không dùng giá xe mới, giá rao, URL hay mã nhóm làm biến đầu vào.
+- Dùng `make_pipeline(build_car_preprocessor(), estimator)` để thử cùng cách biến đổi với mô hình khác. Khi gọi `evaluate`, truyền bảng thông số thô `train[CAR_COLUMNS]` và tham số riêng `crawled_at=train["crawled_at"]`. Giữ `group_id` bên ngoài bảng đặc trưng. Tên dòng xe được chuẩn hóa trước khi mã hóa. Median, cờ thiếu và các bộ mã hóa nằm trong pipeline từng fold.
+
+Học log giá cùng thông số bổ sung giảm MAPE từ 56,76% xuống 17,22% trong CV. Thêm km/năm cho MAPE 17,12% nhưng làm RMSE tăng từ 516,27 lên 543,90 triệu đồng. Đây là kết quả thử nghiệm trên train, chưa chốt mô hình. CV tính đủ mọi dự đoán, kể cả giá bất hợp lý. API từ chối giá ngoài phạm vi lọc của v1 (50 triệu đến 20 tỷ đồng). Lệnh thử nghiệm không tạo `best_model.joblib`.
+
+Khi báo cáo, ghi nhận tập test v1 đã từng được chấm thăm dò trong bước chọn đặc trưng. Chỉ dùng CV trên train để chọn và tinh chỉnh. Muốn đánh giá trên dữ liệu hoàn toàn chưa xem, cần một lô tin mới, độc lập theo nhóm xe, sau khi khóa cấu hình.
 
 ## Ứng dụng
 
@@ -103,7 +142,9 @@ uvicorn backend.main:app --reload --port 8000
 streamlit run frontend/app.py
 ```
 
-## Phân công và mốc bàn giao
+## Phân công và mốc bàn giao ban đầu
+
+Bảng dưới lưu kế hoạch bốn thành viên. Với v2, dùng timeline ba thành viên của nhóm để theo dõi công việc. Diệu Hòa phụ trách thêm Random Forest và so sánh mô hình, Xuân Vũ phụ trách EDA.
 
 | Thành viên | Phụ trách | Phần báo cáo |
 |---|---|---|
