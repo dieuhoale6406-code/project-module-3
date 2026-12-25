@@ -1,0 +1,28 @@
+Thuộc tính,Feature importance,Ghi chú
+brand,0.26555949326810324,
+year,0.1713626339106782,
+fuel,0.08906463117244022,
+body_type,0.08874122441056316,
+model,0.08461590821175835,
+engine_l,0.04895096059577781,
+km,0.041695888181557776,
+seats,0.032497340995182436,
+transmission,0.030143281048963484,
+drivetrain,0.02738909684821419,
+engine_category,0.018363869039934363,
+origin,0.014817215486988642,
+color,0.014582579277112439,
+km_category,0.013759222858234076,
+is_imported,0.013662299448174934,
+city,0.01340885795461686,
+crawled_at,0.011615511472706942,
+source,0.01117033393265418,
+interior_color,0.008254401806570336,
+doors,0.00034525007976835887,
+title,0.0,Không dùng làm X
+listing_id,0.0,Không dùng làm X
+url,0.0,Không dùng làm X
+price_vnd,0.0,Không dùng làm X
+new_price_vnd,0.0,Không dùng làm X
+new_price_level,0.0,
+group_id,0.0,Không dùng làm X
