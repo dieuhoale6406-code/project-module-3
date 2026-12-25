@@ -83,6 +83,18 @@ def test_audit_reports_repeated_listing_and_rejects_cross_split_duplicate(listin
         review(listings, prior)
 
 
+@pytest.mark.parametrize("dates", [["crawled_at"], ["posted_at"], []])
+def test_v2_raw_inputs_require_both_dates(listings, dates):
+    from src.car_inputs import CAR_COLUMNS
+    from src.linear_experiment import build_linear_pipeline
+
+    given = {name: listings[name] for name in dates}
+    with pytest.raises(ValueError, match="crawled_at và posted_at"):
+        cv.evaluate(build_linear_pipeline(), listings[CAR_COLUMNS], listings.price_vnd,
+                    listings.group_id, name="ridge", save=False,
+                    dataset_id=cv.training_id(listings), **given)
+
+
 def test_data_change_invalidates_comparison(listings, tmp_path):
     from src.compare_models import build_comparison
 

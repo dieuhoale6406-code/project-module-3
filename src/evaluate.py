@@ -9,7 +9,8 @@ Ví dụ với một pipeline nhận thông tin thô:
     from src.evaluate import evaluate, training_id
     train, _ = split_by_car(frame)
     evaluate(model, train[CAR_COLUMNS], train.price_vnd, train.group_id, name=model_name,
-             crawled_at=train.crawled_at, posted_at=train.posted_at, dataset_id=training_id(train))
+             crawled_at=train.crawled_at, posted_at=train.posted_at,
+             dataset_id=training_id(train))
 """
 from __future__ import annotations
 
@@ -89,7 +90,7 @@ def evaluate(model, X: pd.DataFrame, y: pd.Series, groups: pd.Series, name: str,
     CSV gồm trung bình và độ lệch chuẩn tổng thể của 5 fold, cùng trọng số.
     MAPE tính theo %, MAE và RMSE theo VND, R² không có đơn vị.
     Với v2, truyền dataset_id=training_id(train) và hai cột ngày riêng nếu
-    pipeline tính tuổi xe từ dữ liệu thô. Mã kiểm tra chỉ dùng đối chiếu kết quả.
+    pipeline tính tuổi xe từ dữ liệu thô. Thiếu một cột ngày sẽ báo lỗi. Mã kiểm tra chỉ dùng đối chiếu kết quả.
     Dùng save=False cho thí nghiệm riêng, count_negative để đếm dự đoán âm ngoài fold.
     """
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
@@ -99,6 +100,9 @@ def evaluate(model, X: pd.DataFrame, y: pd.Series, groups: pd.Series, name: str,
     unknown = X.columns.difference(FEATURES)
     if len(unknown):
         raise ValueError(f"Cột không thuộc danh sách đặc trưng đầu vào: {unknown.tolist()}")
+    raw_inputs = "year" in X and "car_age" not in X
+    if dataset_id and raw_inputs and (crawled_at is None or posted_at is None):
+        raise ValueError("Dữ liệu v2 có year, cần truyền cả crawled_at và posted_at để tính tuổi xe.")
     if crawled_at is not None:
         if not X.index.equals(crawled_at.index):
             raise ValueError("crawled_at và X phải có cùng index theo cùng thứ tự.")
