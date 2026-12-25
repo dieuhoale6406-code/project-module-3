@@ -15,19 +15,34 @@ SPECS = ["km", "engine_l", "seats"]
 CAR_COLUMNS = ["year", *SPECS, *CATEGORIES]
 
 
+def listing_age(frame: pd.DataFrame) -> pd.Series:
+    """Tuổi lúc đăng tin vì giá thường giữ nguyên từ lúc đăng. Thiếu ngày thì dùng năm thu thập."""
+    collected = pd.to_datetime(frame["crawled_at"], format="mixed")
+    age = collected.dt.year - frame["year"]
+    if age.isna().any() or (age < 0).any():
+        raise ValueError("Kiểm tra crawled_at và year trước khi tính tuổi xe.")
+    if "posted_at" not in frame:
+        return age
+    posted = pd.to_datetime(frame["posted_at"], format="%Y-%m-%d", errors="coerce")
+    at_posting = posted.dt.year - frame["year"]
+    return at_posting.where((posted <= collected) & (at_posting >= 0), age).astype("int64")
+
+
 def car_features(frame: pd.DataFrame, *, annual_km: bool = False) -> pd.DataFrame:
-    """Tính tuổi ở ngày thu thập. API không có cột crawled_at dùng năm hiện tại."""
+    """Tin rao dùng listing_age. Yêu cầu dự đoán mới qua API dùng năm hiện tại."""
     raw = frame.reindex(columns=CAR_COLUMNS)
     if "crawled_at" in frame:
         raw["crawled_at"] = frame["crawled_at"]
-        observed = pd.to_datetime(raw["crawled_at"], format="mixed").dt.year
         out = normalize_values(raw)
     else:
         observed = date.today().year
         out = normalize_values(raw, current_year=observed)
     if out.year.isna().any():
         raise ValueError("Năm sản xuất không hợp lệ hoặc vượt quá năm quan sát.")
-    out["car_age"] = observed - out.year
+    if "crawled_at" in frame:
+        out["car_age"] = listing_age(frame.assign(year=out.year))
+    else:
+        out["car_age"] = observed - out.year
     out["model"] = out.model.map(model_key)
     # Cột toàn giá trị thiếu có thể mang kiểu null của Arrow sau bước map.
     out[CATEGORIES] = out[CATEGORIES].astype("string").fillna("unknown")
