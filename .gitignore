@@ -22,3 +22,7 @@ models/*.joblib
 # Tài liệu nội bộ nhóm (chia sẻ qua Google Docs) và ghi chú làm việc, không đưa lên repo
 docs-nhom/
 plans/
+
+# Trained artifacts are regenerated locally and kept out of GitHub pushes
+backend/model/best_model.joblib
+data/v2/processed/data_for_model/preprocessing_price_ttr_model.joblib

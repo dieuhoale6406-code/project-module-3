@@ -1,0 +1,109 @@
+﻿encoded_feature,importance,attribute
+year,0.13605616174831173,year
+engine_l,0.42785053803525874,engine_l
+km,0.037771401709588155,km
+seats,0.03187489549565219,seats
+car_age,0.07593137047915005,car_age
+km_per_year,0.019088731376555732,km_per_year
+model,0.049320867949268474,model
+city,0.004746068581461608,city
+brand_audi,0.002374815834106297,brand
+brand_bentley,0.007450634657100902,brand
+brand_bmw,0.014129458716655437,brand
+brand_cadilac,0.0,brand
+brand_cadillac,5.865756030482872e-05,brand
+brand_chery,0.0,brand
+brand_chevrolet,1.4888790158457001e-05,brand
+brand_chrysler,5.998434381619758e-07,brand
+brand_daewoo,1.4515506259004467e-05,brand
+brand_dodge,0.0,brand
+brand_fiat,0.0,brand
+brand_ford,0.00678439743456247,brand
+brand_gac,5.854098758091263e-06,brand
+brand_honda,0.00032977583097710855,brand
+brand_hyundai,0.00021552106647821297,brand
+brand_infiniti,0.0,brand
+brand_isuzu,1.6602435542791776e-06,brand
+brand_jaguar,0.0,brand
+brand_jeep,0.00032960013297853047,brand
+brand_kia,0.0005654656121245327,brand
+brand_lamborghini,0.0,brand
+brand_land rover,0.0024895877410032715,brand
+brand_lexus,0.025168098206513875,brand
+brand_lynk co,4.4764073336582523e-07,brand
+brand_maserati,0.0,brand
+brand_mazda,0.0002082782720052311,brand
+brand_mercedes benz,0.03114118337641208,brand
+brand_mg,3.1824981278848073e-05,brand
+brand_mini,0.0006123171606493926,brand
+brand_mitsubishi,0.0010622886594584826,brand
+brand_nissan,1.4638772663385672e-05,brand
+brand_omoda,0.0,brand
+brand_peugeot,2.025935596798449e-05,brand
+brand_porsche,0.00987276681402851,brand
+brand_renault,0.0,brand
+brand_rolls royce,0.00021877195143649118,brand
+brand_scion,0.0,brand
+brand_smart,0.0,brand
+brand_ssangyong,0.0,brand
+brand_subaru,0.0003575458679731304,brand
+brand_suzuki,0.000159634544655583,brand
+brand_toyota,0.005339196344162372,brand
+brand_vinfast,0.000778252008107615,brand
+brand_volkswagen,0.0019199812279380585,brand
+brand_volvo,0.004318111587587952,brand
+fuel___missing__,0.0006726108544325301,fuel
+fuel_dầu,0.0042883137367460385,fuel
+fuel_hybrid,0.004807904889593318,fuel
+fuel_xăng,0.004303649882084494,fuel
+fuel_điện,0.00033004417753376095,fuel
+transmission___missing__,0.0005256555684477801,transmission
+transmission_số tay,0.0023846072305425785,transmission
+transmission_tự động,0.0006949792729802404,transmission
+origin_nhập khẩu,0.013108393217116007,origin
+origin_trong nước,0.004109602090142074,origin
+origin_unknown,0.0009629194669861792,origin
+body_type_convertible,0.0020914229996088986,body_type
+body_type_coupe,0.0015289603800263197,body_type
+body_type_cuv,5.386003666077549e-05,body_type
+body_type_hatchback,0.0009585168845786672,body_type
+body_type_mpv,0.0013339544423003153,body_type
+body_type_pickup,0.0005241950298005821,body_type
+body_type_sedan,0.001982118913697535,body_type
+body_type_suv,0.005726392132408555,body_type
+body_type_unknown,0.0012584296932218306,body_type
+body_type_van,3.305489696280916e-07,body_type
+drivetrain_4wd,0.0022609597451958554,drivetrain
+drivetrain_awd,0.01957501567222769,drivetrain
+drivetrain_fwd,0.0007168946303203787,drivetrain
+drivetrain_rfd,0.000571622571119811,drivetrain
+drivetrain_unknown,0.0008026722597216545,drivetrain
+color_bac,4.6516806087416414e-05,color
+color_cam,3.5157620633939805e-05,color
+color_cat,4.435306142723143e-06,color
+color_den,0.00277921165536938,color
+color_do,0.0002254838698461603,color
+color_dong,1.3810710969064065e-05,color
+color_ghi,7.099594468217604e-07,color
+color_hong,5.219421299922049e-07,color
+color_kem,0.0,color
+color_mau khac,0.0,color
+color_nau,9.409537535429571e-05,color
+color_tim,9.97288651805379e-06,color
+color_trang,0.0017682886459951216,color
+color_unknown,0.0020226059699204727,color
+color_vang,1.8420766736262215e-05,color
+color_xam,0.00256595923125876,color
+color_xanh,0.00036850863471108775,color
+engine_category_1 5 2l,0.00012114962469410566,engine_category
+engine_category_2 3l,0.007495223305100376,engine_category
+engine_category___missing__,0.0006426824935136659,engine_category
+engine_category_electric,0.0003462600823830942,engine_category
+engine_category_over 3l,0.0005939803507753297,engine_category
+engine_category_under 1 5l,4.577120520044338e-05,engine_category
+km_category___missing__,0.002063381705361999,km_category
+km_category_high,0.0003073361448117846,km_category
+km_category_low,0.0018320159448210807,km_category
+km_category_medium,0.0009420663880918688,km_category
+km_category_very high,0.00040841226061409327,km_category
+km_category_very low,0.001044929571770447,km_category

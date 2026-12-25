@@ -1,39 +1,57 @@
-"""Huấn luyện mô hình CUỐI CÙNG và lưu cho backend (chạy lại được bằng 1 lệnh).
-
-Các bước:
-    1. Đọc data/processed/cars_merged.csv
-    2. Dùng src.splitting.split_by_car trên cùng bảng đã gộp như notebook 02
-       để giữ riêng các nhóm xe đánh giá cuối.
-    3. Dựng Pipeline [add_features -> build_preprocessor -> mô hình tốt nhất],
-       bọc TransformedTargetRegressor(log1p/expm1), set tham số từ results/best_params.json
-    4. Fit trên toàn bộ train, đánh giá test ĐÚNG 1 LẦN (MAPE, MAE, RMSE, R²)
-    5. Lưu backend/model/best_model.joblib và results/test_metrics.json
-
-Chạy (từ thư mục gốc dự án):
-    python -m src.train
-"""
+"""Train the deployable raw-input Random Forest pipeline on data v2."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
-DATA_PATH = Path("data/processed/cars_merged.csv")
-PARAMS_PATH = Path("results/best_params.json")
-MODEL_PATH = Path("backend/model/best_model.joblib")
-METRICS_PATH = Path("results/test_metrics.json")
+import joblib
+import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+from src.data_quality import remove_definitely_invalid_rows
+from src.preprocessing import GROUP_COL, TARGET, build_model_pipeline
+from src.splitting import split_by_car
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA_PATH = ROOT / "data" / "v2" / "processed" / "cars_merged.csv"
+MODEL_PATH = ROOT / "backend" / "model" / "best_model.joblib"
+METRICS_PATH = ROOT / "results" / "test_metrics.json"
+INVALID_PATH = ROOT / "data" / "v2" / "processed" / "invalid_values_removed.csv"
 RANDOM_STATE = 42
 
 
-def main() -> None:
-    """Khi triển khai, đọc tên thuật toán thắng và bộ tham số đã chọn ở notebook 04.
+def main() -> dict[str, float]:
+    """Fit the same raw-row pipeline used by the backend and evaluate one holdout."""
+    frame = pd.read_csv(DATA_PATH, dtype={"listing_id": "string", GROUP_COL: "string"})
+    clean, invalid_report = remove_definitely_invalid_rows(frame)
+    invalid_report.to_csv(INVALID_PATH, index=False, encoding="utf-8-sig")
+    train, test = split_by_car(clean)
+    X_train = train.drop(columns=[TARGET, GROUP_COL])
+    y_train = train[TARGET]
+    X_test = test.drop(columns=[TARGET, GROUP_COL])
+    y_test = test[TARGET]
 
-    Dùng đúng tập xe đã giữ lại ở notebook 02 để đối chiếu kết quả cuối.
-    Tách price_vnd làm nhãn và group_id làm khóa chia tập trước khi tạo X.
-    Đóng gói cả bước tạo đặc trưng và tiền xử lý để API nhận thông số xe thô.
-    Nếu học trên log giá, tính sai số sau khi đổi dự đoán về VND.
-    Lưu pipeline và bộ metric từ cùng một lần huấn luyện để báo cáo khớp bản demo.
-    """
-    raise NotImplementedError("TODO: làm sau khi notebook 04 chốt mô hình và best_params.json")
+    model = build_model_pipeline(
+        RandomForestRegressor(n_estimators=500, random_state=RANDOM_STATE, n_jobs=-1),
+        use_standard_scaler=False,
+    )
+    model.fit(X_train, y_train)
+    prediction = model.predict(X_test)
+    metrics = {
+        "mae_vnd": float(mean_absolute_error(y_test, prediction)),
+        "rmse_vnd": float(mean_squared_error(y_test, prediction) ** 0.5),
+        "r2": float(r2_score(y_test, prediction)),
+        "train_rows": int(len(train)),
+        "test_rows": int(len(test)),
+        "invalid_rows_removed": int(invalid_report["row_index"].nunique()) if not invalid_report.empty else 0,
+    }
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    METRICS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, MODEL_PATH)
+    METRICS_PATH.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    return metrics
 
 
 if __name__ == "__main__":
-    main()
+    print(json.dumps(main(), indent=2))

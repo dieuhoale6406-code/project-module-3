@@ -58,7 +58,7 @@ def test_exploratory_ranking_does_not_open_holdout():
 
 
 def test_export_learning_is_train_only_and_columns_match():
-    from data.data_processing.build_processor import encode_export_frames
+    from src.build_processor import encode_export_frames
 
     train = pd.DataFrame({"km": [100., 300., 500.], "model": ["A", "A", "B"],
                           "brand": ["Kia", "Kia", "Honda"]}, index=[8, 9, 10])
@@ -74,7 +74,7 @@ def test_export_learning_is_train_only_and_columns_match():
 
 
 def test_iqr_flags_keep_original_index_and_data():
-    from data.data_processing.build_processor import inspect_outliers
+    from src.build_processor import inspect_outliers
 
     frame = pd.DataFrame({"price_vnd": [100, 100, 120, 120, 1000],
                           "is_imported": [0, 0, 0, 1, 0]}, index=range(4, 9))
@@ -82,3 +82,4 @@ def test_iqr_flags_keep_original_index_and_data():
     assert thresholds["Cột"].tolist() == ["price_vnd"]
     assert flagged.index[flagged].tolist() == [8]
     assert details[0]["Index dòng"] == 8 and len(frame) == 5
+

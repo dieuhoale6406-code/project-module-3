@@ -1,4 +1,3 @@
-"""Pydantic schema cho /predict. Sửa danh sách field nếu nhóm đổi đề tài/feature."""
 from datetime import date
 from typing import Optional
 
@@ -10,21 +9,24 @@ class CarInput(BaseModel):
 
     brand: str = Field(..., examples=["toyota"])
     model: str = Field(..., examples=["Vios"])
-    year: int = Field(..., ge=1990)
-    km: int = Field(..., ge=0, le=1_000_000)
+    year: int = Field(..., ge=1980)
+    km: int | None = Field(None, ge=0, le=1_000_000)
     origin: str | None = Field(None, examples=["Lắp ráp trong nước"])
-    transmission: str = Field(..., examples=["Số tự động"])
+    transmission: str | None = Field(None, examples=["Số tự động"])
     fuel: str = Field(..., examples=["xăng"])
-    engine_l: Optional[float] = Field(None, ge=0, le=10)
+    engine_l: Optional[float] = Field(None, gt=0, le=10)
     seats: int | None = Field(None, ge=2, le=9)
     city: str | None = Field(None, examples=["Đà Nẵng"])
     body_type: str | None = Field(None, examples=["Sedan"])
+    drivetrain: str | None = Field(None, examples=["FWD"])
+    color: str | None = Field(None, examples=["trắng"])
+    posted_at: date | None = Field(None, description="Ngày đăng tin; nếu thiếu, pipeline dùng năm hiện tại để tính tuổi xe.")
 
     @field_validator("year")
     @classmethod
     def valid_year(cls, year: int) -> int:
-        if year > date.today().year:
-            raise ValueError("Năm sản xuất không được vượt quá năm hiện tại.")
+        if year > date.today().year + 1:
+            raise ValueError("Năm xe không thể vượt quá năm hiện tại quá một năm.")
         return year
 
 

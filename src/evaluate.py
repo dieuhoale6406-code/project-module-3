@@ -26,15 +26,13 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import GroupKFold
 
-from src.preprocessing import HIGH_CARD_CAT_COLS, LOW_CARD_CAT_COLS, NUMERIC_COLS
+from src.preprocessing import HIGH_CARD_CAT_COLS, LOW_CARD_CAT_COLS, NUMERIC_COLS, RAW_FEATURE_COLS
 from src.splitting import check_group_split
 
 N_SPLITS = 5                      # GroupKFold 5 fold, chia theo group_id (tin nghi trùng cùng 1 fold)
 METRICS = ["mape", "mae", "rmse", "r2"]
 CV_DIR = Path(__file__).resolve().parents[1] / "results" / "cv"
-FEATURES = {
-    *NUMERIC_COLS, *LOW_CARD_CAT_COLS, *HIGH_CARD_CAT_COLS, "is_luxury", "is_imported",
-}
+FEATURES = set(RAW_FEATURE_COLS)
 
 
 def evaluate(model, X: pd.DataFrame, y: pd.Series, groups: pd.Series, name: str,

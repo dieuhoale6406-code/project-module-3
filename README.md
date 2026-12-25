@@ -56,7 +56,12 @@ Các notebook trong [notebooks](notebooks/) mô tả từng bước phân tích.
 | Tinh chỉnh và huấn luyện cuối | `tuning.py`, `train.py` | 04 |
 | Giải thích dự đoán và phân tích sai số | `explain.py`, `error_analysis.py` | 05 |
 
-Các file chỉ có chú thích là khung chờ triển khai. Giữ mã thử nghiệm trong notebook, đưa hàm dùng chung vào các file trên. `car_inputs.py` phục vụ thử nghiệm hiện có cho đến khi tích hợp pipeline chung.
+Mã tái sử dụng cho feature engineering và preprocessing được đặt trong `src/`, gồm `src/build_processor.py` cho xử lý X/Y và `src/preprocessing.py` cho model/backend. Notebook preprocessing dùng StandardScaler; notebook feature importance không dùng scaler.
+
+
+## Dataset và notebooks v2
+
+CSV cập nhật là [`data/v2/processed/cars_merged.csv`](data/v2/processed/cars_merged.csv). Chạy lần lượt `feature_engineering.ipynb`, `eda_data.ipynb`, `preprocessing.ipynb`, `preprocessing_for_feature_importance.ipynb`, `feature_selection.ipynb` trong `data/data_processing/`. Hướng dẫn và số liệu EDA nằm trong [Insight.md](data/data_processing/Insight.md) và [PipeLineDataProcessing.md](data/data_processing/PipeLineDataProcessing.md). `preprocessing.ipynb` log1p `km_per_year`, `km`, `car_age`, dùng StandardScaler và TransformedTargetRegressor tại `data/v2/processed/data_for_model/`; `preprocessing_for_feature_importance.ipynb` không log và xuất bộ không scale riêng tại `data/v2/processed/data_for_feature_importance/`. `group_id` chỉ phục vụ chia nhóm và không nằm trong X/Y.
 
 ## Tái tạo dữ liệu
 
@@ -126,8 +131,8 @@ python -m src.linear_experiment
 
 - [Rà nhóm](data/audit_groups.py) liệt kê nhóm có thông số mâu thuẫn, nhóm nối bắc cầu vượt ngưỡng ghép trực tiếp và tin đơn thiếu km. Các cờ giúp chọn tin để đối chiếu. Mã giữ nguyên khóa nhóm, không xóa tin hoặc tự nhận diện xe theo giá mới.
 - [Thử nghiệm](src/linear_experiment.py) dùng cùng 5 fold trên 2.760 tin train. [Bảng kết quả](results/linear_experiment.csv) tách riêng khỏi hai mốc gốc trong `results/cv`. MAPE dùng %, MAE và RMSE dùng VND. `negative_count` đếm giá âm trên các phần validation, mỗi tin được đếm một lần.
-- [Bộ xử lý](src/car_inputs.py) nhận tên cột như `CarInput`. Khi học từ CSV, truyền thêm `crawled_at` để tính tuổi theo năm thu thập. Khi người dùng gửi xe qua API, tính tuổi theo năm hiện tại. Tuổi theo đời xe và km/năm chỉ là xấp xỉ. Không dùng giá xe mới, giá rao, URL hay mã nhóm làm biến đầu vào.
-- Dùng `make_pipeline(build_car_preprocessor(), estimator)` để thử cùng cách biến đổi với mô hình khác. Khi gọi `evaluate`, truyền bảng thông số thô `train[CAR_COLUMNS]` và tham số riêng `crawled_at=train["crawled_at"]`. Giữ `group_id` bên ngoài bảng đặc trưng. Tên dòng xe được chuẩn hóa trước khi mã hóa. Median, cờ thiếu và các bộ mã hóa nằm trong pipeline từng fold.
+- [Pipeline chung](src/preprocessing.py) nhận dữ liệu xe thô, tạo feature qua `src/features.py`, fit imputer/encoder cùng estimator; backend nạp pipeline này để dự đoán. Tuổi xe dựa vào posted_at, fallback crawled_at; request API thiếu ngày dùng năm hiện tại.
+- Dùng `build_model_pipeline(estimator, use_standard_scaler=...)` để thử mô hình khác trên dòng dữ liệu thô. Giữ `group_id` bên ngoài X; mỗi fold fit imputer, one-hot và frequency mapping riêng trong pipeline.
 
 Học log giá cùng thông số bổ sung giảm MAPE từ 56,76% xuống 17,22% trong CV. Thêm km/năm cho MAPE 17,12% nhưng làm RMSE tăng từ 516,27 lên 543,90 triệu đồng. Đây là kết quả thử nghiệm trên train, chưa chốt mô hình. CV tính đủ mọi dự đoán, kể cả giá bất hợp lý. API từ chối giá ngoài phạm vi lọc của v1 (50 triệu đến 20 tỷ đồng). Lệnh thử nghiệm không tạo `best_model.joblib`.
 
