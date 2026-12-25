@@ -24,10 +24,13 @@ def build_linear_pipeline(*, log_price: bool = False, annual_km: bool = False):
 
 
 def run_v2_linears(frame: pd.DataFrame, cv_dir: Path = V2_CV_DIR) -> pd.DataFrame:
-    """Hai biến thể kiểm chứng tác động của log giá, tách khỏi điểm v1."""
+    """Các biến thể kiểm chứng tác động của log giá và thông số xe, tách khỏi điểm v1."""
     train, _ = split_by_car(frame)
     dataset_id = training_id(train)
-    results = []
+    results = [evaluate(
+        build_linear_baseline(), baseline_features(train), train.price_vnd, train.group_id,
+        name="linear_regression", count_negative=True, cv_dir=cv_dir, dataset_id=dataset_id,
+    )]
     for name, log_price in (("linear_specs", False), ("linear_specs_log", True)):
         results.append(evaluate(
             build_linear_pipeline(log_price=log_price), train[CAR_COLUMNS], train.price_vnd,

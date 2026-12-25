@@ -93,7 +93,7 @@ def test_modeling_notebook_generates_comparison(cars, monkeypatch):
     for cell in notebook["cells"]:
         if cell["cell_type"] == "code":
             exec("".join(cell["source"]), scope)
-    assert scope["comparison"].name.tolist() == ["dummy_median", "linear_regression"]
+    assert scope["comparison"].name.tolist() == ["dummy_median", "linear_regression_log"]
 
 
 def test_no_ranking_until_all_models_have_matching_folds(cars):
@@ -101,7 +101,7 @@ def test_no_ranking_until_all_models_have_matching_folds(cars):
 
     run_baselines(cars)
     partial = build_comparison(cars, cv.CV_DIR)
-    assert list(partial.name) == ["dummy_median", "linear_regression"]
+    assert list(partial.name) == ["dummy_median", "linear_regression_log"]
     assert partial.candidate_rank.isna().all()
     train, _ = split_by_car(cars)
     for name, value in [("ridge", 1), ("random_forest", 2), ("lightgbm", 2)]:

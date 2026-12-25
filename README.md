@@ -16,7 +16,7 @@ python -m src.sample_size
 
 [Hướng dẫn v2](data/v2/README.md) mô tả đợt thu thập mới, độ phủ ngày đăng và cách tái tạo CSV.
 `year` là năm sản xuất. `posted_at` là ngày đăng do nguồn công bố, có thể là lần đăng lại.
-`crawled_at` là ngày lấy dữ liệu. Khi có ngày đăng hợp lệ, tuổi xe lúc rao bán xấp xỉ bằng năm đăng trừ năm sản xuất.
+`crawled_at` là ngày lấy dữ liệu. Tuổi xe trong tin bằng năm của `posted_at` trừ `year`. Thiếu ngày đăng thì dùng năm của `crawled_at`. Khi định giá qua API, dùng năm hiện tại.
 Giữ riêng dữ liệu và kết quả theo phiên bản. Chia tập lại trên toàn bộ bản đã gộp trước khi làm EDA phục vụ mô hình.
 
 ## Dữ liệu v1

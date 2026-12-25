@@ -1,6 +1,6 @@
-# Định giá ô tô cũ · Báo cáo v2 ngày 24/12/2026
+# Định giá ô tô cũ · Báo cáo v2 ngày 25/12/2026
 
-**Kết luận tạm thời.** Trên cùng các tập validation, Random Forest giảm MAPE từ 17,65% xuống 16,08% khi tăng số tin dùng để học. Cả 5 fold đều cải thiện. Linear dùng log giá đạt RMSE thấp hơn Random Forest. Cần có Ridge và LightGBM trước khi xếp hạng ba ứng viên. Chưa tinh chỉnh, chấm test hay xuất mô hình triển khai.
+**Kết luận tạm thời.** Trên cùng các tập validation, Random Forest đạt MAPE 15,98%, Linear mở rộng dùng log giá đạt 16,51%. Chênh lệch nhỏ hơn độ lệch chuẩn giữa các fold và RMSE gần bằng nhau, nên chưa thể kết luận Random Forest tốt hơn. Cần có Ridge và LightGBM trước khi xếp hạng ba ứng viên. Chưa tinh chỉnh, chấm test hay xuất mô hình triển khai.
 
 ## 1. Dữ liệu và cách chia
 
@@ -16,17 +16,31 @@ Các dòng là trung bình không trọng số của 5 fold. MAPE kèm độ l�
 
 | Phương pháp | MAPE | MAE | RMSE | R² |
 |---|---:|---:|---:|---:|
-| Dự đoán trung vị | 61,28 ± 4,18 | 434,04 | 941,83 | −0,073 |
-| Linear cơ bản | 60,74 ± 3,37 | 356,73 | 697,83 | 0,410 |
-| Linear mở rộng | 42,48 ± 2,65 | 219,48 | 503,55 | 0,691 |
-| Linear mở rộng, log giá | 16,51 ± 1,77 | 137,97 | **374,82** | **0,825** |
-| Random Forest, log giá | **16,08 ± 1,10** | **134,96** | 390,57 | 0,814 |
+| Baseline 1: Dự đoán trung vị | 61,28 ± 4,18 | 434,04 | 941,83 | −0,073 |
+| Baseline 2: Linear cơ bản, log giá | 35,90 ± 1,52 | 291,53 | 635,79 | 0,509 |
+| Mốc cần vượt: Linear mở rộng, log giá | 16,51 ± 1,60 | 137,78 | **376,44** | **0,824** |
+| Random Forest, log giá | **15,98 ± 0,97** | **132,11** | 382,79 | 0,821 |
 
-Linear cơ bản dùng tuổi, km và hãng. Hai dòng Linear mở rộng là thí nghiệm bổ sung để phân biệt tác động của bộ đầu vào và biến đổi log. Với cùng thông số mở rộng, học trực tiếp giá tạo 207 dự đoán âm trên validation, học log giá không tạo dự đoán âm. Không cắt dự đoán khi tính điểm.
+Linear cơ bản dùng tuổi, km và hãng. Linear mở rộng dùng thêm dòng xe và thông số. Ridge, Random Forest và LightGBM cần so với mốc 16,51%, không chỉ với hai baseline. Không cắt dự đoán khi tính điểm.
 
-[Random Forest](../../src/random_forest.py) dùng 100 cây, lấy mẫu có hoàn lại và cố định seed 42. Mỗi cây dự đoán `log1p(price_vnd)`. Lấy trung bình trên thang log rồi dùng `expm1` để trả giá bằng VND. Rừng có thể học tương tác giữa đời xe, dòng xe và số km nhưng khó ngoại suy ra ngoài giá đã gặp. So với Linear log giá, MAPE thấp hơn 0,43 điểm phần trăm, RMSE cao hơn khoảng 15,76 triệu đồng. Chưa có căn cứ kết luận một phương pháp tốt hơn cho mọi mức giá.
+**Vì sao học log giá.** Xe mất giá theo phần trăm, còn mô hình học trực tiếp giá trừ một số tiền cố định mỗi năm. Hai thử nghiệm học giá gốc chỉ dùng để đối chiếu. Linear cơ bản đạt MAPE 59,95% và đoán giá âm cho 162 trong 4.856 tin validation. Linear mở rộng đạt 42,04% và đoán âm 201 tin. Hai bản log giá không có dự đoán âm.
 
-Bộ xử lý đang dùng là [car_inputs.py](../../src/car_inputs.py) cho thử nghiệm, chờ tích hợp pipeline của nhóm. Tuổi xe bằng năm đăng trừ năm sản xuất. Thiếu ngày đăng thì giữ tuổi thiếu, mỗi fold học trung vị trên phần học để điền. Các mô hình mở rộng có cờ thiếu tuổi, không dùng km/năm. Mỗi fold học lại toàn bộ thống kê, mã hóa và chuẩn hóa. Không dùng giá xe mới, mã tin, URL, nguồn hay mã nhóm làm đầu vào.
+[Random Forest](../../src/random_forest.py) dùng 100 cây, lấy mẫu có hoàn lại và cố định seed 42. Mỗi cây dự đoán `log1p(price_vnd)`. Lấy trung bình trên thang log rồi dùng `expm1` để trả giá bằng VND. Rừng có thể học tương tác giữa đời xe, dòng xe và số km nhưng khó ngoại suy ra ngoài giá đã gặp. So với Linear log giá, MAPE thấp hơn 0,53 điểm phần trăm nhưng chỉ thắng 3/5 fold, RMSE cao hơn khoảng 6,34 triệu đồng. Chưa có căn cứ kết luận một phương pháp tốt hơn cho mọi mức giá.
+
+Bộ xử lý đang dùng là [car_inputs.py](../../src/car_inputs.py) cho thử nghiệm, chờ tích hợp pipeline của nhóm. Tuổi xe bằng năm đăng trừ năm sản xuất, thiếu ngày đăng thì dùng năm crawl. Không đưa cờ thiếu ngày đăng vào mô hình. Không dùng km/năm. Mỗi fold học lại toàn bộ thống kê, mã hóa và chuẩn hóa. Không dùng giá xe mới, mã tin, URL, nguồn hay mã nhóm làm đầu vào.
+
+### Vì sao tính tuổi theo năm đăng
+
+Bản ngày 24/12 để trống tuổi của 682 tin train thiếu ngày đăng (14%, đều từ Carpla) rồi điền trung vị, dù đã biết năm sản xuất. Bản này dùng năm crawl cho các tin đó và bỏ cờ thiếu tuổi.
+
+Giữ năm đăng cho các tin còn lại vì giá có dấu hiệu gắn với lúc đăng. Đây là phân tích riêng trên train, mã chưa lưu trong dự án:
+
+- 346 tin Carpla có ngày đăng xuất hiện ở cả v1 và v2, cách nhau khoảng 2 tuần. Không tin nào đổi giá.
+- So xe Carpla cùng dòng, cùng đời và chỉnh theo số km, tin đăng sớm hơn 1 năm có giá cao hơn khoảng 5,8% (khoảng tin cậy 95%: 2,6–9,0%). Mức chênh giữa hai đời xe liền nhau khoảng 7%.
+
+Bằng chứng chưa chắc chắn. Tin tồn tại lâu có thể vốn được rao cao, và chỉ có 2 tuần để đối chiếu giá. So với dùng năm crawl cho mọi tin, Linear mở rộng giảm MAPE từ 16,71% xuống 16,51% ở cả 5 fold, còn Random Forest gần như không đổi.
+
+**Hạn chế.** Với 682 tin thiếu ngày, năm crawl có thể lớn hơn năm đăng nên xe bị tính già hơn. Hai mô hình đoán các tin này thấp hơn giá rao khoảng 7–11% (trung vị). Cần xem lại khi phân tích sai số theo nguồn.
 
 ## 3. Đo tác động của số lượng tin
 
@@ -34,15 +48,15 @@ Bộ xử lý đang dùng là [car_inputs.py](../../src/car_inputs.py) cho thử
 
 | Phương pháp | MAPE với 2.208 tin | MAPE với 3.884–3.885 tin | Mức thay đổi | Số fold giảm MAPE |
 |---|---:|---:|---:|---:|
-| Linear cơ bản | 60,17% | 60,74% | +0,58 điểm % | 1/5 |
-| Linear mở rộng, log giá | 18,19% | 16,51% | −1,68 điểm % | 5/5 |
-| Random Forest | 17,65% | 16,08% | −1,56 điểm % | 5/5 |
+| Linear cơ bản, log giá | 35,97% | 35,90% | −0,07 điểm % | 3/5 |
+| Linear mở rộng, log giá | 18,24% | 16,51% | −1,73 điểm % | 5/5 |
+| Random Forest | 17,63% | 15,98% | −1,65 điểm % | 5/5 |
 
-Chênh lệch tính trước khi làm tròn. Với Random Forest, MAE giảm từ 151,18 xuống 134,96 triệu đồng, RMSE giảm từ 429,17 xuống 390,57 triệu đồng. Kết quả ủng hộ việc tăng số mẫu cho hai mô hình mở rộng trong phạm vi v2. Chưa thể suy ra cùng mức cải thiện khi triển khai ở nguồn khác hoặc thời điểm khác.
+Chênh lệch tính trước khi làm tròn. Với Random Forest, MAE giảm từ 148,22 xuống 132,11 triệu đồng, RMSE giảm từ 420,04 xuống 382,79 triệu đồng. Kết quả ủng hộ việc tăng số mẫu cho hai mô hình mở rộng trong phạm vi v2. Chưa thể suy ra cùng mức cải thiện khi triển khai ở nguồn khác hoặc thời điểm khác.
 
 Xem [tổng hợp](sample_size.csv) và [60 dòng kết quả từng lượt](sample_size_folds.csv). Các mã `split_id` cho phép kiểm tra tập validation khớp với kết quả CV ở mục 2.
 
-## 4. Chạy lại từ gốc dự án trên nhánh local/ml-v2
+## 4. Chạy lại từ gốc dự án
 
 Dùng môi trường đã cài `requirements.txt`. Lần chạy này dùng Python 3.14.3, pandas 3.1.1, NumPy 2.5.5 và scikit-learn 1.9.1.
 
@@ -57,6 +71,6 @@ Có thể chạy riêng `python -m src.random_forest`. [Notebook 04](../../noteb
 
 ## 5. Bàn giao cho nhóm
 
-- **Xuân Vũ** đọc CSV v2, giữ `listing_id` dạng chuỗi, gọi `split_by_car` trước các phân tích phục vụ mô hình. Rà thiếu ngày đăng theo nguồn, không thay bằng ngày crawl. Chạy lại EDA, chọn đặc trưng, hoàn thiện pipeline nhận xe thô và Ridge. Chỉ fit các bước học thống kê trên phần học từng fold.
+- **Xuân Vũ** đọc CSV v2, giữ `listing_id` dạng chuỗi, gọi `split_by_car` trước các phân tích phục vụ mô hình. Tính `car_age` bằng năm đăng trừ `year`, thiếu ngày thì dùng năm crawl. Có thể gọi `listing_age` trong `src/car_inputs.py`. Chạy lại EDA, chọn đặc trưng, hoàn thiện pipeline nhận xe thô và Ridge. Chỉ fit các bước học thống kê trên phần học từng fold.
 - **Trường Vũ** tích hợp LightGBM với cùng phần train và 5 fold. Đối chiếu trường nhập trên giao diện với API và kiểu dữ liệu của pipeline. Không yêu cầu người nhập cung cấp ngày đăng lịch sử khi định giá hiện tại.
-- **Diệu Hòa** bàn giao hàm [evaluate](../../src/evaluate.py) trước khi hai mô hình xuất điểm. Cả hai dùng `dataset_id=training_id(train)`, truyền hai cột ngày riêng khi tính tuổi trong pipeline, đặt tên `ridge` hoặc `lightgbm`. Chạy lại các mô hình với pipeline đã chốt. Khóa cấu hình và phương án đối chiếu v1 trước khi chấm test.
+- **Diệu Hòa** bàn giao hàm [evaluate](../../src/evaluate.py) trước khi hai mô hình xuất điểm. Cả hai dùng `dataset_id=training_id(train)`, truyền riêng `crawled_at` và `posted_at` khi tính tuổi trong pipeline, đặt tên `ridge` hoặc `lightgbm`. Chạy lại các mô hình với pipeline đã chốt. Khóa cấu hình và phương án đối chiếu v1 trước khi chấm test.

@@ -24,13 +24,31 @@ def listings():
     })
 
 
-def test_age_at_posting_and_no_imputed_date(listings):
+def test_age_uses_posting_year_and_falls_back_to_crawl_year(listings):
     for features in [baseline_features, car_features]:
         out = features(listings)
-        assert out.car_age.iloc[0] == 3
-        assert out.car_age.iloc[1:4].isna().all()
+        # Đăng 2023, thiếu ngày, đăng trước năm sản xuất, đăng sau ngày crawl.
+        assert out.car_age.iloc[:4].tolist() == [3, 6, 6, 6]
         assert not {"posted_at", "crawled_at", "price_vnd", "source", "group_id"} & set(out)
-        assert features(listings.drop(columns="posted_at")).car_age.eq(6).all()
+
+
+def test_missing_posting_date_is_not_a_model_input(listings):
+    from src.car_inputs import CAR_COLUMNS, build_car_preprocessor
+
+    # Hai xe cùng tuổi 6, một tin đăng cùng năm crawl và một tin thiếu ngày.
+    rows = listings[CAR_COLUMNS].iloc[[0, 0]].assign(
+        crawled_at="2026-12-15", posted_at=["2026-01-01", None])
+    fitted = build_car_preprocessor().fit(listings)
+    known, missing = np.asarray(fitted.transform(rows))
+    np.testing.assert_array_equal(known, missing)
+
+
+def test_posting_date_must_align_with_fold_inputs(listings):
+    from sklearn.dummy import DummyRegressor
+
+    with pytest.raises(ValueError, match="posted_at"):
+        cv.evaluate(DummyRegressor(), listings[["year"]], listings.price_vnd, listings.group_id,
+                    name="invalid", posted_at=listings.posted_at[::-1], crawled_at=listings.crawled_at)
 
 
 def test_shared_cv_never_writes_v1_results(listings, tmp_path, monkeypatch):
@@ -40,7 +58,7 @@ def test_shared_cv_never_writes_v1_results(listings, tmp_path, monkeypatch):
     run_random_forest(listings, cv_dir=dest)
     assert not cv.CV_DIR.exists()
     table = save_comparison(listings, dest)
-    assert list(table.name) == ["dummy_median", "linear_regression", "random_forest"]
+    assert list(table.name) == ["dummy_median", "linear_regression_log", "random_forest"]
     assert table.candidate_rank.isna().all()
     assert np.isfinite(table["mape_mean"]).all()
 
@@ -65,14 +83,6 @@ def test_audit_reports_repeated_listing_and_rejects_cross_split_duplicate(listin
         review(listings, prior)
 
 
-def test_posting_date_must_align_with_fold_inputs(listings):
-    from sklearn.dummy import DummyRegressor
-
-    with pytest.raises(ValueError, match="posted_at"):
-        cv.evaluate(DummyRegressor(), listings[["year"]], listings.price_vnd, listings.group_id,
-                    name="invalid", posted_at=listings.posted_at[::-1], crawled_at=listings.crawled_at)
-
-
 def test_data_change_invalidates_comparison(listings, tmp_path):
     from src.compare_models import build_comparison
 
@@ -89,7 +99,7 @@ def test_optional_linear_experiments_use_v2_folds_without_ranking(listings, tmp_
     run_baselines(listings, cv_dir=dest)
     run_v2_linears(listings, cv_dir=dest)
     table = save_comparison(listings, dest)
-    assert table.name.tolist()[-2:] == ["linear_specs", "linear_specs_log"]
+    assert table.name.tolist()[-3:] == ["linear_regression", "linear_specs", "linear_specs_log"]
     assert table.candidate_rank.isna().all()
 
 
@@ -115,7 +125,7 @@ def test_size_study_pairs_hold_validation_constant_and_never_fit_test(listings, 
     listings.loc[holdout.index, "price_vnd"] = np.nan
     monkeypatch.setattr(sample_size, "build_random_forest", lambda: DummyRegressor())
     results = sample_size.run_study(listings, small_rows=10, seeds=(7, 8))
-    assert set(results.name) == {"linear_regression", "linear_specs_log", "random_forest"}
+    assert set(results.name) == {"linear_regression_log", "linear_specs_log", "random_forest"}
     assert len(results) == 3 * 5 * 3
     assert results.groupby("fold").split_id.nunique().eq(1).all()
     assert results[results["size"] == "small"].n_train.eq(10).all()

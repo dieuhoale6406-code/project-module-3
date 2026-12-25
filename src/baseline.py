@@ -2,8 +2,9 @@
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
-from sklearn.compose import ColumnTransformer
+from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
 from sklearn.dummy import DummyRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LinearRegression
@@ -23,8 +24,8 @@ def baseline_features(frame: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"car_age": age, "km": frame["km"], "brand": frame["brand"]})
 
 
-def build_linear_baseline():
-    """Giữ nguyên mốc tuyến tính ba đặc trưng để đối chiếu các thí nghiệm."""
+def build_linear_baseline(*, log_price: bool = False):
+    """Mốc tuyến tính ba đặc trưng. Bản log giá học mức giảm theo phần trăm, trả về VND."""
     numeric = make_pipeline(SimpleImputer(strategy="median"), StandardScaler())
     brand = make_pipeline(
         SimpleImputer(strategy="constant", fill_value="unknown"),
@@ -34,21 +35,25 @@ def build_linear_baseline():
         ("numeric", numeric, ["car_age", "km"]),
         ("brand", brand, ["brand"]),
     ])
-    return make_pipeline(preprocess, LinearRegression())
+    model = LinearRegression()
+    if log_price:
+        model = TransformedTargetRegressor(regressor=model, func=np.log1p, inverse_func=np.expm1)
+    return make_pipeline(preprocess, model)
 
 
 def run_baselines(frame: pd.DataFrame, *, cv_dir: Path | None = None) -> pd.DataFrame:
-    """Chấm cả hai mô hình trên cùng các nhóm xe, không sử dụng tập test."""
+    """Chấm cả hai mốc trên cùng các nhóm xe, không sử dụng tập test."""
     train, _ = split_by_car(frame)
     X = baseline_features(train)
     y, groups = train["price_vnd"], train["group_id"]
     dataset_id = training_id(train)
     models = {
         "dummy_median": DummyRegressor(strategy="median"),
-        "linear_regression": build_linear_baseline(),
+        "linear_regression_log": build_linear_baseline(log_price=True),
     }
     return pd.concat(
-        [evaluate(model, X, y, groups, name=name, cv_dir=cv_dir, dataset_id=dataset_id)
+        [evaluate(model, X, y, groups, name=name, cv_dir=cv_dir, dataset_id=dataset_id,
+                  count_negative=True)
          for name, model in models.items()],
         ignore_index=True,
     )

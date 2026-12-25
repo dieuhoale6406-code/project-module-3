@@ -10,10 +10,10 @@ from src.linear_experiment import run_v2_linears
 from src.evaluate import V2_CV_DIR, V2_DATA, METRICS, grouped_folds, training_id
 from src.splitting import split_by_car
 
-BASELINES = ("dummy_median", "linear_regression")
+BASELINES = ("dummy_median", "linear_regression_log")
 CANDIDATES = ("ridge", "random_forest", "lightgbm")
 NAMES = BASELINES + CANDIDATES
-EXPERIMENTS = ("linear_specs", "linear_specs_log")
+EXPERIMENTS = ("linear_regression", "linear_specs", "linear_specs_log")
 SUMMARY = [f"{metric}_{stat}" for metric in METRICS for stat in ("mean", "std")]
 
 

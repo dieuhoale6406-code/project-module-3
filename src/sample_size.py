@@ -27,7 +27,7 @@ def run_study(frame, small_rows=2208, seeds=(42, 43, 44)):
     y = train.price_vnd
     raw = train[CAR_COLUMNS + ["posted_at", "crawled_at"]]
     models = {
-        "linear_regression": (build_linear_baseline(), baseline_features(train)),
+        "linear_regression_log": (build_linear_baseline(log_price=True), baseline_features(train)),
         "linear_specs_log": (build_linear_pipeline(log_price=True), raw),
         "random_forest": (build_random_forest(), raw),
     }

@@ -11,7 +11,7 @@ Chạy `python -m src.leakage_review` tại thư mục dự án.
 
 - Khóa (nguồn, mã tin) duy nhất. Không trùng URL hay nhóm xe giữa train và test hoặc hai phía của mỗi fold. Mỗi tin trong 4856 tin train tham gia validation đúng một lần.
 - Tách bằng `split_by_car` trước khi chạy GroupKFold 5 fold. Mỗi lần fit dùng bản sao pipeline mới. Giá là nhãn. Mã nhóm chỉ phục vụ chia tập. Tiêu đề, URL, nguồn, mã tin và giá xe mới không vào mô hình.
-- Có 682 tin train thiếu ngày đăng. Tuổi thiếu được điền bằng trung vị của phần học trong từng fold. Random Forest có thêm cờ thiếu tuổi. Không dùng ngày crawl thay ngày đăng.
+- Tuổi xe tính theo năm đăng. Có 682 tin train thiếu ngày đăng, đều từ Carpla, dùng năm thu thập thay thế. Không đưa cờ thiếu ngày đăng vào mô hình vì có thể lộ nguồn tin.
 - Bảng so sánh kiểm tra cùng dữ liệu train, mã fold và các chỉ số tổng hợp. Chưa chấm test v2.
 
 ## Rủi ro còn lại

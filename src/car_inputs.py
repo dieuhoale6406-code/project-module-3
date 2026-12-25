@@ -16,7 +16,7 @@ CAR_COLUMNS = ["year", *SPECS, *CATEGORIES]
 
 
 def listing_age(frame: pd.DataFrame) -> pd.Series:
-    """V2 chỉ tính tuổi khi xác nhận được ngày đăng. V1 dùng năm thu thập."""
+    """Tuổi lúc đăng tin vì giá thường giữ nguyên từ lúc đăng. Thiếu ngày thì dùng năm thu thập."""
     collected = pd.to_datetime(frame["crawled_at"], format="mixed")
     age = collected.dt.year - frame["year"]
     if age.isna().any() or (age < 0).any():
@@ -24,8 +24,8 @@ def listing_age(frame: pd.DataFrame) -> pd.Series:
     if "posted_at" not in frame:
         return age
     posted = pd.to_datetime(frame["posted_at"], format="%Y-%m-%d", errors="coerce")
-    years = posted.dt.year - frame["year"]
-    return years.where((posted <= collected) & (years >= 0))
+    at_posting = posted.dt.year - frame["year"]
+    return at_posting.where((posted <= collected) & (at_posting >= 0), age).astype("int64")
 
 
 def car_features(frame: pd.DataFrame, *, annual_km: bool = False) -> pd.DataFrame:
@@ -67,7 +67,7 @@ def build_car_preprocessor(*, annual_km: bool = False):
         numbers.append("km_per_year")
     encode = ColumnTransformer([
         ("numeric", numeric, numbers),
-        ("missing", MissingIndicator(features="all"), [*SPECS, "car_age"]),
+        ("missing", MissingIndicator(features="all"), SPECS),
         ("model", OneHotEncoder(min_frequency=3, handle_unknown="infrequent_if_exist"), ["model"]),
         ("labels", OneHotEncoder(handle_unknown="ignore"), [c for c in CATEGORIES if c != "model"]),
     ], sparse_threshold=1.0)
