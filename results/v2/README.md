@@ -1,6 +1,6 @@
 # Định giá ô tô cũ · Báo cáo v2 ngày 25/12/2026
 
-**Kết luận tạm thời.** Trên cùng các tập validation, Random Forest đạt MAPE 15,98%, Linear mở rộng dùng log giá đạt 16,51%. Chênh lệch nhỏ hơn độ lệch chuẩn giữa các fold và RMSE gần bằng nhau, nên chưa thể kết luận Random Forest tốt hơn. Cần có Ridge và LightGBM trước khi xếp hạng ba ứng viên. Chưa tinh chỉnh, chấm test hay xuất mô hình triển khai.
+**Kết luận tạm thời.** Trên cùng các tập validation, Random Forest đạt MAPE 15,98%, Linear mở rộng dùng log giá đạt 16,51%, còn LightGBM cấu hình mặc định đạt 17,69%. Cần có thêm Ridge và thống nhất bộ tiền xử lý chung trước khi xếp hạng chính thức ba ứng viên. Chưa tinh chỉnh, chấm test hay xuất mô hình triển khai.
 
 ## 1. Dữ liệu và cách chia
 
@@ -20,12 +20,15 @@ Các dòng là trung bình không trọng số của 5 fold. MAPE kèm độ l�
 | Baseline 2: Linear cơ bản, log giá | 35,90 ± 1,52 | 291,53 | 635,79 | 0,509 |
 | Mốc cần vượt: Linear mở rộng, log giá | 16,51 ± 1,60 | 137,78 | **376,44** | **0,824** |
 | Random Forest, log giá | **15,98 ± 0,97** | **132,11** | 382,79 | 0,821 |
+| LightGBM mặc định, log giá | 17,69 ± 1,20 | 153,66 | 419,75 | 0,786 |
 
 Linear cơ bản dùng tuổi, km và hãng. Linear mở rộng dùng thêm dòng xe và thông số. Ridge, Random Forest và LightGBM cần so với mốc 16,51%, không chỉ với hai baseline. Không cắt dự đoán khi tính điểm.
 
 **Vì sao học log giá.** Xe mất giá theo phần trăm, còn mô hình học trực tiếp giá trừ một số tiền cố định mỗi năm. Hai thử nghiệm học giá gốc chỉ dùng để đối chiếu. Linear cơ bản đạt MAPE 59,95% và đoán giá âm cho 162 trong 4.856 tin validation. Linear mở rộng đạt 42,04% và đoán âm 201 tin. Hai bản log giá không có dự đoán âm.
 
 [Random Forest](../../src/random_forest.py) dùng 100 cây, lấy mẫu có hoàn lại và cố định seed 42. Mỗi cây dự đoán `log1p(price_vnd)`. Lấy trung bình trên thang log rồi dùng `expm1` để trả giá bằng VND. Rừng có thể học tương tác giữa đời xe, dòng xe và số km nhưng khó ngoại suy ra ngoài giá đã gặp. So với Linear log giá, MAPE thấp hơn 0,53 điểm phần trăm nhưng chỉ thắng 3/5 fold, RMSE cao hơn khoảng 6,34 triệu đồng. Chưa có căn cứ kết luận một phương pháp tốt hơn cho mọi mức giá.
+
+[LightGBM](../../src/lightgbm.py) dùng cấu hình mặc định trước tuning (100 cây boosting tuần tự, `learning_rate=0.1`, `num_leaves=31`, `min_child_samples=20`, seed 42) trên `log1p(price_vnd)` và đổi ngược bằng `expm1`. Với ma trận one-hot thưa của `model`, ngưỡng mặc định `min_child_samples=20` khiến cây không tách nhánh trên các dòng xe xuất hiện dưới 20 tin trong phần học của từng fold, nên MAPE trước tuning đạt 17,69% (cao hơn mốc Linear mở rộng 1,18 điểm phần trăm). Siêu tham số và cách mã hóa biến phân loại sẽ chỉ xem xét ở bước tinh chỉnh trên train sau khi đủ ba ứng viên.
 
 Bộ xử lý đang dùng là [car_inputs.py](../../src/car_inputs.py) cho thử nghiệm, chờ tích hợp pipeline của nhóm. Tuổi xe bằng năm đăng trừ năm sản xuất, thiếu ngày đăng thì dùng năm crawl. Không đưa cờ thiếu ngày đăng vào mô hình. Không dùng km/năm. Mỗi fold học lại toàn bộ thống kê, mã hóa và chuẩn hóa. Không dùng giá xe mới, mã tin, URL, nguồn hay mã nhóm làm đầu vào.
 
@@ -67,7 +70,7 @@ python -m src.sample_size
 python -m pytest -q
 ```
 
-Có thể chạy riêng `python -m src.random_forest`. [Notebook 04](../../notebooks/04_Modeling.ipynb) đọc và đối chiếu điểm đã lưu. Nếu dữ liệu hoặc bộ xử lý đổi, chạy lại toàn bộ phương pháp trước khi so sánh.
+Có thể chạy riêng `python -m src.random_forest` hoặc `python -m src.lightgbm`. [Notebook 04](../../notebooks/04_Modeling.ipynb) đọc và đối chiếu điểm đã lưu. Nếu dữ liệu hoặc bộ xử lý đổi, chạy lại toàn bộ phương pháp trước khi so sánh.
 
 ## 5. Bàn giao cho nhóm
 
