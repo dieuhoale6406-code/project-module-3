@@ -1,19 +1,21 @@
 from datetime import date
+import io
+import warnings
 
 from fastapi.testclient import TestClient
+import joblib
 import numpy as np
 import pandas as pd
 import pytest
 from sklearn.dummy import DummyRegressor
-from sklearn.impute import SimpleImputer
 
 from backend.main import app
 from backend.schemas import CarInput
 from src import evaluate as cv
 from src.baseline import run_baselines
-from src.car_inputs import CAR_COLUMNS
+from src.car_inputs import CAR_COLUMNS, CATEGORIES
 from src.compare_models import save_comparison
-from src.lightgbm import build_lightgbm, run_lightgbm
+from src.lightgbm import LightGBMCarPreprocessor, build_lightgbm, run_lightgbm
 from src.random_forest import run_random_forest
 from src.splitting import split_by_car
 
@@ -55,29 +57,69 @@ def v2_listings():
     })
 
 
-def test_lightgbm_refits_per_fold_and_never_uses_holdout(v2_listings, tmp_path, monkeypatch):
+def test_lightgbm_refits_categories_per_fold_and_never_uses_holdout(v2_listings, tmp_path, monkeypatch):
     dest = tmp_path / "v2/cv"
     train, holdout = split_by_car(v2_listings)
+    labeled = v2_listings.copy()
+    labeled.loc[holdout.index, "model"] = "HoldoutOnlyModel"
+
     fits: list[set[int]] = []
-    original = SimpleImputer.fit
+    seen_models: list[list[str]] = []
+    original = LightGBMCarPreprocessor.fit
 
-    def record(self, X, *args, **kwargs):
+    def record(self, X, y=None):
         fits.append(set(X.index))
-        return original(self, X, *args, **kwargs)
+        fitted = original(self, X, y)
+        seen_models.append(list(fitted.categories_["model"]))
+        return fitted
 
-    monkeypatch.setattr(SimpleImputer, "fit", record)
-    result = run_lightgbm(v2_listings, cv_dir=dest)
+    monkeypatch.setattr(LightGBMCarPreprocessor, "fit", record)
+    result = run_lightgbm(labeled, cv_dir=dest)
     assert result.name.item() == "lightgbm"
     assert len(fits) == 5
-    for seen in fits:
+    for seen, models in zip(fits, seen_models):
         assert seen <= set(train.index)
         assert set(train.loc[list(seen), "group_id"]).isdisjoint(
             train.drop(index=list(seen)).group_id
         )
+        assert "holdoutonlymodel" not in models
 
-    tampered = v2_listings.copy()
+    tampered = labeled.copy()
     tampered.loc[holdout.index, "price_vnd"] = -999.0
     pd.testing.assert_frame_equal(result, run_lightgbm(tampered, cv_dir=tmp_path / "v2_check/cv"))
+
+
+def test_lightgbm_preprocessor_handles_unseen_categories_without_warnings(v2_listings):
+    train, _ = split_by_car(v2_listings)
+    train_inputs = train[CAR_COLUMNS].assign(
+        crawled_at=train.crawled_at, posted_at=train.posted_at,
+    )
+    unseen = pd.DataFrame([{
+        "brand": "UnknownBrand",
+        "model": "NeverSeen 99",
+        "year": 2022,
+        "km": np.nan,
+        "origin": None,
+        "transmission": "Số tự động",
+        "fuel": "điện",
+        "engine_l": 2.0,
+        "seats": None,
+        "body_type": None,
+    }])
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        prep = LightGBMCarPreprocessor().fit(train_inputs)
+        transformed = prep.transform(unseen)
+
+    assert not caught
+    assert list(transformed.columns) == list(prep.get_feature_names_out())
+    for col in CATEGORIES:
+        assert isinstance(transformed[col].dtype, pd.CategoricalDtype)
+    assert transformed["brand"].isna().all()
+    assert transformed["model"].isna().all()
+    assert transformed["engine_l"].isna().all()
+    assert not {"posted_at", "crawled_at"} & set(transformed.columns)
 
 
 def test_lightgbm_aligns_with_shared_v2_folds_and_ranks_when_complete(v2_listings, tmp_path):
@@ -143,17 +185,26 @@ def test_lightgbm_aligns_with_shared_v2_folds_and_ranks_when_complete(v2_listing
         "body_type": "SUV",
     },
 ])
-def test_lightgbm_predicts_api_payload_without_historical_dates(v2_listings, monkeypatch, payload):
+def test_lightgbm_serializes_and_predicts_api_payload_without_historical_dates(
+    v2_listings, monkeypatch, payload
+):
     train, _ = split_by_car(v2_listings)
     train_inputs = train[CAR_COLUMNS].assign(
         crawled_at=train.crawled_at, posted_at=train.posted_at,
     )
-    model = build_lightgbm().fit(train_inputs, train.price_vnd)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        model = build_lightgbm().fit(train_inputs, train.price_vnd)
+        buffer = io.BytesIO()
+        joblib.dump(model, buffer)
+        buffer.seek(0)
+        loaded = joblib.load(buffer)
 
+    assert not caught
     validated = CarInput(**payload)
     assert not hasattr(validated, "posted_at") and not hasattr(validated, "crawled_at")
 
-    monkeypatch.setattr("backend.main.MODEL", model)
+    monkeypatch.setattr("backend.main.MODEL", loaded)
     response = TestClient(app).post("/predict", json=payload)
     assert response.status_code == 200
     body = response.json()

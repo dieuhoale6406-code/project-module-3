@@ -6,22 +6,54 @@ from pathlib import Path
 from lightgbm import LGBMRegressor
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import TransformedTargetRegressor
 from sklearn.pipeline import make_pipeline
 
-from src.car_inputs import CAR_COLUMNS, build_car_preprocessor
+from src.car_inputs import CAR_COLUMNS, CATEGORIES, car_features
 from src.evaluate import V2_DATA, evaluate, training_id
 from src.splitting import split_by_car
 
 
-def build_lightgbm(*, preprocessor=None, **params):
+class LightGBMCarPreprocessor(BaseEstimator, TransformerMixin):
+    """Dùng chung car_features nhưng giữ cột phân loại kiểu category bản địa cho LightGBM."""
+
+    def __init__(self, *, annual_km: bool = False):
+        self.annual_km = annual_km
+
+    def fit(self, X: pd.DataFrame, y=None):
+        features = car_features(X, annual_km=self.annual_km)
+        self.categories_ = {
+            col: sorted(features[col].astype("string").dropna().unique().tolist())
+            for col in CATEGORIES
+        }
+        self.numeric_columns_ = [col for col in features.columns if col not in CATEGORIES]
+        self.feature_names_out_ = list(features.columns)
+        return self
+
+    def transform(self, X: pd.DataFrame) -> pd.DataFrame:
+        features = car_features(X, annual_km=self.annual_km)
+        out = pd.DataFrame(index=features.index)
+        for col in self.numeric_columns_:
+            out[col] = pd.to_numeric(features[col], errors="coerce").astype("float64")
+        for col in CATEGORIES:
+            known = set(self.categories_[col])
+            values = [val if val in known else np.nan for val in features[col].tolist()]
+            out[col] = pd.Categorical(values, categories=self.categories_[col])
+        return out[self.feature_names_out_]
+
+    def get_feature_names_out(self, input_features=None):
+        return np.asarray(self.feature_names_out_, dtype=object)
+
+
+def build_lightgbm(*, preprocessor=None, annual_km: bool = False, **params):
     """Cấu hình trước tuning. Học trên log giá và trả kết quả bằng VND."""
     defaults = dict(n_estimators=100, random_state=42, n_jobs=1, verbosity=-1)
     booster = LGBMRegressor(**{**defaults, **params})
     price = TransformedTargetRegressor(
         regressor=booster, func=np.log1p, inverse_func=np.expm1,
     )
-    steps = build_car_preprocessor() if preprocessor is None else preprocessor
+    steps = LightGBMCarPreprocessor(annual_km=annual_km) if preprocessor is None else preprocessor
     return make_pipeline(steps, price)
 
 
