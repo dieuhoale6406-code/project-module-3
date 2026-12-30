@@ -1,0 +1,19 @@
+{
+  "model": "Ridge",
+  "target_transform": "log1p/expm1",
+  "best_alpha": 1.0,
+  "n_splits": 5,
+  "train_rows": 4856,
+  "n_features": 325,
+  "cv_metrics": {
+    "name": "ridge",
+    "mape_mean": 15.24822259613748,
+    "mape_std": 1.2922189045509216,
+    "mae_mean": 135940766.29469746,
+    "mae_std": 11907740.66271412,
+    "rmse_mean": 405390233.207082,
+    "rmse_std": 118209803.74196233,
+    "r2_mean": 0.7945222328901869,
+    "r2_std": 0.09718761996183047
+  }
+}

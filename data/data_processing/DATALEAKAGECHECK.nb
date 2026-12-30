@@ -1,0 +1,41 @@
+# BÁO CÁO KIỂM TRA DATA LEAKAGE (DATALEAKAGECHECK)
+
+- **Thời điểm chạy**: 2026-12-30 21:53:07
+- **Bộ dữ liệu kiểm tra**: `data/v2/processed/data_for_model/` (`X_train=(4856, 325)`, `X_test=(1207, 325)`, `raw=(6063, 25)`)
+- **Kết luận tổng thể**: **PASS — Không phát hiện rò rỉ dữ liệu**
+
+---
+
+## 1. Kiểm tra feature có chứa target hay không
+- **Kết quả**: **PASS**
+- Các cột bị cấm (`price_vnd`, `new_price_vnd`, `new_price_level`, `group_id`, `listing_id`, `url`, `title`, `posted_at`, `crawled_at`) trong `feature_columns`: `[]`
+- Các cột bị cấm trong `X_train` đã mã hóa: `[]`
+- Danh sách cột `X_train` khớp `X_test`: `True` (`325` cột)
+- Số feature có `|corr| >= 0.95` với `price_vnd`: `0`; với `log1p(price_vnd)`: `0`
+- Top 5 feature có tương quan cao nhất với `log1p(price_vnd)`:
+  - `drivetrain_awd`: `|r| = 0.4565`
+  - `year`: `|r| = 0.4446`
+  - `engine_l`: `|r| = 0.4187`
+  - `transmission_số tay`: `|r| = 0.3694`
+  - `car_age`: `|r| = 0.3578`
+
+## 2. Kiểm tra dữ liệu train/test có trùng nhau không
+- **Kết quả**: **PASS**
+- Kích thước chia tập: `train = 4856` dòng, `test = 1207` dòng (tổng `6063/6063` dòng)
+- Khớp 100% với `src.splitting.split_by_car(cars_merged.csv)` trên nhánh `main`: `True`
+- Số `index` trùng giữa train và test: `0`
+- Số `group_id` (cùng 1 xe) trùng giữa train và test: `0`
+- Số `url` trùng giữa train và test: `0`
+- Số cặp `(source, listing_id)` trùng giữa train và test: `0`
+- Ghi chú: số dòng `X_test` có vector đặc trưng giống hệt một dòng trong `X_train` (khác `group_id`, tức hai xe khác nhau nhưng cùng cấu hình/thông số): `9`
+
+## 3. Kiểm tra thông tin tương lai và dữ liệu không hợp lệ
+- **Kết quả**: **PASS**
+- Số xe có `year > observed_year` (năm sản xuất sau năm đăng/cào tin): `0`
+- Số tin có `posted_at > crawled_at`: `0`
+- Số dòng có `car_age < 0`: `0`; `km_per_year < 0`: `0`
+- Số dòng vi phạm quy tắc cứng (`find_definitely_invalid_values`, không loại theo `doors`): `0`
+- Số giá trị `NaN` trong `X_train` / `X_test`: `0` / `0`
+- Số giá trị `Inf` trong `X_train` / `X_test`: `0` / `0`
+- Số giá trị nhãn không hợp lệ (`<= 0`, `NaN`, `Inf`) trong `Y_train` / `Y_test`: `0` / `0`
+- `StandardScaler` chỉ fit trên `train` (`max |mean(X_train[scaled])| = 2.19e-14`): `True`

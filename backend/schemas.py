@@ -25,8 +25,8 @@ class CarInput(BaseModel):
     @field_validator("year")
     @classmethod
     def valid_year(cls, year: int) -> int:
-        if year > date.today().year + 1:
-            raise ValueError("Năm xe không thể vượt quá năm hiện tại quá một năm.")
+        if year > date.today().year:
+            raise ValueError("Năm sản xuất không được vượt quá năm hiện tại.")
         return year
 
 

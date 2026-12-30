@@ -37,8 +37,8 @@ def add_features(frame: pd.DataFrame) -> pd.DataFrame:
     year = pd.to_numeric(result["year"], errors="coerce") if "year" in result else missing_numeric.copy()
     km = pd.to_numeric(result["km"], errors="coerce") if "km" in result else missing_numeric.copy()
     engine = pd.to_numeric(result["engine_l"], errors="coerce") if "engine_l" in result else missing_numeric.copy()
-    fuel = _text_key(result["fuel"]) if "fuel" in result else pd.Series(pd.NA, index=result.index, dtype="string")
-    electric = fuel.isin(ELECTRIC_FUELS)
+    fuel = _text_key(result["fuel"]) if "fuel" in result else pd.Series(np.nan, index=result.index, dtype="object")
+    electric = fuel.isin(ELECTRIC_FUELS).fillna(False).astype(bool)
     # Electric cars do not have a combustion-engine displacement feature.
     if "engine_l" in result:
         result.loc[electric, "engine_l"] = np.nan
@@ -51,7 +51,7 @@ def add_features(frame: pd.DataFrame) -> pd.DataFrame:
     denominator = age.clip(lower=1)
     result["km_per_year"] = km / denominator
 
-    km_category = pd.Series(pd.NA, index=result.index, dtype="string")
+    km_category = pd.Series(np.nan, index=result.index, dtype="object")
     km_category.loc[km < 20_000] = "very low"
     km_category.loc[(km >= 20_000) & (km < 50_000)] = "low"
     km_category.loc[(km >= 50_000) & (km < 100_000)] = "medium"
@@ -59,9 +59,9 @@ def add_features(frame: pd.DataFrame) -> pd.DataFrame:
     km_category.loc[km > 150_000] = "very high"
     result["km_category"] = km_category
 
-    engine_category = pd.Series(pd.NA, index=result.index, dtype="string")
+    engine_category = pd.Series(np.nan, index=result.index, dtype="object")
     engine_category.loc[electric] = "electric"
-    combustion = ~electric & engine.notna()
+    combustion = (~electric) & engine.notna()
     engine_category.loc[combustion & (engine < 1.5)] = "under 1.5l"
     engine_category.loc[combustion & (engine >= 1.5) & (engine < 2.0)] = "1.5-2l"
     engine_category.loc[combustion & (engine >= 2.0) & (engine <= 3.0)] = "2-3l"

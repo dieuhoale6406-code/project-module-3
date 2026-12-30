@@ -24,10 +24,11 @@ def rank_features(X_train: pd.DataFrame, y_train: pd.Series, source_columns,
 
     def original_attribute(name):
         # ColumnTransformer prefixes branch names such as numeric__year.
-        candidate = name.split("__", 1)[-1]
-        for col in eligible:
-            if candidate == col or candidate.startswith(col + "_"):
-                return col
+        # Check raw name first so values like fuel___missing__ are not split on "__".
+        for candidate in (name, name.split("__", 1)[-1]):
+            for col in eligible:
+                if candidate == col or candidate.startswith(col + "_"):
+                    return col
         raise ValueError(f"Cột không thuộc tập đặc trưng thăm dò: {name}")
 
     original = [original_attribute(name) for name in X_train.columns]

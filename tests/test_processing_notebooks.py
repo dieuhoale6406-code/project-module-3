@@ -8,7 +8,7 @@ import pandas as pd
 from src.features import add_features
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data" / "processed"
+DATA = ROOT / "data" / "v2" / "processed"
 
 
 def test_feature_engineering_preserves_export_and_input():
@@ -30,7 +30,9 @@ def test_feature_boundaries_and_index():
     assert result.km_category.dropna().tolist() == [
         "very low", "low", "medium", "high", "high", "very high"]
     assert result.engine_category.dropna().tolist() == [
-        "small", "compact", "medium", "large", "large", "very large"]
+        "under 1.5l", "under 1.5l", "1.5-2l", "2-3l", "2-3l", "over 3l"]
+    assert result.km_category.iloc[-1] is not pd.NA and np.isnan(result.km_category.iloc[-1])
+    assert result.engine_category.iloc[-1] is not pd.NA and np.isnan(result.engine_category.iloc[-1])
 
 
 def test_importance_combines_dummies_and_excludes_target():
@@ -45,7 +47,7 @@ def test_importance_combines_dummies_and_excludes_target():
     scores = by_column.set_index("Thuộc tính")["Feature importance"]
     assert np.isclose(scores.sum(), 1)
     assert scores["price_vnd"] == scores["group_id"] == 0
-    assert len(SELECTED_COLUMNS) == 18
+    assert len(SELECTED_COLUMNS) == 19
     assert SELECTED_COLUMNS[-2:] == ["price_vnd", "group_id"]
 
 

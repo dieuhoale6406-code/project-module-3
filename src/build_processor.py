@@ -38,6 +38,8 @@ def encode_export_frames(
     onehot_order: Iterable[str] = (),
     use_standard_scaler: bool = False,
     log1p_columns: Iterable[str] = (),
+    freq_columns: Iterable[str] = ("model", "city"),
+    min_frequency: int | None = None,
 ):
     """Fit imputation/encoders/scaler on train and transform a matching frame."""
     if not train.columns.equals(other.columns) or not train.columns.is_unique:
@@ -47,7 +49,7 @@ def encode_export_frames(
     left, right = train.copy(), other.copy()
     median = [c for c in ["engine_l", "km", "seats", "doors", "car_age", "km_per_year"] if c in left]
     unknown = [c for c in ["color", "origin", "body_type", "drivetrain"] if c in left]
-    freq = [c for c in ["model", "city"] if c in left]
+    freq = [c for c in freq_columns if c in left]
     imputer = SimpleImputer(strategy="median", keep_empty_features=True)
     if median:
         left[median] = imputer.fit_transform(left[median])
@@ -75,7 +77,14 @@ def encode_export_frames(
             frame[column] = frame[column].map(mappings[column]).fillna(0.0).astype(float)
     onehot = [c for c in onehot_order if c in text and c not in freq]
     onehot += [c for c in text if c not in freq and c not in onehot]
-    encoder = OneHotEncoder(handle_unknown="ignore", sparse_output=False)
+    if min_frequency is not None:
+        encoder = OneHotEncoder(
+            handle_unknown="infrequent_if_exist",
+            min_frequency=min_frequency,
+            sparse_output=False,
+        )
+    else:
+        encoder = OneHotEncoder(handle_unknown="ignore", sparse_output=False)
     if onehot:
         encoder.fit(left[onehot])
     names = encoder.get_feature_names_out(onehot).tolist() if onehot else []
@@ -110,15 +119,26 @@ def encode_export_frames(
 
 class DataFrameProcessor:
     """Fitted-on-train transform for selected train/test DataFrame pairs."""
-    def __init__(self, *, use_standard_scaler: bool = False, log1p_columns=()):
+    def __init__(
+        self,
+        *,
+        use_standard_scaler: bool = False,
+        log1p_columns=(),
+        freq_columns=("model", "city"),
+        min_frequency: int | None = None,
+    ):
         self.use_standard_scaler = use_standard_scaler
         self.log1p_columns = tuple(log1p_columns)
+        self.freq_columns = tuple(freq_columns)
+        self.min_frequency = min_frequency
 
     def fit_transform(self, train: pd.DataFrame, other: pd.DataFrame, *, onehot_order=()):
         return encode_export_frames(
             train, other, onehot_order=onehot_order,
             use_standard_scaler=self.use_standard_scaler,
             log1p_columns=self.log1p_columns,
+            freq_columns=self.freq_columns,
+            min_frequency=self.min_frequency,
         )
 
 
@@ -127,11 +147,16 @@ def build_processor(
     *,
     include_km_per_year: bool = True,
     log1p_columns=(),
+    freq_columns=("model", "city"),
+    min_frequency: int | None = None,
 ):
     """Build the reusable CSV processor; scaler/log transforms are configurable."""
     # Keep the model-oriented preprocessor available from this module too.
     processor = DataFrameProcessor(
-        use_standard_scaler=use_standard_scaler, log1p_columns=log1p_columns
+        use_standard_scaler=use_standard_scaler,
+        log1p_columns=log1p_columns,
+        freq_columns=freq_columns,
+        min_frequency=min_frequency,
     )
     processor.model_preprocessor = build_preprocessor(
         use_standard_scaler=use_standard_scaler,

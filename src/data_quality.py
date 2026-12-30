@@ -42,9 +42,8 @@ def find_definitely_invalid_values(frame: pd.DataFrame) -> pd.DataFrame:
     if "seats" in frame:
         seats = pd.to_numeric(frame["seats"], errors="coerce")
         add("seats", seats.notna() & ((seats < 2) | (seats > 9)), "Xe trong phạm vi dự án phải có từ 2 đến 9 chỗ.")
-    if "doors" in frame:
-        doors = pd.to_numeric(frame["doors"], errors="coerce")
-        add("doors", doors.notna() & ((doors <= 0) | (doors > 5)), "Số cửa phải từ 1 đến 5; 0 hoặc trên 5 là không hợp lý.")
+    # Cột doors không dùng để train nên không loại xe theo số cửa (giữ lại xe Hiace 0 cửa
+    # để tập train/test sau split_by_car khớp với main).
     if not records:
         return pd.DataFrame(columns=["row_index", "column", "value", "reason", *context_columns])
     return pd.DataFrame(records)

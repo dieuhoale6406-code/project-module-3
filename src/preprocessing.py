@@ -18,10 +18,10 @@ TARGET = "price_vnd"
 GROUP_COL = "group_id"
 NUMERIC_COLS = ["year", "km", "engine_l", "seats", "car_age", "km_per_year"]
 LOW_CARD_CAT_COLS = [
-    "brand", "fuel", "transmission", "origin", "body_type", "drivetrain",
+    "brand", "model", "city", "fuel", "transmission", "origin", "body_type", "drivetrain",
     "color", "engine_category", "km_category",
 ]
-HIGH_CARD_CAT_COLS = ["model", "city"]
+HIGH_CARD_CAT_COLS: list[str] = []
 RAW_FEATURE_COLS = [
     "brand", "model", "year", "km", "fuel", "origin", "transmission",
     "engine_l", "seats", "city", "body_type", "drivetrain", "color",
@@ -116,12 +116,14 @@ def build_preprocessor(
         ("normalize", FunctionTransformer(_normalize_text_matrix, validate=False, feature_names_out="one-to-one")),
         ("frequency", FrequencyEncoder()),
     ])
+    transformers = [
+        ("numeric", numeric, numeric_columns),
+        ("categorical", categorical, LOW_CARD_CAT_COLS),
+    ]
+    if HIGH_CARD_CAT_COLS:
+        transformers.append(("frequency", frequency, HIGH_CARD_CAT_COLS))
     return ColumnTransformer(
-        transformers=[
-            ("numeric", numeric, numeric_columns),
-            ("categorical", categorical, LOW_CARD_CAT_COLS),
-            ("frequency", frequency, HIGH_CARD_CAT_COLS),
-        ],
+        transformers=transformers,
         remainder="drop",
         verbose_feature_names_out=True,
     )
