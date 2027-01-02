@@ -1,18 +1,70 @@
-"""Tạo đặc trưng mới từ cột gốc. Dùng trong Pipeline qua FunctionTransformer(add_features).
-
-Chỉ được dùng thông tin của CHÍNH dòng đó (không dùng giá, không thống kê trên cả bảng),
-để có thể chạy an toàn trước bước chia fold.
-"""
+"""Stateless, row-level feature engineering shared by models and the API."""
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
-LUXURY_BRANDS = {"mercedes-benz", "bmw", "audi", "lexus", "porsche", "land-rover", "volvo"}
+ELECTRIC_FUELS = {"điện", "electric", "ev", "điện thuần"}
 
 
-def add_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Nhận DataFrame thô (cột theo backend/schemas.py), trả về bản sao có thêm:
-    car_age, km_per_year, is_luxury, is_imported. Tuổi xe dựa vào năm quan sát
-    của tin. Giá niêm yết new_price_vnd có thể ghép từ bảng tra độc lập.
+def _text_key(series: pd.Series) -> pd.Series:
+    return series.astype("string").str.strip().str.casefold()
+
+
+def _observation_year(frame: pd.DataFrame) -> pd.Series:
+    """Use listing date first, crawl date as fallback, then current year for API rows."""
+    index = frame.index
+    posted = pd.to_datetime(frame["posted_at"], errors="coerce") if "posted_at" in frame else pd.Series(pd.NaT, index=index)
+    crawled = pd.to_datetime(frame["crawled_at"], errors="coerce") if "crawled_at" in frame else pd.Series(pd.NaT, index=index)
+    observed = posted.combine_first(crawled)
+    years = observed.dt.year.astype("float64")
+    return years.fillna(float(pd.Timestamp.now().year))
+
+
+def add_features(frame: pd.DataFrame) -> pd.DataFrame:
+    """Add ``car_age``, ``km_per_year``, ``km_category`` and ``engine_category``.
+
+    ``car_age`` uses the year in ``posted_at``; where it is missing, ``crawled_at``
+    is used. Raw API rows without either date use the current calendar year.
+    Values that would produce a negative age become missing. Electric cars receive
+    their own engine category even when ``engine_l`` is absent. No ``is_imported``
+    flag is generated.
     """
-    raise NotImplementedError("TODO: tạo đặc trưng, xem notebooks/03_Feature_Engineering")
+    if not isinstance(frame, pd.DataFrame):
+        raise TypeError("add_features expects a pandas DataFrame.")
+    result = frame.copy()
+    missing_numeric = pd.Series(np.nan, index=result.index, dtype="float64")
+    year = pd.to_numeric(result["year"], errors="coerce") if "year" in result else missing_numeric.copy()
+    km = pd.to_numeric(result["km"], errors="coerce") if "km" in result else missing_numeric.copy()
+    engine = pd.to_numeric(result["engine_l"], errors="coerce") if "engine_l" in result else missing_numeric.copy()
+    fuel = _text_key(result["fuel"]) if "fuel" in result else pd.Series(pd.NA, index=result.index, dtype="string")
+    electric = fuel.isin(ELECTRIC_FUELS)
+    # Electric cars do not have a combustion-engine displacement feature.
+    if "engine_l" in result:
+        result.loc[electric, "engine_l"] = np.nan
+        engine = pd.to_numeric(result["engine_l"], errors="coerce")
+    observed_year = _observation_year(result)
+    age = observed_year - year
+    age = age.where(age >= 0)
+    result["car_age"] = age.astype("float64")
+
+    denominator = age.clip(lower=1)
+    result["km_per_year"] = km / denominator
+
+    km_category = pd.Series(pd.NA, index=result.index, dtype="string")
+    km_category.loc[km < 20_000] = "very low"
+    km_category.loc[(km >= 20_000) & (km < 50_000)] = "low"
+    km_category.loc[(km >= 50_000) & (km < 100_000)] = "medium"
+    km_category.loc[(km >= 100_000) & (km <= 150_000)] = "high"
+    km_category.loc[km > 150_000] = "very high"
+    result["km_category"] = km_category
+
+    engine_category = pd.Series(pd.NA, index=result.index, dtype="string")
+    engine_category.loc[electric] = "electric"
+    combustion = ~electric & engine.notna()
+    engine_category.loc[combustion & (engine < 1.5)] = "under 1.5l"
+    engine_category.loc[combustion & (engine >= 1.5) & (engine < 2.0)] = "1.5-2l"
+    engine_category.loc[combustion & (engine >= 2.0) & (engine <= 3.0)] = "2-3l"
+    engine_category.loc[combustion & (engine > 3.0)] = "over 3l"
+    result["engine_category"] = engine_category
+    return result
