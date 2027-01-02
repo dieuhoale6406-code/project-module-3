@@ -26,7 +26,7 @@ Xem [CSV đã gộp](processed/cars_merged.csv), [từ điển dữ liệu](data
 
 `posted_at` lưu ngày theo dạng YYYY-MM-DD. Nguồn có thể làm mới hoặc đăng lại tin. Giá đi kèm là giá rao quan sát lúc crawl. Không thể suy ra chắc chắn ngày đầu tiên rao bán hoặc giá giao dịch.
 
-Tính tuổi gần đúng bằng năm đăng trừ `year`. Nếu thiếu ngày, sai định dạng, trước năm sản xuất hoặc sau `crawled_at`, giữ tin và để trống ngày trong bảng gộp. Để pipeline xử lý tuổi thiếu trong từng fold. Không suy ngày đăng từ ngày cập nhật, ngày tạo ảnh hoặc ngày thu thập.
+Tính tuổi xe bằng năm đăng trừ `year`. Tin không có ngày đăng hợp lệ dùng năm của `crawled_at`. Nếu ngày đăng thiếu, sai định dạng, trước năm sản xuất hoặc sau `crawled_at`, giữ tin và để trống ngày trong bảng gộp. Không suy ngày đăng từ ngày cập nhật, ngày tạo ảnh hoặc ngày thu thập.
 
 ## Tái tạo từ CSV đã lưu
 
