@@ -64,10 +64,12 @@ def save_comparison(frame: pd.DataFrame, cv_dir: Path = V2_CV_DIR) -> pd.DataFra
 
 
 if __name__ == "__main__":
+    from src.lightgbm import run_lightgbm
     from src.random_forest import run_random_forest
 
     data = pd.read_csv(V2_DATA, dtype={"listing_id": "string"})
     run_baselines(data, cv_dir=V2_CV_DIR)
     run_v2_linears(data)
     run_random_forest(data, cv_dir=V2_CV_DIR)
+    run_lightgbm(data, cv_dir=V2_CV_DIR)
     print(save_comparison(data).to_string(index=False))
